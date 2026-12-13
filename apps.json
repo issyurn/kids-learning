@@ -46,5 +46,13 @@
     "age": "1歳半〜",
     "description": "まま・ぱぱ・じいじ・ばあば・おじちゃん、そして わんちゃんたち。タッチで なまえを きいて、どこかな？で あそぼう。かぞくの しゃしんも とうろく できるよ。",
     "path": "apps/kazoku-no-onamae/"
+  },
+  {
+    "id": "eigo-asobi",
+    "title": "ぽんぽん えいご",
+    "emoji": "🔤",
+    "age": "2歳〜",
+    "description": "Animals、Cars、Colors、Count、ABC。えいごの ことばを きいて、タッチで あそぼう。Where is the cat? の ききとり あそびも。",
+    "path": "apps/eigo-asobi/"
   }
 ]
