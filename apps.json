@@ -14,5 +14,13 @@
     "age": "2歳〜",
     "description": "くるまを はしらせて かぞえよう。はたらく くるま、しんごう、どれかな？クイズ。",
     "path": "apps/kuruma-asobi/"
+  },
+  {
+    "id": "moji-asobi",
+    "title": "もじと なかよし",
+    "emoji": "あ",
+    "age": "2歳〜（ゆっくりでOK）",
+    "description": "あいうえおを タッチして えと ことばに であう。おぼえなくて いいよ。",
+    "path": "apps/moji-asobi/"
   }
 ]
