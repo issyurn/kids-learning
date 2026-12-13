@@ -22,5 +22,13 @@
     "age": "2歳〜（ゆっくりでOK）",
     "description": "あいうえおを タッチして えと ことばに であう。おぼえなくて いいよ。",
     "path": "apps/moji-asobi/"
+  },
+  {
+    "id": "otera-asobi",
+    "title": "てをあわせて ありがとう",
+    "emoji": "🙏",
+    "age": "2歳〜",
+    "description": "おてらの かね、もくぎょ、はすの はな。げんじょうさんの たびも いっしょに あるこう。",
+    "path": "apps/otera-asobi/"
   }
 ]
