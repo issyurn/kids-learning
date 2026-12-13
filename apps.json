@@ -6,5 +6,13 @@
     "age": "2歳〜",
     "description": "どうぶつ・いろ・かず・かたち・ふうせん。タッチして遊ぶ入門アプリ。",
     "path": "apps/ponpon-asobi/"
+  },
+  {
+    "id": "kuruma-asobi",
+    "title": "ぶっぶー くるまあそび",
+    "emoji": "🚒",
+    "age": "2歳〜",
+    "description": "くるまを はしらせて かぞえよう。はたらく くるま、しんごう、どれかな？クイズ。",
+    "path": "apps/kuruma-asobi/"
   }
 ]
