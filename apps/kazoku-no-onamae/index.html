@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>かぞくの おなまえ</title>
-<meta name="claude:search" content="Family names learning app for toddlers in Japanese. Tap each family member such as mama, papa, grandpa and grandma to see a big picture and hear the name, then play a gentle pick-the-right-person game. Parents can add their own family photos, which stay on the device. Soft warm cartoon look with emoji avatars by default. Also known as a family photo flashcard app.">
+<meta name="claude:search" content="Family names learning app for toddlers in Japanese. Tap each family member such as mama, papa, grandpa, grandma and family dogs to see a big picture and hear the name, then play a gentle pick-the-right-person game. Parents can add their own family photos, which stay on the device. Soft warm cartoon look with emoji avatars by default. Also known as a family photo flashcard app.">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
@@ -33,14 +33,14 @@
     box-shadow:0 3px 0 #e6d2a8;position:relative;overflow:hidden}
   #setBtn .bar{position:absolute;left:0;bottom:0;height:5px;width:0;background:#e8452c}
 
-  .grid{flex:1;display:grid;gap:12px;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;min-height:0}
-  .tile{position:relative;border:0;border-radius:28px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.18);display:flex;
+  .grid{flex:1;display:grid;gap:10px;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;min-height:0}
+  .tile{position:relative;border:0;border-radius:24px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.18);display:flex;
     flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;overflow:hidden;min-height:0}
   .tile:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-  .tile .av{width:min(30vw,130px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;
-    overflow:hidden;font-size:min(20vw,86px);line-height:1;flex:none}
+  .tile .av{width:min(22vw,100px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;
+    overflow:hidden;font-size:min(14vw,62px);line-height:1;flex:none}
   .tile .av img,.opt .av img,#vAv img{width:100%;height:100%;object-fit:cover;display:block}
-  .tile .nm{font-size:clamp(22px,6.5vw,32px);font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.16)}
+  .tile .nm{font-size:clamp(15px,4.6vw,24px);font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.16)}
 
   #view{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
     background:rgba(255,244,224,.97);padding:24px}
@@ -194,7 +194,10 @@
     {id:"papa", name:"ぱぱ",       emoji:"👨", col:"#3f7fd0", sub:"おとうさん"},
     {id:"jiji", name:"じいじ",     emoji:"👴", col:"#4f9a5f", sub:"ぱぱの じいじ"},
     {id:"baba", name:"ばあば",     emoji:"👵", col:"#c9822a", sub:"ぱぱと ままの ばあば"},
-    {id:"oji",  name:"おじちゃん", emoji:"🧔", col:"#8a6bc9", sub:"おじちゃん"}
+    {id:"oji",  name:"おじちゃん", emoji:"🧔", col:"#8a6bc9", sub:"おじちゃん"},
+    {id:"fuku", name:"ふく",       emoji:"🐶", col:"#6fa8d6", sub:"しろい ちわわ", bg:"#ffffff"},
+    {id:"rin",  name:"りん",       emoji:"🐶", col:"#b98a5a", sub:"ちゃいろい ちわわ（おそらの わんちゃん）", bg:"#e6c9a2"},
+    {id:"ron",  name:"ろん",       emoji:"🐕", col:"#d98a4a", sub:"じゃっくらっせるてりあ", bg:"#fff6dd"}
   ];
   const KEY = "kazoku_v1";
   let custom = {};   // id -> {name, photo}
@@ -202,17 +205,19 @@
   function save(){
     try{ localStorage.setItem(KEY, JSON.stringify(custom)); return true; }catch(e){ return false; }
   }
-  function members(){
-    return DEFAULTS.map(d => {
+  function members(all){
+    const list = DEFAULTS.map(d => {
       const c = custom[d.id] || {};
-      return {id:d.id, emoji:d.emoji, col:d.col, sub:d.sub, defName:d.name, name:(c.name && c.name.trim()) ? c.name.trim() : d.name, photo:c.photo || ""};
+      return {id:d.id, emoji:d.emoji, col:d.col, sub:d.sub, bg:d.bg || "", defName:d.name, hidden:!!c.hidden,
+        name:(c.name && c.name.trim()) ? c.name.trim() : d.name, photo:c.photo || ""};
     });
+    return all ? list : list.filter(m => !m.hidden);
   }
   function avatar(m){
     if(m.photo){ const i = document.createElement("img"); i.src = m.photo; i.alt = m.name; return i; }
     const t = document.createTextNode(m.emoji); return t;
   }
-  function fillAv(el, m){ el.textContent = ""; el.appendChild(avatar(m)); }
+  function fillAv(el, m){ el.textContent = ""; el.style.background = (!m.photo && m.bg) ? m.bg : ""; el.appendChild(avatar(m)); }
   function syllables(s){ return s.match(/[ぁ-ゖァ-ヺ][ゃゅょぁぃぅぇぉっー]?|./g) || [s]; }
 
   /* ---------- 画面切り替え ---------- */
@@ -322,7 +327,7 @@
 
   function buildSet(){
     const box = $("#setList"); box.innerHTML = "";
-    members().forEach(m => {
+    members(true).forEach(m => {
       const r = document.createElement("div"); r.className = "row";
       const pv = document.createElement("div"); pv.className = "pv"; fillAv(pv, m);
       const mid = document.createElement("div"); mid.className = "mid";
@@ -340,9 +345,13 @@
       const del = document.createElement("button"); del.className = "sbtn gray"; del.textContent = "けす";
       del.addEventListener("click", () => {
         if(custom[m.id]){ delete custom[m.id].photo; save(); }
-        const mm = members().find(x => x.id === m.id); fillAv(pv, mm);
+        const mm = members(true).find(x => x.id === m.id); fillAv(pv, mm);
       });
-      btns.append(lab, del);
+      const vis = document.createElement("label"); vis.className = "sbtn gray"; vis.style.fontWeight = "600";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !m.hidden; cb.style.marginRight = "6px";
+      cb.addEventListener("change", () => { custom[m.id] = Object.assign({}, custom[m.id], {hidden: !cb.checked}); save(); });
+      vis.append(cb, document.createTextNode("ひょうじ"));
+      btns.append(lab, del, vis);
       r.append(pv, mid, btns); box.appendChild(r);
     });
   }
@@ -357,7 +366,7 @@
       if(!data){ alert("写真を読み込めませんでした"); return; }
       custom[m.id] = Object.assign({}, custom[m.id], {photo: data});
       if(!save()){ delete custom[m.id].photo; alert("保存できませんでした（容量がいっぱいかもしれません）"); return; }
-      fillAv(pv, members().find(z => z.id === m.id));
+      fillAv(pv, members(true).find(z => z.id === m.id));
     };
     img.onerror = () => { URL.revokeObjectURL(url); alert("写真を読み込めませんでした"); };
     img.src = url;
