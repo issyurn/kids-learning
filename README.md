@@ -1,0 +1,23 @@
+# こどもの まなびば (kids-learning)
+
+小さな子ども向けの教育コンテンツを、1つのリポジトリでまとめて公開するための置き場です。GitHub Pages で配信します。
+
+## 構成
+
+```
+index.html          # アプリ一覧ページ（apps.json を読み込んで表示）
+apps.json           # 一覧に載せるアプリの定義
+apps/<app-id>/      # 各アプリ（それぞれ単一の index.html）
+```
+
+## アプリを追加する手順
+
+1. `apps/<app-id>/index.html` を作る（外部ファイルに頼らない単一HTMLが前提）
+2. `apps.json` に1件追加する（`id` / `title` / `emoji` / `age` / `description` / `path`）
+3. `main` に push する。1〜2分で公開される
+
+## 方針
+
+- 外部通信・広告・トラッキングは入れない
+- 画像や音は、HTMLに内蔵するかブラウザの機能で出す
+- 各アプリは `apps/<app-id>/` の中で完結させる
