@@ -30,5 +30,13 @@
     "age": "2歳〜",
     "description": "おてらの かね、もくぎょ、はすの はな。げんじょうさんの たびも いっしょに あるこう。",
     "path": "apps/otera-asobi/"
+  },
+  {
+    "id": "osho-no-ohanashi",
+    "title": "おしょうさんの おはなし",
+    "emoji": "🪷",
+    "age": "2歳〜",
+    "description": "おしゃかさま、だるま、がんじん、くうかい、どうげん…。11人の おぼうさんの おはなしを あそびながら たどろう。",
+    "path": "apps/osho-no-ohanashi/"
   }
 ]

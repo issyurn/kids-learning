@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>おしょうさんの おはなし</title>
+<meta name="claude:search" content="Touch-and-play story collection for toddlers in Japanese about famous Buddhist monks such as Shakyamuni, Bodhidharma, Ganjin, Saicho, Kukai, Honen, Shinran, Eisai, Dogen, Nichiren and Ippen. Each story has a few short scenes with simple tapping games like lighting lamps, pouring tea, wiping a floor, drawing with a brush and sailing a boat. Soft warm cartoon look. Also known as a Buddhist founders picture story app.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{height:100dvh;overflow:hidden;background:#fff4e0;color:#4a3b2e;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 84px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+  .screen.on{display:flex}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 0;pointer-events:none}
+  #bar button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fff;
+    box-shadow:0 4px 0 #e6d2a8;font-size:32px;display:grid;place-items:center}
+  #bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d2a8}
+  #homeBtn.hide{visibility:hidden}
+
+  h1{margin:0 0 10px;text-align:center;font-size:clamp(26px,7.5vw,40px);letter-spacing:.05em;color:#b5532a}
+  #list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    align-content:start;padding:4px 2px 24px}
+  .card{position:relative;border:0;border-radius:26px;color:#fff;font-weight:800;font-size:clamp(17px,4.8vw,24px);
+    box-shadow:0 7px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 14px;
+    text-shadow:0 2px 0 rgba(0,0,0,.14);text-decoration:none}
+  .card:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .card svg{width:clamp(50px,15vw,76px);height:auto;filter:drop-shadow(0 3px 0 rgba(0,0,0,.14))}
+  .card .bd{position:absolute;top:8px;right:10px;font-size:26px}
+  .card .st{position:absolute;top:6px;left:8px;font-size:24px}
+
+  #play{padding-left:0;padding-right:0}
+  #pCap{margin:0 14px;text-align:center;font-size:clamp(20px,5.6vw,28px);font-weight:800;background:#fff;
+    padding:10px 14px;border-radius:20px;line-height:1.5;box-shadow:0 4px 0 #e6d2a8}
+  #pDots{display:flex;gap:8px;justify-content:center;margin:10px 0 6px}
+  #pDots i{width:12px;height:12px;border-radius:50%;background:#e6d2a8;display:block}
+  #pDots i.on{background:#e8452c}
+  #pArt{flex:1;position:relative;min-height:0;margin:0 0 8px;overflow:hidden;display:flex;flex-direction:column;
+    align-items:center;justify-content:center}
+  #pBottom{display:flex;align-items:center;justify-content:space-between;padding:0 14px;min-height:76px;gap:10px}
+  #nextBtn{border:0;border-radius:28px;background:#2e9e5b;color:#fff;font-weight:800;font-size:clamp(24px,7vw,32px);
+    padding:14px 34px;box-shadow:0 6px 0 rgba(0,0,0,.2);visibility:hidden;margin-left:auto}
+  #nextBtn.on{visibility:visible;animation:pulse 1s infinite}
+  #nextBtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+  @keyframes pulse{50%{transform:scale(1.06)}}
+  #noteBtn{border:0;background:#fff;border-radius:14px;padding:8px 12px;font-size:13px;color:#8a7760;box-shadow:0 3px 0 #e6d2a8}
+
+  .bit{position:fixed;z-index:60;pointer-events:none;font-size:34px;line-height:1}
+  .float{position:fixed;z-index:60;pointer-events:none;font-weight:900;color:#b5532a;font-size:clamp(30px,9vw,54px);text-shadow:0 2px 0 #fff}
+  .nm{font-size:clamp(34px,11vw,56px);font-weight:900;color:#b5532a;margin-top:6px}
+  .introArt{position:relative;width:min(50vw,230px)}
+  .introArt svg{width:100%;height:auto;animation:boing .7s}
+  .introArt .badge{position:absolute;right:-18px;top:-10px;font-size:min(16vw,72px)}
+  @keyframes boing{0%{transform:scale(.3)}60%{transform:scale(1.12)}80%{transform:scale(.96)}100%{transform:scale(1)}}
+  .bounce{animation:bounce .35s}
+  @keyframes bounce{40%{transform:scale(1.2) rotate(-4deg)}70%{transform:scale(.95)}}
+  .bigTap{border:0;background:transparent;font-size:min(46vw,230px);line-height:1;padding:0}
+  .bigTap svg{width:min(52vw,250px);height:auto}
+  .tdots{display:flex;gap:8px;margin-top:12px}
+  .tdots i{width:18px;height:18px;border-radius:50%;background:#e6d2a8;display:block;transition:.2s}
+  .tdots i.on{background:#e8452c;transform:scale(1.25)}
+  .hint{font-size:clamp(18px,5vw,24px);color:#b39b78;font-weight:700;margin-top:10px}
+
+  .track{position:relative;width:94%;height:150px}
+  .slot{position:absolute;bottom:0;font-size:min(10vw,44px);opacity:.15;transform:translateX(-50%);transition:.3s}
+  .slot.on{opacity:1;transform:translateX(-50%) scale(1.2)}
+  #mk{position:absolute;bottom:34px;width:clamp(50px,14vw,70px);transition:left .5s;left:2%}
+  #mk svg{width:100%;height:auto;display:block}
+
+  .breath{width:min(56vw,240px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffe6a8,#f5b94a);display:grid;place-items:center;
+    font-size:clamp(34px,10vw,52px);font-weight:900;color:#8a4a16;transition:transform 1.2s ease-in-out;transform:scale(.6);border:0}
+
+  .gwrap{position:relative;width:min(80vw,340px);aspect-ratio:1}
+  .gwrap .c{position:absolute;left:50%;top:50%;font-size:min(34vw,150px);transform:translate(-50%,-50%);line-height:1}
+  .gp{position:absolute;font-size:min(15vw,64px);transform:translate(-50%,-50%) scale(0);transition:.4s;line-height:1}
+  .gp.on{transform:translate(-50%,-50%) scale(1)}
+
+  .lwrap{position:relative;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .dark{position:absolute;inset:0;background:rgba(20,20,50,.8);transition:opacity .6s;pointer-events:none;opacity:1}
+  .lrow{display:flex;gap:6px;font-size:min(13vw,60px);margin-top:10px;min-height:1.2em}
+  .lwrap .mt{font-size:min(40vw,190px);line-height:1}
+
+  .vessel{position:relative;width:min(56vw,230px);height:min(44vw,180px);border:6px solid #8a5a2b;border-top-width:3px;
+    border-radius:0 0 80px 80px;overflow:hidden;background:#fff}
+  .vessel.pond{width:min(84vw,340px);height:min(36vw,150px);border-radius:0 0 140px 140px}
+  .fill{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .7s}
+  .vtop{font-size:min(26vw,110px);line-height:1;margin-bottom:6px}
+  .steam{font-size:46px;min-height:50px}
+
+  .sky{position:absolute;inset:0;background:linear-gradient(#1c2b5e,#ff9a6a 75%,#ffd27a)}
+  .sun{position:absolute;left:50%;bottom:-2%;font-size:min(30vw,130px);transform:translateX(-50%);transition:bottom 1s}
+  .drum{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:min(36vw,170px);border:0;background:transparent;line-height:1;padding:0}
+  .drum.hit{animation:bounce .25s}
+
+  .dwrap{transform-origin:50% 92%}
+  .dwrap.wob{animation:wob .9s}
+  @keyframes wob{0%{transform:rotate(0)}25%{transform:rotate(var(--a))}55%{transform:rotate(calc(var(--a)*-.4))}80%{transform:rotate(calc(var(--a)*.15))}100%{transform:rotate(0)}}
+  .dwrap svg{width:min(62vw,280px);height:auto}
+
+  .cwrap{position:relative;width:min(92vw,460px);height:100%;max-height:520px;border-radius:20px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+  .cwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .floor{background:repeating-linear-gradient(90deg,#d9a066 0 58px,#c88f56 58px 62px)}
+  .paper{background:#fffdf5}
+
+  .sea{position:absolute;inset:0;background:linear-gradient(#bfe6ff 0 35%,#3f9bd6 35%)}
+  #boat{position:absolute;left:4%;top:30%;font-size:min(22vw,100px);transition:left 1.3s ease-in-out,transform .4s;line-height:1}
+  #goal{position:absolute;right:3%;top:26%;font-size:min(22vw,100px);line-height:1}
+  #bmsg{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:clamp(20px,5.6vw,28px);font-weight:800;color:#2a5578}
+  #bgo{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);border:0;border-radius:30px;background:#e8452c;color:#fff;
+    font-weight:900;font-size:clamp(26px,8vw,38px);padding:16px 44px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+  #bgo:active{transform:translateX(-50%) translateY(4px)}
+
+  .end{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+  .end .star{font-size:min(34vw,150px);line-height:1;animation:boing .7s}
+  .end .tk{font-size:clamp(30px,9vw,46px);font-weight:900;color:#b5532a;line-height:1.4}
+  .end .row{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+  .btn{border:0;border-radius:26px;background:#2e9e5b;color:#fff;font-weight:800;font-size:clamp(20px,6vw,28px);padding:14px 26px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+  .btn.alt{background:#8a7760}
+  .btn:active{transform:translateY(3px)}
+
+  #note{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 30px) 24px 24px;
+    background:rgba(255,244,224,.98);overflow-y:auto}
+  #note.on{display:flex}
+  #note h2{margin:0;color:#b5532a;font-size:22px}
+  #note p{margin:0;line-height:1.8;font-size:16px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <button id="homeBtn" class="hide" aria-label="ホーム">🏠</button>
+  <button id="soundBtn" aria-label="おと">🔊</button>
+</div>
+
+<section id="home" class="screen on">
+  <h1>おしょうさんの おはなし</h1>
+  <div id="list"></div>
+</section>
+
+<section id="play" class="screen">
+  <div id="pCap"></div>
+  <div id="pDots"></div>
+  <div id="pArt"></div>
+  <div id="pBottom"><button id="noteBtn">おとなの ひとへ</button><button id="nextBtn">つぎへ ▶</button></div>
+</section>
+
+<div id="note"><h2 id="noteTitle"></h2><div id="noteBody" style="display:flex;flex-direction:column;gap:14px"></div>
+  <button class="btn alt" id="noteClose" style="align-self:center">とじる</button></div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const NS = "http://www.w3.org/2000/svg";
+  let soundOn = true;
+
+  /* ---------- 音・こえ ---------- */
+  let ac = null;
+  function audio(){
+    try{ if(!ac){ const C = window.AudioContext || window.webkitAudioContext; if(C) ac = new C(); }
+      if(ac && ac.state === "suspended") ac.resume(); }catch(e){}
+    return ac;
+  }
+  function tone(freq, start, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (start||0);
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sweep(f0, f1, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.04);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  const scale = [523,587,659,784,880,988,1047];
+  function sndTap(){ tone(660,0,.12,"sine",.16); tone(880,.07,.15,"sine",.12); }
+  function sndCheer(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,"sine",.18)); }
+  function sndOops(){ tone(300,0,.18,"triangle",.14); tone(240,.12,.22,"triangle",.14); }
+  function sndDrum(){ tone(120,0,.18,"triangle",.45); tone(60,0,.25,"sine",.4); }
+  function sndRin(){ [[1318,1.8,.1],[2637,1.1,.04]].forEach(p => tone(p[0],0,p[1],"sine",p[2])); }
+  function sndBellS(){ [[392,1.6,.2],[784,1,.08]].forEach(p => tone(p[0],0,p[1],"sine",p[2])); }
+  function playSnd(name,k){
+    if(name==="drum") sndDrum();
+    else if(name==="bell") sndBellS();
+    else if(name==="chime") tone(scale[(k||0)%7],0,.7,"sine",.22);
+    else if(name==="step") tone(scale[(k||0)%7],0,.22,"triangle",.18);
+    else if(name==="rin") sndRin();
+    else sndTap();
+  }
+
+  let jaVoice = null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+    if(!vs.length) return;
+    jaVoice = vs.find(v => /kyoko|o-ren|nanami|haruka|google|siri/i.test(v.name)) || vs[0];
+  }
+  if("speechSynthesis" in window){ pickVoice(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function say(text, rate){
+    if(!soundOn || !("speechSynthesis" in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP"; u.rate = rate || .8; u.pitch = 1.05; u.volume = 1;
+      if(jaVoice) u.voice = jaVoice;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function burst(x, y, chars, n){
+    chars = chars || ["⭐","✨","🌟"];
+    for(let i=0;i<(n||8);i++){
+      const s = document.createElement("span");
+      s.className = "bit"; s.textContent = chars[i % chars.length];
+      s.style.left = x+"px"; s.style.top = y+"px"; document.body.appendChild(s);
+      const ang = Math.random()*Math.PI*2, d = 70 + Math.random()*90;
+      const a = s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+        {transform:`translate(calc(-50% + ${Math.cos(ang)*d}px),calc(-50% + ${Math.sin(ang)*d}px)) scale(1.3)`,opacity:0}],
+        {duration:700+Math.random()*300,easing:"ease-out"});
+      a.onfinish = () => s.remove();
+    }
+  }
+  function floatText(x, y, txt){
+    const s = document.createElement("div"); s.className = "float"; s.textContent = txt;
+    s.style.left = x+"px"; s.style.top = y+"px"; document.body.appendChild(s);
+    const a = s.animate([{transform:"translate(-50%,0)",opacity:1},{transform:"translate(-50%,-90px)",opacity:0}],{duration:1100,easing:"ease-out"});
+    a.onfinish = () => s.remove();
+  }
+  function centerOf(el){ const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
+  function retrigger(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+
+  /* ---------- おぼうさんのイラスト ---------- */
+  function monk(robe, extra){
+    return '<svg viewBox="0 0 60 90"><rect x="6" y="34" width="14" height="28" rx="4" fill="#8a5a2b"/>'
+      +'<path d="M16 30 Q30 24 44 30 L50 80 L10 80Z" fill="'+robe+'"/><path d="M16 31 L44 56" stroke="rgba(0,0,0,.25)" stroke-width="5"/>'
+      +'<circle cx="30" cy="14" r="11" fill="#f2cfa6"/><path d="M26 15h2M33 15h2" stroke="#55402a" stroke-width="2.2" stroke-linecap="round"/>'
+      +'<path d="M27 20q3 3 6 0" stroke="#55402a" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+      +'<ellipse cx="22" cy="84" rx="9" ry="4" fill="#5b3a1e"/><ellipse cx="40" cy="84" rx="9" ry="4" fill="#5b3a1e"/>'+(extra||"")+'</svg>';
+  }
+  function darumaSvg(eyes){
+    return '<svg viewBox="0 0 200 220"><ellipse cx="100" cy="128" rx="86" ry="88" fill="#d9452c"/>'
+      +'<ellipse cx="100" cy="96" rx="54" ry="44" fill="#fff1dc"/>'
+      +'<circle cx="80" cy="94" r="12" fill="#fff" stroke="#333" stroke-width="2.5"/><circle cx="120" cy="94" r="12" fill="#fff" stroke="#333" stroke-width="2.5"/>'
+      +'<circle id="pl" cx="80" cy="94" r="7" fill="#222" opacity="'+(eyes>=1?1:0)+'"/><circle id="pr" cx="120" cy="94" r="7" fill="#222" opacity="'+(eyes>=2?1:0)+'"/>'
+      +'<path d="M62 76 q18 -12 34 -2 M104 74 q16 -10 34 2" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      +'<path d="M76 116 q24 20 48 0" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      +'<path d="M45 160 Q100 188 155 160" stroke="#f3c623" stroke-width="9" fill="none" stroke-linecap="round"/></svg>';
+  }
+
+  /* ---------- おはなしデータ ---------- */
+  const NUMS = ["","いち","に","さん","よん","ご","ろく","なな","はち","きゅう","じゅう"];
+  const ORD = ["","いっかいめ","にかいめ","さんかいめ","よんかいめ","ごかいめ","ろっかいめ"];
+  const P = [
+    {id:"shaka", name:"おしゃかさま", robe:"#f0b429", badge:"🪷", col:"#c98a1b", bg:"#fff1c9", take:"やさしさ",
+     scenes:[
+      {k:"intro", cap:"むかし インドに、おしゃかさまという おうじさまが いたよ。"},
+      {k:"walk7", cap:"うまれて すぐ ななほ あるくと、はすの はなが さいたんだって。（おはなし）タッチで あるこう！", say:"タッチで あるこう"},
+      {k:"breath", n:4, cap:"おおきく なって、ぼだいじゅの したで しずかに すわったよ。いっしょに いきを すってみよう。"}
+     ],
+     note:["お釈迦さま（ゴータマ・シッダールタ）は、紀元前5〜4世紀ごろ（年代は諸説あります）に北インドで生まれた、仏教を開いた人です。王族に生まれながら、人の苦しみをどう解決するかを求めて出家し、菩提樹の下で悟りを開いたと伝えられます。","「生まれてすぐに七歩歩き、足もとに蓮の花が咲いた」は、伝説として語られる場面です。"]},
+    {id:"daruma", name:"だるまたいし", robe:"#d9452c", badge:"🎍", col:"#d9452c", bg:"#ffe6dc", take:"なんどでも おきあがる",
+     scenes:[
+      {k:"intro", cap:"だるまたいしは、インドから ちゅうごくへ わたった おぼうさんだよ。"},
+      {k:"breath", n:4, cap:"ながいあいだ、じっと すわって かんがえたんだって。いっしょに すーはー。"},
+      {k:"daruma", m:"wob", n:5, cap:"ころんでも ころんでも おきあがる！ だるまさんを おしてみよう。"},
+      {k:"daruma", m:"eye", n:2, cap:"ひだりの めを かいて ねがいごと。かなったら もうひとつ。タッチ！"}
+     ],
+     note:["達磨（菩提達磨）は、5〜6世紀ごろにインドから中国へ渡り、禅を伝えたと伝えられる僧で、禅宗の祖とされます。事績には伝承が多く含まれます。","「壁に向かって九年座り続けた（面壁九年）」は伝承です。縁起物の「だるま」や起き上がりこぼしとの結びつきは、成り立ちに諸説あります。"]},
+    {id:"genjo", name:"げんじょうさん", robe:"#e08a1e", badge:"🐪", col:"#2e8a9e", link:"../otera-asobi/",
+     note:[]},
+    {id:"ganjin", name:"がんじんさん", robe:"#7a8fa6", badge:"⛵", col:"#3a78b5", bg:"#e3f2fb", take:"あきらめない",
+     scenes:[
+      {k:"intro", cap:"がんじんさんは ちゅうごくの えらい おぼうさん。にほんで おしえを つたえて ほしいと たのまれたよ。"},
+      {k:"boat", cap:"うみが あれて、なんども もどされたんだって。ろっかいめに つくかな？ ふねを だそう！"},
+      {k:"tap", n:3, art:"🌸", snd:"chime", word:"ならに ついたよ", cap:"ならに ついて、からしょうだいじを たてたよ。みんなに おしえを つたえたんだって。"}
+     ],
+     note:["鑑真（688〜763）は唐の高僧です。日本の僧に招かれ、742年ごろから渡日を試みて5回失敗し、6度目の753年に日本へ着いたと伝えられます。その間に視力を失ったとされます。754年に平城京に入り、戒律を伝え、759年に唐招提寺を開きました。律宗の祖とされます。","本編では、あきらめずに挑戦し続けた点を、数（いっかいめ〜ろっかいめ）の遊びにしています。"]},
+    {id:"saicho", name:"さいちょう", robe:"#8a6d4b", badge:"🏔️", col:"#6d7b8a", bg:"#e7ecf2", take:"ひとつの あかり",
+     scenes:[
+      {k:"intro", cap:"さいちょうは、ひえいざんに おてらを たてた おぼうさんだよ。"},
+      {k:"tap", n:3, art:"⛵", snd:"step", word:"ざぶん", cap:"うみを わたって ちゅうごくで まなんで、かえってきたよ。"},
+      {k:"lamps", n:5, cap:"くらい よるの やまに、あかりを ひとつずつ ともそう。タッチ！"}
+     ],
+     note:["最澄（767年とも766年とも〜822、伝教大師）は、比叡山に延暦寺を開き、日本の天台宗の開祖となった僧です。804年に唐へ渡り、翌805年に帰国しました。","「一隅を照らす」は最澄の言葉として知られ、「不滅の法灯」（灯りを絶やさない）は延暦寺に伝わる習わしです。"]},
+    {id:"kukai", name:"くうかい", robe:"#7b4fa3", badge:"🖌️", col:"#8e5bd6", bg:"#efe6fa", take:"すきな こと",
+     scenes:[
+      {k:"intro", cap:"くうかいは ちゅうごくで まなんで、こうやさんに おてらを ひらいたよ。"},
+      {k:"draw", cap:"ふでで じを かくのが とっても じょうず！ ゆびで おえかきしてみよう。"},
+      {k:"pour", v:"pond", n:3, cap:"まんのういけという おおきな いけも なおして、みんなの みずを たすけたんだって。タッチで みずを ためよう。"}
+     ],
+     note:["空海（774〜835、弘法大師）は、804年に唐へ渡り、806年に帰国して、日本の真言宗の開祖となった僧です。816年ごろ高野山を開き、821年には満濃池（香川県）の修築に関わったと伝えられます。","書の名手としても知られ、「弘法にも筆の誤り」ということわざがあります。"]},
+    {id:"honen", name:"ほうねん", robe:"#5b8a6a", badge:"🙏", col:"#3a9a6a", bg:"#e4f4ea", take:"だれでも いっしょ",
+     scenes:[
+      {k:"intro", cap:"ほうねんは、ちいさい ころから べんきょうが とくいな おぼうさんだよ。"},
+      {k:"tap", n:3, art:"🪷", snd:"chime", word:"なむあみだぶつ", speak:true, cap:"むずかしい ことが できなくても、だれでも「なむあみだぶつ」と となえて いいよ、と おしえたよ。"}
+     ],
+     note:["法然（1133〜1212）は、比叡山で学んだのち、1175年ごろに、「南無阿弥陀仏」と念仏を唱えることで誰もが救われると説き、浄土宗の開祖とされます。"]},
+    {id:"shinran", name:"しんらん", robe:"#9a6b3a", badge:"👨‍👩‍👧", col:"#c26b3a", bg:"#fbe9dc", take:"みんな いっしょ",
+     scenes:[
+      {k:"intro", cap:"しんらんは、ほうねんの でしだよ。ひとびとと いっしょに くらして おしえを つたえたよ。"},
+      {k:"gather", n:6, cap:"どんな ひとも みんな いっしょ。タッチで なかまを よんで あつまろう！"}
+     ],
+     note:["親鸞（1173〜1262）は法然の弟子で、念仏の教えを受け継ぎ、のちに浄土真宗の宗祖と仰がれます。人々と共に暮らしながら、身分や立場にかかわらず救われる教えを説いたと伝えられます。"]},
+    {id:"eisai", name:"えいさい", robe:"#4f8a4f", badge:"🍵", col:"#4f9a3a", bg:"#eaf6dc", take:"ほっと ひとやすみ",
+     scenes:[
+      {k:"intro", cap:"えいさいは ちゅうごくに にど わたって、ぜんを まなび、にほんに りんざいしゅうを つたえたよ。"},
+      {k:"pour", v:"tea", n:3, cap:"おちゃも にほんに ひろめたよ。おちゃを いれて、ふーふー。タッチ！"}
+     ],
+     note:["栄西（1141〜1215）は、1168年と1187年の二度宋（中国）に渡り、1191年に帰国して臨済宗を伝えた僧です。茶の種や飲み方を伝え、『喫茶養生記』（1211年ごろ成立）を著したことで知られます。京都の建仁寺を開きました。"]},
+    {id:"dogen", name:"どうげん", robe:"#4a5568", badge:"🧹", col:"#4a5f85", bg:"#e6ebf4", take:"ていねいに",
+     scenes:[
+      {k:"intro", cap:"どうげんは ちゅうごくで ざぜんを まなんで、えいへいじを ひらいたよ。"},
+      {k:"wipe", cap:"そうじも ごはんづくりも だいじな しゅぎょう。ゆびで ゆかを ぴかぴかに ふこう！"}
+     ],
+     note:["道元（1200〜1253）は、1223年に宋に渡り、1227年に帰国して、曹洞宗の開祖となった僧です。1244年に越前（福井県）に永平寺を開きました。ひたすら座禅に打ち込むことを説き、掃除や食事の用意も大切な修行として『典座教訓』などに記しました。"]},
+    {id:"nichiren", name:"にちれん", robe:"#b5532a", badge:"🥁", col:"#d9602a", bg:"#ffe9d6", take:"ゆうき",
+     scenes:[
+      {k:"intro", cap:"にちれんは、あさひに むかって、おおきな こえで「なむみょうほうれんげきょう」と となえたよ。"},
+      {k:"sun", n:5, cap:"たいこを どんどん！ おひさまが のぼるよ。"}
+     ],
+     note:["日蓮（1222〜1282）は、1253年4月28日（旧暦）、千葉県の清澄寺で「南無妙法蓮華経」の題目を唱え、日蓮宗を開いたとされます。朝日に向かって題目を唱えたと伝えられます。","教えを広める中で多くの困難があったとされますが、本編では描いていません。うちわ太鼓を打ちながら題目を唱える姿は、今も各地で見られます。"]},
+    {id:"ippen", name:"いっぺん", robe:"#6a5acd", badge:"🔔", col:"#6a5acd", bg:"#ece9fb", take:"みんなで",
+     scenes:[
+      {k:"intro", cap:"いっぺんは、たびを しながら、みんなで うたって おどる「おどりねんぶつ」を ひろめたよ。"},
+      {k:"tap", n:6, art:"monk", snd:"bell", word:"ちりん", dance:true, cap:"みんなで おどろう！ タッチで ちりんちりん。"}
+     ],
+     note:["一遍（1239〜1289）は、時宗の開祖です。諸国を巡り（遊行）、念仏の札を配りました。念仏を唱えながら踊る「踊り念仏」は、1279年に信濃国（長野県）で始まったと伝えられます。"]}
+  ];
+  const byId = {}; P.forEach(p => byId[p.id] = p);
+
+  /* ---------- スタンプ ---------- */
+  function getStamps(){ try{ return JSON.parse(localStorage.getItem("osho_stamps")||"[]"); }catch(e){ return []; } }
+  function addStamp(id){ try{ const s = getStamps(); if(s.indexOf(id) < 0){ s.push(id); localStorage.setItem("osho_stamps", JSON.stringify(s)); } }catch(e){} }
+
+  /* ---------- ホーム ---------- */
+  function buildHome(){
+    const list = $("#list"); list.innerHTML = ""; const st = getStamps();
+    P.forEach(p => {
+      const c = document.createElement(p.link ? "a" : "button");
+      c.className = "card"; c.style.background = p.col; c.setAttribute("aria-label", p.name);
+      if(p.link) c.href = p.link;
+      c.innerHTML = monk(p.robe) + '<span>' + p.name + '</span><span class="bd">' + p.badge + '</span>' + (st.indexOf(p.id) >= 0 ? '<span class="st">⭐</span>' : '');
+      if(!p.link) c.addEventListener("click", () => { audio(); sndTap(); openPerson(p); });
+      else c.addEventListener("click", () => { audio(); sndTap(); });
+      list.appendChild(c);
+    });
+  }
+
+  /* ---------- 画面切り替え ---------- */
+  let current = "home";
+  function show(name){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    cleanup();
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
+    $("#homeBtn").classList.toggle("hide", name === "home");
+    current = name;
+    if(name === "home") buildHome();
+  }
+  $("#homeBtn").addEventListener("click", () => { sndTap(); show("home"); });
+  $("#soundBtn").addEventListener("click", () => {
+    soundOn = !soundOn; $("#soundBtn").textContent = soundOn ? "🔊" : "🔇";
+    if(!soundOn){ try{ speechSynthesis.cancel(); }catch(e){} } else { audio(); sndTap(); }
+  });
+
+  /* ---------- プレイヤー ---------- */
+  let cur = null, si = 0, timers = [], cleanFns = [];
+  function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; }
+  function cleanup(){ timers.forEach(clearTimeout); timers = []; cleanFns.forEach(f => { try{ f(); }catch(e){} }); cleanFns = []; }
+  function openPerson(p){
+    cur = p; show("play"); si = 0; enter();
+  }
+  function buildDots(){
+    const box = $("#pDots"); box.innerHTML = "";
+    for(let i=0;i<=cur.scenes.length;i++){ const d = document.createElement("i"); if(i <= si) d.className = "on"; box.appendChild(d); }
+  }
+  function enter(){
+    cleanup(); try{ speechSynthesis.cancel(); }catch(e){}
+    const total = cur.scenes.length;
+    $("#pArt").innerHTML = ""; $("#pArt").style.background = cur.bg; $("#nextBtn").classList.remove("on");
+    buildDots();
+    if(si >= total){ $("#pCap").textContent = "よくできました！"; $("#pArt").dataset.kind = "end"; R.end($("#pArt")); return; }
+    const s = cur.scenes[si];
+    $("#pCap").textContent = s.cap; $("#pArt").dataset.kind = s.k;
+    later(() => { if(current === "play") say(s.say || s.cap); }, 250);
+    R[s.k]($("#pArt"), s, done);
+  }
+  function done(){
+    $("#nextBtn").classList.add("on"); sndCheer();
+  }
+  $("#nextBtn").addEventListener("click", () => { audio(); sndTap(); si++; enter(); });
+  $("#noteBtn").addEventListener("click", () => {
+    $("#noteTitle").textContent = "おとなの ひとへ（" + cur.name + "）";
+    const b = $("#noteBody"); b.innerHTML = "";
+    cur.note.concat(["年や数は、資料によって違いがあります。"]).forEach(t => { const p = document.createElement("p"); p.textContent = t; b.appendChild(p); });
+    $("#note").classList.add("on");
+  });
+  $("#noteClose").addEventListener("click", () => $("#note").classList.remove("on"));
+
+  /* ---------- 各シーン ---------- */
+  function tdots(h, n){
+    const t = document.createElement("div"); t.className = "tdots";
+    for(let i=0;i<n;i++) t.appendChild(document.createElement("i"));
+    h.appendChild(t); return t;
+  }
+  function fillDots(t, k){ [...t.children].forEach((d,i) => d.classList.toggle("on", i < k)); }
+
+  const R = {};
+  R.intro = (h, s, fin) => {
+    h.innerHTML = '<div class="introArt">' + monk(cur.robe) + '<div class="badge">' + cur.badge + '</div></div><div class="nm">' + cur.name + '</div>';
+    fin();
+  };
+
+  R.tap = (h, s, fin) => {
+    const b = document.createElement("button"); b.className = "bigTap";
+    if(s.art === "monk") b.innerHTML = monk(cur.robe); else b.textContent = s.art;
+    h.appendChild(b); const t = tdots(h, s.n); let k = 0;
+    b.addEventListener("pointerdown", () => {
+      audio(); if(k >= s.n) return; k++;
+      retrigger(b, "bounce"); playSnd(s.snd, k); fillDots(t, k);
+      const [x,y] = centerOf(b); floatText(x, y-60, s.word); burst(x, y, ["✨","⭐"], 4);
+      if(s.speak) say(s.word, .8);
+      if(k >= s.n) fin();
+    });
+  };
+
+  R.walk7 = (h, s, fin) => {
+    const tr = document.createElement("div"); tr.className = "track";
+    const slots = [];
+    for(let i=0;i<7;i++){
+      const e = document.createElement("span"); e.className = "slot"; e.textContent = "🪷"; e.style.left = (14 + i*12.5) + "%"; tr.appendChild(e); slots.push(e);
+    }
+    const mk = document.createElement("div"); mk.id = "mk"; mk.innerHTML = monk(cur.robe); tr.appendChild(mk);
+    h.appendChild(tr);
+    const hint = document.createElement("div"); hint.className = "hint"; hint.textContent = "👆 タッチで あるこう"; h.appendChild(hint);
+    let k = 0;
+    h.onpointerdown = () => {
+      audio(); if(k >= 7) return; k++;
+      mk.style.left = (10 + k*12.5) + "%"; slots[k-1].classList.add("on");
+      tone(scale[(k-1)%7],0,.4,"sine",.22); say(NUMS[k], .85);
+      if(k >= 7){ const [x,y] = centerOf(mk); burst(x,y-30,["🪷","✨","⭐"],8); hint.textContent = "ななほ！ はなが さいたね"; fin(); }
+    };
+    cleanFns.push(() => { h.onpointerdown = null; });
+  };
+
+  R.breath = (h, s, fin) => {
+    const b = document.createElement("button"); b.className = "breath"; b.textContent = "すー"; h.appendChild(b);
+    const t = tdots(h, s.n); let k = 0;
+    b.addEventListener("pointerdown", () => {
+      audio(); if(k >= s.n) return; k++;
+      const inhale = k % 2 === 1;
+      b.style.transform = inhale ? "scale(1)" : "scale(.6)"; b.textContent = inhale ? "はー" : "すー";
+      sweep(inhale ? 300 : 500, inhale ? 500 : 300, 1, "sine", .12); fillDots(t, k);
+      say(inhale ? "すー" : "はー", .7);
+      if(k >= s.n) fin();
+    });
+    const hint = document.createElement("div"); hint.className = "hint"; hint.textContent = "👆 タッチで いきを すって はいて"; h.appendChild(hint);
+    later(() => { b.style.transform = "scale(.6)"; }, 50);
+  };
+
+  R.gather = (h, s, fin) => {
+    const w = document.createElement("div"); w.className = "gwrap";
+    w.innerHTML = '<div class="c">🪷</div>'; h.appendChild(w);
+    const people = ["👦","👧","👵","👴","👩","👨"], words = ["こんにちは","いっしょに","おいで","ようこそ","ありがとう","みんな いっしょ"];
+    const ps = people.map((e,i) => {
+      const a = (i/6)*Math.PI*2 - Math.PI/2, p = document.createElement("span"); p.className = "gp"; p.textContent = e;
+      p.style.left = (50 + Math.cos(a)*40) + "%"; p.style.top = (50 + Math.sin(a)*40) + "%"; w.appendChild(p); return p;
+    });
+    let k = 0;
+    h.onpointerdown = () => {
+      audio(); if(k >= s.n) return; ps[k].classList.add("on"); say(words[k], .85); tone(scale[k%7],0,.5,"sine",.2); k++;
+      if(k >= s.n){ const [x,y] = centerOf(w); burst(x,y,["💗","✨","🌟"],10); fin(); }
+    };
+    cleanFns.push(() => { h.onpointerdown = null; });
+  };
+
+  R.lamps = (h, s, fin) => {
+    const w = document.createElement("div"); w.className = "lwrap"; w.innerHTML = '<div class="mt">⛰️</div><div class="lrow"></div><div class="dark"></div>';
+    h.appendChild(w); const row = w.querySelector(".lrow"), dark = w.querySelector(".dark"); let k = 0;
+    h.onpointerdown = () => {
+      audio(); if(k >= s.n) return; k++;
+      const l = document.createElement("span"); l.textContent = "🪔"; row.appendChild(l);
+      dark.style.opacity = String(1 - k/s.n); tone(scale[(k-1)%7],0,.5,"sine",.2);
+      const [x,y] = centerOf(l); burst(x,y,["✨"],3);
+      if(k >= s.n){ say("ひとつの あかりが みんなを てらしたね"); fin(); }
+    };
+    cleanFns.push(() => { h.onpointerdown = null; });
+  };
+
+  R.pour = (h, s, fin) => {
+    const tea = s.v === "tea";
+    h.innerHTML = '<div class="vtop">' + (tea ? "🫖" : "🌧️") + '</div><div class="vessel ' + (tea ? "" : "pond") + '"><div class="fill" style="background:' + (tea ? "#9ccc65" : "#4aa3e0") + '"></div></div><div class="steam"></div>';
+    const fill = h.querySelector(".fill"), steam = h.querySelector(".steam"); let k = 0;
+    h.onpointerdown = () => {
+      audio(); if(k >= s.n) return; k++;
+      fill.style.height = (k/s.n*88) + "%"; sweep(900, 1300, .4, "sine", .1);
+      floatText(innerWidth/2, innerHeight*.4, tea ? "とくとく" : "ざーざー");
+      if(k >= s.n){ if(tea){ steam.textContent = "♨️ ♨️ ♨️"; say("ふーふー。ほっと ひとやすみ"); } else say("いけが いっぱいに なったよ"); fin(); }
+    };
+    cleanFns.push(() => { h.onpointerdown = null; });
+  };
+
+  R.sun = (h, s, fin) => {
+    h.innerHTML = '<div class="sky"></div><div class="sun">☀️</div><button class="drum" aria-label="たいこ">🥁</button>';
+    const sun = h.querySelector(".sun"), drum = h.querySelector(".drum"); let k = 0;
+    drum.addEventListener("pointerdown", () => {
+      audio(); if(k >= s.n) return; k++;
+      retrigger(drum, "hit"); sndDrum(); sun.style.bottom = (k/s.n*58) + "%";
+      const [x,y] = centerOf(drum); floatText(x, y-80, "どん");
+      if(k >= s.n){ burst(innerWidth/2, innerHeight*.35, ["☀️","✨","⭐"], 10); say("あさひが のぼったよ"); fin(); }
+    });
+  };
+
+  R.daruma = (h, s, fin) => {
+    const eye = s.m === "eye";
+    const w = document.createElement("div"); w.className = "dwrap"; w.innerHTML = darumaSvg(0); h.appendChild(w);
+    let k = 0; const t = tdots(h, s.n);
+    w.addEventListener("pointerdown", () => {
+      audio(); if(k >= s.n) return; k++; fillDots(t, k);
+      if(eye){
+        const el = w.querySelector(k === 1 ? "#pl" : "#pr"); if(el) el.setAttribute("opacity","1");
+        tone(scale[k*2],0,.5,"sine",.22); say(k === 1 ? "ひだりの め" : "ねがいごと かなった");
+        if(k >= s.n){ const [x,y] = centerOf(w); burst(x,y,["⭐","✨","🌟"],10); fin(); }
+      } else {
+        w.style.setProperty("--a", (k%2 ? 38 : -38) + "deg"); retrigger(w, "wob");
+        sweep(260, 520, .35, "triangle", .2); say("よいしょ", .9);
+        if(k >= s.n){ later(() => { const [x,y] = centerOf(w); burst(x,y,["⭐","✨"],8); say("ななころび やおき"); }, 900); fin(); }
+      }
+    });
+  };
+
+  function canvasIn(h, cls){
+    const w = document.createElement("div"); w.className = "cwrap " + cls; const c = document.createElement("canvas"); w.appendChild(c); h.appendChild(w);
+    const r = w.getBoundingClientRect(); c.width = Math.max(200, Math.round(r.width)); c.height = Math.max(200, Math.round(r.height));
+    return {w, c, ctx:c.getContext("2d")};
+  }
+  R.wipe = (h, s, fin) => {
+    const {w, c, ctx} = canvasIn(h, "floor");
+    ctx.fillStyle = "rgba(120,98,66,.92)"; ctx.fillRect(0,0,c.width,c.height);
+    for(let i=0;i<260;i++){ ctx.fillStyle = "rgba(90,70,45," + (Math.random()*.5) + ")"; ctx.beginPath(); ctx.arc(Math.random()*c.width, Math.random()*c.height, 2+Math.random()*6, 0, 7); ctx.fill(); }
+    let down = false, last = null, moves = 0, finished = false;
+    function pos(e){ const r = c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width, (e.clientY-r.top)*c.height/r.height]; }
+    function clearedRatio(){
+      let hit = 0, tot = 0;
+      for(let gx=0; gx<14; gx++) for(let gy=0; gy<14; gy++){
+        const d = ctx.getImageData(Math.floor((gx+.5)*c.width/14), Math.floor((gy+.5)*c.height/14), 1, 1).data; tot++; if(d[3] < 40) hit++;
+      }
+      return hit/tot;
+    }
+    c.addEventListener("pointerdown", e => { audio(); down = true; last = pos(e); try{ c.setPointerCapture(e.pointerId); }catch(x){} });
+    c.addEventListener("pointermove", e => {
+      if(!down) return; const p = pos(e);
+      ctx.globalCompositeOperation = "destination-out"; ctx.lineWidth = Math.max(64, c.width*.18); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; moves++;
+      if(moves % 6 === 0) tone(300+Math.random()*100,0,.06,"triangle",.05);
+      if(!finished && moves % 8 === 0 && clearedRatio() > .6){
+        finished = true; c.style.transition = "opacity .5s"; c.style.opacity = "0";
+        const [x,y] = centerOf(w); burst(x,y,["✨","⭐","🌟"],12); say("ぴかぴか！"); fin();
+      }
+    });
+    const up = () => { down = false; };
+    c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
+  };
+
+  R.draw = (h, s, fin) => {
+    const {w, c, ctx} = canvasIn(h, "paper");
+    let down = false, last = null, len = 0, finished = false;
+    function pos(e){ const r = c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width, (e.clientY-r.top)*c.height/r.height]; }
+    c.addEventListener("pointerdown", e => { audio(); down = true; last = pos(e); try{ c.setPointerCapture(e.pointerId); }catch(x){} });
+    c.addEventListener("pointermove", e => {
+      if(!down) return; const p = pos(e);
+      ctx.strokeStyle = "#2b2b2b"; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      len += Math.hypot(p[0]-last[0], p[1]-last[1]); last = p;
+      if(!finished && len > 600){ finished = true; const [x,y] = centerOf(w); burst(x,y,["✨","⭐","🌟"],10); say("じょうず！ すてきな え だね"); fin(); }
+    });
+    const up = () => { down = false; };
+    c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
+  };
+
+  R.boat = (h, s, fin) => {
+    h.innerHTML = '<div class="sea"></div><div id="bmsg">1かいめ</div><div id="goal">🗾</div><div id="boat">⛵</div><button id="bgo">しゅっぱつ！</button>';
+    const boat = h.querySelector("#boat"), msg = h.querySelector("#bmsg"), go = h.querySelector("#bgo");
+    let attempt = 0, busy = false;
+    msg.textContent = ORD[1];
+    go.addEventListener("click", () => {
+      audio(); if(busy) return; busy = true; attempt++;
+      msg.textContent = ORD[attempt]; sweep(300, 600, 1.2, "sine", .1);
+      if(attempt < 6){
+        boat.style.left = "46%"; boat.style.transform = "rotate(-12deg)";
+        later(() => { floatText(innerWidth/2, innerHeight*.45, "ざぶーん"); sndOops(); boat.style.transform = "rotate(14deg)"; }, 1300);
+        later(() => { boat.style.left = "4%"; boat.style.transform = "rotate(0)"; msg.textContent = ORD[attempt] + "は もどったよ。もういちど！"; say(ORD[attempt] + "は もどったよ。もういちど"); }, 1900);
+        later(() => { busy = false; msg.textContent = ORD[attempt+1]; }, 3400);
+      } else {
+        boat.style.left = "68%";
+        later(() => { msg.textContent = "にほんに ついたよ！"; say("ろっかいめで、にほんに ついたよ！ やったー！"); const [x,y] = centerOf(boat); burst(x,y,["🌸","✨","⭐","🌟"],12); go.style.display = "none"; fin(); }, 1500);
+      }
+    });
+  };
+
+  R.end = h => {
+    addStamp(cur.id);
+    h.innerHTML = '<div class="end"><div class="star">⭐</div><div class="tk">' + cur.take + '</div><div class="introArt" style="width:min(30vw,120px)">' + monk(cur.robe) + '</div>'
+      + '<div class="row"><button class="btn" id="eHome">ほかの ひと</button><button class="btn alt" id="eAgain">もういちど</button></div></div>';
+    sndCheer(); later(() => say(cur.name + "の おはなし、おしまい。" + cur.take), 300);
+    burst(innerWidth/2, innerHeight*.3, ["⭐","✨","🌟"], 12);
+    h.querySelector("#eHome").addEventListener("click", () => { audio(); sndTap(); show("home"); });
+    h.querySelector("#eAgain").addEventListener("click", () => { audio(); sndTap(); si = 0; enter(); });
+  };
+
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("gesturestart", e => e.preventDefault());
+  buildHome();
+})();
+</script>
+</body>
+</html>
