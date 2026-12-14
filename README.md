@@ -13,7 +13,8 @@ apps/<app-id>/      # 各アプリ（それぞれ単一の index.html）
 ## アプリを追加する手順
 
 1. `apps/<app-id>/index.html` を作る（外部ファイルに頼らない単一HTMLが前提）
-2. `apps.json` に1件追加する（`id` / `title` / `emoji` / `age` / `description` / `path`）
+2. `apps.json` に1件追加する（`id` / `title` / `emoji` / `age` / `description` / `path` / `category`）
+   - `category` は `kotoba`（ことば・かず）/ `seikatsu`（せいかつ）/ `hito`（ひと・かぞく）/ `sekai`（せかい・のりもの）/ `ohanashi`（おはなし・こころ）。新しいジャンルは `index.html` の `CATS` に追加する
 3. `main` に push する。1〜2分で公開される
 
 ## 方針

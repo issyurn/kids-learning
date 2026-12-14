@@ -6,17 +6,27 @@
 <title>こどもの まなびば</title>
 <style>
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
   body{margin:0;background:#fff6dd;color:#5a4636;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif}
-  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
-  h1{text-align:center;color:#ff7a59;font-size:clamp(28px,7vw,40px);margin:8px 0 4px}
-  .lead{text-align:center;color:#a38f72;margin:0 0 24px}
-  #list{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-  a.card{display:block;background:#fff;border-radius:24px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 6px 0 #e6d7b5}
-  a.card:active{transform:translateY(4px);box-shadow:0 2px 0 #e6d7b5}
-  .em{font-size:64px;line-height:1}
-  .t{font-size:22px;font-weight:700;margin:8px 0 2px}
-  .age{display:inline-block;font-size:13px;background:#ffe3d9;color:#d4502c;border-radius:99px;padding:2px 10px}
-  .d{margin:8px 0 0;font-size:15px;line-height:1.5}
+  main{max-width:720px;margin:0 auto;padding:20px 14px 56px}
+  h1{text-align:center;color:#ff7a59;font-size:clamp(28px,7vw,40px);margin:8px 0 2px}
+  .lead{text-align:center;color:#a38f72;margin:0 0 14px;font-size:14px}
+  #nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;margin:0 -2px 6px;background:linear-gradient(#fff6dd 80%,rgba(255,246,221,0));scrollbar-width:none}
+  #nav::-webkit-scrollbar{display:none}
+  #nav a{flex:none;text-decoration:none;color:#fff;font-weight:800;font-size:14px;border-radius:99px;padding:8px 14px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+  #nav a:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+  section{margin:18px 0 8px}
+  section h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:19px}
+  section h2 .bar{width:8px;height:24px;border-radius:4px;display:block}
+  section h2 small{font-size:12px;font-weight:600;color:#a38f72}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+  a.card{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:14px 12px 12px;text-decoration:none;color:inherit;box-shadow:0 5px 0 #e6d7b5;min-height:150px}
+  a.card:active{transform:translateY(3px);box-shadow:0 2px 0 #e6d7b5}
+  .em{font-size:46px;line-height:1}
+  .t{font-size:16px;font-weight:800;margin:8px 0 4px;line-height:1.3}
+  .d{margin:0 0 8px;font-size:12px;line-height:1.45;color:#8a7760;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .age{margin-top:auto;align-self:flex-start;font-size:11px;background:#ffe3d9;color:#d4502c;border-radius:99px;padding:2px 9px}
   .err{text-align:center;color:#a38f72}
 </style>
 </head>
@@ -24,20 +34,41 @@
 <main>
   <h1>こどもの まなびば</h1>
   <p class="lead">タッチして あそべる ミニアプリ</p>
+  <nav id="nav" aria-label="ジャンル"></nav>
   <div id="list"></div>
   <p class="err" id="err" hidden>アプリ一覧を読み込めませんでした。</p>
 </main>
 <script>
+// ジャンルの ならびと いろ。apps.json の category と対応
+const CATS = [
+  {id:"kotoba",  name:"ことば・かず",     em:"🔤", color:"#ff7a59", sub:"もじ・えいご・かず・かたち"},
+  {id:"seikatsu",name:"せいかつ",         em:"🌞", color:"#f59e0b", sub:"いちにち・ごはん・おかいもの"},
+  {id:"hito",    name:"ひと・かぞく",     em:"👨‍👩‍👦", color:"#e86aa8", sub:"かぞく・ともだち"},
+  {id:"sekai",   name:"せかい・のりもの", em:"🌏", color:"#3a9ad9", sub:"ちきゅう・くるま"},
+  {id:"ohanashi",name:"おはなし・こころ", em:"🪷", color:"#8e5bd6", sub:"ほとけさまの おはなし"}
+];
+const OTHER = {id:"other", name:"そのほか", em:"📦", color:"#8a7760", sub:""};
+
 fetch("apps.json").then(r => r.json()).then(apps => {
-  const list = document.getElementById("list");
-  apps.forEach(a => {
-    const el = document.createElement("a");
-    el.className = "card"; el.href = a.path;
-    const em = document.createElement("div"); em.className = "em"; em.textContent = a.emoji;
-    const t = document.createElement("div"); t.className = "t"; t.textContent = a.title;
-    const age = document.createElement("span"); age.className = "age"; age.textContent = a.age;
-    const d = document.createElement("p"); d.className = "d"; d.textContent = a.description;
-    el.append(em, t, age, d); list.appendChild(el);
+  const list = document.getElementById("list"), nav = document.getElementById("nav");
+  const known = new Set(CATS.map(c => c.id));
+  const groups = CATS.concat([OTHER]).map(c => ({cat:c, items:apps.filter(a => c === OTHER ? !known.has(a.category) : a.category === c.id)})).filter(g => g.items.length);
+  groups.forEach(g => {
+    const link = document.createElement("a"); link.href = "#cat-" + g.cat.id; link.textContent = g.cat.em + " " + g.cat.name; link.style.background = g.cat.color; nav.appendChild(link);
+    const sec = document.createElement("section"); sec.id = "cat-" + g.cat.id;
+    const h = document.createElement("h2"); const bar = document.createElement("span"); bar.className = "bar"; bar.style.background = g.cat.color;
+    h.append(bar, document.createTextNode(g.cat.name + " "));
+    if(g.cat.sub){ const sm = document.createElement("small"); sm.textContent = g.cat.sub; h.appendChild(sm); }
+    const grid = document.createElement("div"); grid.className = "grid";
+    g.items.forEach(a => {
+      const el = document.createElement("a"); el.className = "card"; el.href = a.path;
+      const em = document.createElement("div"); em.className = "em"; em.textContent = a.emoji;
+      const t = document.createElement("div"); t.className = "t"; t.textContent = a.title;
+      const d = document.createElement("p"); d.className = "d"; d.textContent = a.description;
+      const age = document.createElement("span"); age.className = "age"; age.textContent = a.age;
+      el.append(em, t, d, age); grid.appendChild(el);
+    });
+    sec.append(h, grid); list.appendChild(sec);
   });
 }).catch(() => { document.getElementById("err").hidden = false; });
 </script>

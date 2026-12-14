@@ -5,15 +5,8 @@
     "emoji": "🎈",
     "age": "2歳〜",
     "description": "どうぶつ・いろ・かず・かたち・ふうせん。タッチして遊ぶ入門アプリ。",
-    "path": "apps/ponpon-asobi/"
-  },
-  {
-    "id": "kuruma-asobi",
-    "title": "ぶっぶー くるまあそび",
-    "emoji": "🚒",
-    "age": "2歳〜",
-    "description": "くるまを はしらせて かぞえよう。はたらく くるま、しんごう、どれかな？クイズ。",
-    "path": "apps/kuruma-asobi/"
+    "path": "apps/ponpon-asobi/",
+    "category": "kotoba"
   },
   {
     "id": "moji-asobi",
@@ -21,31 +14,8 @@
     "emoji": "あ",
     "age": "2歳〜（ゆっくりでOK）",
     "description": "あいうえおを タッチして えと ことばに であう。おぼえなくて いいよ。",
-    "path": "apps/moji-asobi/"
-  },
-  {
-    "id": "otera-asobi",
-    "title": "てをあわせて ありがとう",
-    "emoji": "🙏",
-    "age": "2歳〜",
-    "description": "おてらの かね、もくぎょ、はすの はな。げんじょうさんの たびも いっしょに あるこう。",
-    "path": "apps/otera-asobi/"
-  },
-  {
-    "id": "osho-no-ohanashi",
-    "title": "おしょうさんの おはなし",
-    "emoji": "🪷",
-    "age": "2歳〜",
-    "description": "おしゃかさま、だるま、がんじん、くうかい、どうげん…。11人の おぼうさんの おはなしを あそびながら たどろう。",
-    "path": "apps/osho-no-ohanashi/"
-  },
-  {
-    "id": "kazoku-no-onamae",
-    "title": "かぞくの おなまえ",
-    "emoji": "👨‍👩‍👦",
-    "age": "1歳半〜",
-    "description": "まま・ぱぱ・じいじ・ばあば・おじちゃん、そして わんちゃんたち。タッチで なまえを きいて、どこかな？で あそぼう。かぞくの しゃしんも とうろく できるよ。",
-    "path": "apps/kazoku-no-onamae/"
+    "path": "apps/moji-asobi/",
+    "category": "kotoba"
   },
   {
     "id": "eigo-asobi",
@@ -53,7 +23,8 @@
     "emoji": "🔤",
     "age": "2歳〜",
     "description": "Animals、Cars、Colors、Count、ABC。えいごの ことばを きいて、タッチで あそぼう。Where is the cat? の ききとり あそびも。",
-    "path": "apps/eigo-asobi/"
+    "path": "apps/eigo-asobi/",
+    "category": "kotoba"
   },
   {
     "id": "sansu-asobi",
@@ -61,39 +32,8 @@
     "emoji": "🔢",
     "age": "2歳〜",
     "description": "かぞえよう、いくつ？、おおい・すくない、おなじ かたち、つぎは どれ？。タッチで たのしく かずと かたちに なかよし。",
-    "path": "apps/sansu-asobi/"
-  },
-  {
-    "id": "shokuiku-asobi",
-    "title": "ぽんぽん ごはん",
-    "emoji": "🥕",
-    "age": "2歳〜",
-    "description": "たべもの ずかん、どこで できる？、いろいろ いろ、もぐもぐ ごはん（いただきます・ごちそうさま）、サンドイッチ つくり、ぱくぱく たべて おおきくなる あそび。",
-    "path": "apps/shokuiku-asobi/"
-  },
-  {
-    "id": "keizai-asobi",
-    "title": "ぽんぽん おかいもの",
-    "emoji": "🛒",
-    "age": "2歳〜",
-    "description": "コインで おかいもの、おみせやさん、おてつだいで コインを ためる、ちょきん、はたらく ひと。おかねの ふしぎに ふれよう。",
-    "path": "apps/keizai-asobi/"
-  },
-  {
-    "id": "tomodachi-asobi",
-    "title": "ぽんぽん ともだち",
-    "emoji": "🧑‍🤝‍🧑",
-    "age": "2歳〜",
-    "description": "ともだちを よんで あつまろう。ごあいさつ、かして・どうぞ、みんなで ダンス。ともだち たくさん、たのしいな！",
-    "path": "apps/tomodachi-asobi/"
-  },
-  {
-    "id": "chikyu-asobi",
-    "title": "ぽんぽん ちきゅう",
-    "emoji": "🌏",
-    "age": "2歳〜",
-    "description": "おうち→とうきょう→にほん→うみの むこうの くに→まんまるの ちきゅう→うちゅう。だんだん ひろがる ちきゅうの たび。",
-    "path": "apps/chikyu-asobi/"
+    "path": "apps/sansu-asobi/",
+    "category": "kotoba"
   },
   {
     "id": "ichinichi-asobi",
@@ -101,6 +41,79 @@
     "emoji": "🌞",
     "age": "2歳〜",
     "description": "おきる→あさごはん→あそぶ→おかたづけ→おひるね→ひるごはん→ばんごはん→おふろ→はみがき→おやすみ。いちにちの ながれを たいけん。つぎは なにかな？ クイズも。",
-    "path": "apps/ichinichi-asobi/"
+    "path": "apps/ichinichi-asobi/",
+    "category": "seikatsu"
+  },
+  {
+    "id": "shokuiku-asobi",
+    "title": "ぽんぽん ごはん",
+    "emoji": "🥕",
+    "age": "2歳〜",
+    "description": "たべもの ずかん、どこで できる？、いろいろ いろ、もぐもぐ ごはん（いただきます・ごちそうさま）、サンドイッチ つくり、ぱくぱく たべて おおきくなる あそび。",
+    "path": "apps/shokuiku-asobi/",
+    "category": "seikatsu"
+  },
+  {
+    "id": "keizai-asobi",
+    "title": "ぽんぽん おかいもの",
+    "emoji": "🛒",
+    "age": "2歳〜",
+    "description": "コインで おかいもの、おみせやさん、おてつだいで コインを ためる、ちょきん、はたらく ひと。おかねの ふしぎに ふれよう。",
+    "path": "apps/keizai-asobi/",
+    "category": "seikatsu"
+  },
+  {
+    "id": "kazoku-no-onamae",
+    "title": "かぞくの おなまえ",
+    "emoji": "👨‍👩‍👦",
+    "age": "1歳半〜",
+    "description": "まま・ぱぱ・じいじ・ばあば・おじちゃん、そして わんちゃんたち。タッチで なまえを きいて、どこかな？で あそぼう。かぞくの しゃしんも とうろく できるよ。",
+    "path": "apps/kazoku-no-onamae/",
+    "category": "hito"
+  },
+  {
+    "id": "tomodachi-asobi",
+    "title": "ぽんぽん ともだち",
+    "emoji": "🧑‍🤝‍🧑",
+    "age": "2歳〜",
+    "description": "ともだちを よんで あつまろう。ごあいさつ、かして・どうぞ、みんなで ダンス。ともだち たくさん、たのしいな！",
+    "path": "apps/tomodachi-asobi/",
+    "category": "hito"
+  },
+  {
+    "id": "chikyu-asobi",
+    "title": "ぽんぽん ちきゅう",
+    "emoji": "🌏",
+    "age": "2歳〜",
+    "description": "おうち→とうきょう→にほん→うみの むこうの くに→まんまるの ちきゅう→うちゅう。だんだん ひろがる ちきゅうの たび。",
+    "path": "apps/chikyu-asobi/",
+    "category": "sekai"
+  },
+  {
+    "id": "kuruma-asobi",
+    "title": "ぶっぶー くるまあそび",
+    "emoji": "🚒",
+    "age": "2歳〜",
+    "description": "くるまを はしらせて かぞえよう。はたらく くるま、しんごう、どれかな？クイズ。",
+    "path": "apps/kuruma-asobi/",
+    "category": "sekai"
+  },
+  {
+    "id": "otera-asobi",
+    "title": "てをあわせて ありがとう",
+    "emoji": "🙏",
+    "age": "2歳〜",
+    "description": "おてらの かね、もくぎょ、はすの はな。げんじょうさんの たびも いっしょに あるこう。",
+    "path": "apps/otera-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "osho-no-ohanashi",
+    "title": "おしょうさんの おはなし",
+    "emoji": "🪷",
+    "age": "2歳〜",
+    "description": "おしゃかさま、だるま、がんじん、くうかい、どうげん…。11人の おぼうさんの おはなしを あそびながら たどろう。",
+    "path": "apps/osho-no-ohanashi/",
+    "category": "ohanashi"
   }
 ]
