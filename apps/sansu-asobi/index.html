@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ぽんぽん さんすう</title>
+<meta name="claude:search" content="Gentle early math play app for toddlers in Japanese. Tap objects to count them one by one, choose how many there are, compare more and fewer or big and small, match shapes and finish simple patterns. No scores or time limits, with cheerful sounds and a spoken voice. Bright rounded cartoon look with emoji. Also known as a toddler counting game.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{height:100dvh;overflow:hidden;background:#fff6dd;color:#4a3b2e;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 84px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+  .screen.on{display:flex}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 0;pointer-events:none}
+  #bar button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fff;
+    box-shadow:0 4px 0 #e6d7b5;font-size:32px;display:grid;place-items:center}
+  #bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d7b5}
+  #homeBtn.hide{visibility:hidden}
+  h1{margin:0 0 10px;text-align:center;font-size:clamp(28px,8vw,44px);letter-spacing:.05em;color:#ff7a59}
+  .menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
+  .menu button{border:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-weight:800;font-size:clamp(18px,5.2vw,26px);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.14);padding:6px}
+  .menu button .ic{font-size:clamp(46px,14vw,80px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+  .menu button:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .menu button:last-child{grid-column:1 / 3}
+
+  .qTop{display:flex;align-items:center;justify-content:center;gap:14px;min-height:92px}
+  .qText{font-size:clamp(26px,8vw,42px);font-weight:900;text-align:center;color:#b5532a}
+  .again{width:70px;height:70px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #e6d7b5;font-size:34px;flex:none}
+  .bit{position:fixed;z-index:60;pointer-events:none;font-size:34px;line-height:1}
+  .wig{animation:wig .5s}
+  @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg) scale(1.03)}}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+  @keyframes boing{0%{transform:scale(.3)}60%{transform:scale(1.15)}80%{transform:scale(.96)}100%{transform:scale(1)}}
+
+  /* count */
+  #cField{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px;min-height:0;position:relative}
+  .item{position:relative;border:0;background:transparent;font-size:min(22vw,100px);line-height:1;padding:0;display:grid;place-items:center}
+  .item .bd{position:absolute;top:2px;right:10%;background:#ff7a59;color:#fff;border-radius:50%;width:min(11vw,44px);height:min(11vw,44px);
+    display:none;place-items:center;font-size:min(7vw,28px);font-weight:900}
+  .item.done{opacity:.55}
+  .item.done .bd{display:grid;animation:boing .4s}
+  #cTotal{position:absolute;inset:0;display:none;place-items:center;background:rgba(255,246,221,.92);border-radius:30px;z-index:5}
+  #cTotal.on{display:grid;animation:boing .5s}
+  #cTotal .n{font-size:min(60vw,300px);font-weight:900;color:#ff7a59;line-height:1;text-align:center}
+  #cTotal .t{font-size:clamp(28px,9vw,44px);font-weight:900;color:#b5532a;text-align:center}
+
+  /* how many */
+  #hField{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-content:center;justify-content:center;padding:6px;min-height:0;background:#fff;border-radius:28px;box-shadow:0 5px 0 #e6d7b5}
+  #hField span{font-size:min(20vw,92px);line-height:1}
+  #hOpts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;min-height:min(30vw,130px)}
+  .num{border:0;border-radius:26px;color:#fff;font-weight:900;font-size:clamp(56px,20vw,100px);box-shadow:0 6px 0 rgba(0,0,0,.2);line-height:1;padding:8px 0}
+  .num:active{transform:translateY(4px)}
+
+  /* compare */
+  #pField{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+  .box{border:0;border-radius:28px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
+    gap:4px;padding:10px;min-height:0;overflow:hidden}
+  .box:active{transform:translateY(4px)}
+  .box span{line-height:1}
+
+  /* shape / pattern */
+  #sTarget{display:flex;justify-content:center;margin-bottom:8px}
+  #sTarget svg{width:min(34vw,150px);height:auto}
+  #sOpts,#tOpts{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-height:0;align-content:center}
+  .opt{border:0;border-radius:26px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:grid;place-items:center;padding:10px;aspect-ratio:1;min-height:0}
+  .opt:active{transform:translateY(4px)}
+  .opt svg{width:80%;height:auto}
+  .opt .e{font-size:min(20vw,86px);line-height:1}
+  #tSeq{display:flex;gap:8px;justify-content:center;align-items:center;padding:14px 4px;background:#fff;border-radius:28px;box-shadow:0 5px 0 #e6d7b5;margin-bottom:12px}
+  #tSeq span{font-size:min(15vw,66px);line-height:1}
+  #tSeq .q{width:min(15vw,66px);height:min(15vw,66px);border:4px dashed #e8b090;border-radius:16px;display:grid;place-items:center;color:#e8b090;font-size:min(10vw,40px);font-weight:900}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <button id="homeBtn" class="hide" aria-label="ホーム">🏠</button>
+  <button id="soundBtn" aria-label="おと">🔊</button>
+</div>
+
+<section id="home" class="screen on">
+  <h1>ぽんぽん さんすう</h1>
+  <div class="menu">
+    <button data-go="count" style="background:#4cc36b"><span class="ic">☝️</span>かぞえよう</button>
+    <button data-go="howmany" style="background:#3a9ad9"><span class="ic">❓</span>いくつ？</button>
+    <button data-go="compare" style="background:#e8452c"><span class="ic">⚖️</span>おおい・おおきい</button>
+    <button data-go="shape" style="background:#8e5bd6"><span class="ic">🔷</span>おなじ かたち</button>
+    <button data-go="pattern" style="background:#ec6a9a"><span class="ic">🚗🚌</span>つぎは どれ？</button>
+  </div>
+</section>
+
+<section id="count" class="screen">
+  <div id="cField"><div id="cTotal"><div><div class="n" id="cN"></div><div class="t" id="cT"></div></div></div></div>
+</section>
+
+<section id="howmany" class="screen">
+  <div class="qTop"><div class="qText">いくつ かな？</div><button class="again" id="hAgain" aria-label="もういちど">🔊</button></div>
+  <div id="hField"></div><div id="hOpts"></div>
+</section>
+
+<section id="compare" class="screen">
+  <div class="qTop"><div class="qText" id="pText"></div><button class="again" id="pAgain" aria-label="もういちど">🔊</button></div>
+  <div id="pField"></div>
+</section>
+
+<section id="shape" class="screen">
+  <div class="qTop"><div class="qText">おなじは どれ？</div><button class="again" id="sAgain" aria-label="もういちど">🔊</button></div>
+  <div id="sTarget"></div><div id="sOpts"></div>
+</section>
+
+<section id="pattern" class="screen">
+  <div class="qTop"><div class="qText">つぎは どれ？</div><button class="again" id="tAgain" aria-label="もういちど">🔊</button></div>
+  <div id="tSeq"></div><div id="tOpts"></div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  let soundOn = true;
+
+  /* ---------- 音・こえ ---------- */
+  let ac = null;
+  function audio(){
+    try{ if(!ac){ const C = window.AudioContext || window.webkitAudioContext; if(C) ac = new C(); }
+      if(ac && ac.state === "suspended") ac.resume(); }catch(e){}
+    return ac;
+  }
+  function tone(freq, start, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (start||0);
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  const scale = [523,587,659,784,880,988,1047,1175,1319,1568];
+  function sndTap(){ tone(660,0,.12,"sine",.16); tone(880,.07,.15,"sine",.12); }
+  function sndCheer(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,"sine",.18)); }
+  function sndOops(){ tone(300,0,.18,"triangle",.14); tone(240,.12,.22,"triangle",.14); }
+  let jaVoice = null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+    if(!vs.length) return;
+    jaVoice = vs.find(v => /kyoko|o-ren|nanami|haruka|google|siri/i.test(v.name)) || vs[0];
+  }
+  if("speechSynthesis" in window){ pickVoice(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function say(text, rate){
+    if(!soundOn || !("speechSynthesis" in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP"; u.rate = rate || .8; u.pitch = 1.05; u.volume = 1;
+      if(jaVoice) u.voice = jaVoice;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function burst(x, y, chars, n){
+    chars = chars || ["⭐","✨","💖","🌟"];
+    for(let i=0;i<(n||8);i++){
+      const s = document.createElement("span"); s.className = "bit"; s.textContent = chars[i % chars.length];
+      s.style.left = x+"px"; s.style.top = y+"px"; document.body.appendChild(s);
+      const ang = Math.random()*Math.PI*2, d = 70 + Math.random()*90;
+      const a = s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+        {transform:`translate(calc(-50% + ${Math.cos(ang)*d}px),calc(-50% + ${Math.sin(ang)*d}px)) scale(1.3)`,opacity:0}],
+        {duration:700+Math.random()*300,easing:"ease-out"});
+      a.onfinish = () => s.remove();
+    }
+  }
+  function centerOf(el){ const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
+  function retrigger(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+  function rnd(n){ return Math.floor(Math.random()*n); }
+
+  const NUM = ["","いち","に","さん","よん","ご","ろく","なな","はち","きゅう","じゅう"];
+  const KO = ["","いっこ","にこ","さんこ","よんこ","ごこ","ろっこ","ななこ","はっこ","きゅうこ","じゅっこ"];
+  const OBJ = ["🍎","🚗","⭐","🐥","🍓","🚌","🐟","🍊"];
+  const COLS = ["#e8452c","#3a9ad9","#4cc36b","#8e5bd6","#f59e0b","#ec6a9a"];
+
+  /* ---------- 画面切り替え ---------- */
+  let current = "home", timer = null;
+  function show(name){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    clearTimeout(timer); locked = true;
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
+    $("#homeBtn").classList.toggle("hide", name === "home");
+    current = name; rounds[name] = 0;
+    if(starters[name]) starters[name]();
+  }
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { audio(); sndTap(); show(b.dataset.go); }));
+  $("#homeBtn").addEventListener("click", () => { sndTap(); show("home"); });
+  $("#soundBtn").addEventListener("click", () => {
+    soundOn = !soundOn; $("#soundBtn").textContent = soundOn ? "🔊" : "🔇";
+    if(!soundOn){ try{ speechSynthesis.cancel(); }catch(e){} } else { audio(); sndTap(); }
+  });
+  const rounds = {}, starters = {}; let locked = true;
+  function nextLater(fn, ms){ clearTimeout(timer); timer = setTimeout(() => { if(current !== "home") fn(); }, ms || 3000); }
+  function correct(btn, msg){
+    locked = true; retrigger(btn,"wig"); sndCheer(); const [x,y] = centerOf(btn); burst(x,y,["⭐","✨","🌟","💖"],10); say(msg, .85);
+  }
+  function wrong(btn, msg){ retrigger(btn,"shake"); sndOops(); say(msg || "おしい！ もういちど", .85); }
+
+  /* ---------- かぞえよう ---------- */
+  const cField = $("#cField");
+  const cSeq = [1,2,3,3,4,5,4,5];
+  let cDone = 0, cN = 0, cEm = "🍎";
+  starters.count = () => newCount();
+  function newCount(){
+    locked = false; cDone = 0;
+    const r = rounds.count++, N = r < cSeq.length ? cSeq[r] : 3 + rnd(3);
+    cN = N; cEm = OBJ[rnd(OBJ.length)];
+    $("#cTotal").classList.remove("on");
+    [...cField.querySelectorAll(".item")].forEach(e => e.remove());
+    const cells = shuffle([0,1,2,3,4,5,6,7,8]).slice(0, N).sort((a,b) => a-b);
+    for(let i=0;i<9;i++){
+      if(cells.indexOf(i) < 0){ const e = document.createElement("div"); e.className = "item"; e.style.pointerEvents = "none"; cField.insertBefore(e, $("#cTotal")); continue; }
+      const b = document.createElement("button"); b.className = "item"; b.setAttribute("aria-label", cEm);
+      b.innerHTML = cEm + '<span class="bd"></span>';
+      b.addEventListener("click", () => tapItem(b));
+      cField.insertBefore(b, $("#cTotal"));
+    }
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "count") say("ひとつずつ タッチして かぞえよう", .8); }, 350);
+  }
+  function tapItem(b){
+    audio(); if(b.classList.contains("done") || locked && cDone >= cN) return;
+    cDone++; b.classList.add("done"); b.querySelector(".bd").textContent = cDone;
+    tone(scale[(cDone-1)%10],0,.3,"sine",.22);
+    const [x,y] = centerOf(b); burst(x,y,["✨"],3); say(NUM[cDone], .85);
+    if(cDone >= cN){
+      locked = true;
+      timer = setTimeout(() => {
+        if(current !== "count") return;
+        $("#cN").textContent = cN; $("#cT").textContent = "ぜんぶで " + KO[cN]; $("#cTotal").classList.add("on");
+        sndCheer(); burst(innerWidth/2, innerHeight*.4, ["⭐","✨","🌟"], 10); say("ぜんぶで " + KO[cN] + "！ すごいね！", .85);
+        nextLater(newCount, 3800);
+      }, 900);
+    }
+  }
+
+  /* ---------- いくつ？ ---------- */
+  let hAns = 0;
+  starters.howmany = () => newHow();
+  function newHow(){
+    locked = false;
+    const r = rounds.howmany++, N = r < 3 ? 1 + rnd(3) : 1 + rnd(5); hAns = N;
+    const em = OBJ[rnd(OBJ.length)], f = $("#hField"); f.innerHTML = "";
+    for(let i=0;i<N;i++){ const s = document.createElement("span"); s.textContent = em; f.appendChild(s); }
+    const opts = new Set([N]); while(opts.size < 3){ opts.add(1 + rnd(6)); }
+    const box = $("#hOpts"); box.innerHTML = "";
+    shuffle([...opts]).forEach((v,i) => {
+      const b = document.createElement("button"); b.className = "num"; b.style.background = COLS[(v+i) % COLS.length]; b.textContent = v; b.setAttribute("aria-label", v);
+      b.addEventListener("click", () => {
+        audio(); if(locked) return;
+        if(v === N){ correct(b, "せいかい！ " + KO[N] + "だね！"); nextLater(newHow, 3000); } else wrong(b, "おしい！ もういちど かぞえてみよう");
+      });
+      box.appendChild(b);
+    });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "howmany") say("いくつ かな？", .8); }, 350);
+  }
+  $("#hAgain").addEventListener("click", () => { audio(); sndTap(); say("いくつ かな？", .8); });
+
+  /* ---------- おおい・おおきい ---------- */
+  let pPrompt = "";
+  starters.compare = () => newCmp();
+  function newCmp(){
+    locked = false;
+    const kinds = ["many","few","big","small"], kind = kinds[rounds.compare++ % 4];
+    const em = OBJ[rnd(OBJ.length)], f = $("#pField"); f.innerHTML = "";
+    let a, b, ansIdx;
+    if(kind === "many" || kind === "few"){
+      a = 1 + rnd(3); b = a + 1 + rnd(3); if(rnd(2)) { const t = a; a = b; b = t; }
+      ansIdx = kind === "many" ? (a > b ? 0 : 1) : (a < b ? 0 : 1);
+      pPrompt = kind === "many" ? "おおいのは どっち？" : "すくないのは どっち？";
+      [a,b].forEach((n,i) => f.appendChild(mkBox(i, ansIdx, () => { const w = document.createDocumentFragment(); for(let k=0;k<n;k++){ const s = document.createElement("span"); s.style.fontSize = "min(15vw,64px)"; s.textContent = em; w.appendChild(s); } return w; })));
+    } else {
+      const big = "min(34vw,150px)", small = "min(14vw,60px)"; const bigFirst = rnd(2) === 0;
+      ansIdx = kind === "big" ? (bigFirst ? 0 : 1) : (bigFirst ? 1 : 0);
+      pPrompt = kind === "big" ? "おおきいのは どっち？" : "ちいさいのは どっち？";
+      [bigFirst, !bigFirst].forEach((isBig,i) => f.appendChild(mkBox(i, ansIdx, () => { const s = document.createElement("span"); s.style.fontSize = isBig ? big : small; s.textContent = em; return s; })));
+    }
+    $("#pText").textContent = pPrompt;
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "compare") say(pPrompt, .8); }, 350);
+  }
+  function mkBox(i, ans, content){
+    const b = document.createElement("button"); b.className = "box"; b.setAttribute("aria-label", "えらぶ"); b.appendChild(content());
+    b.addEventListener("click", () => {
+      audio(); if(locked) return;
+      if(i === ans){ correct(b, "せいかい！ よくできました！"); nextLater(newCmp, 3000); } else wrong(b, "おしい！ もういちど みてみよう");
+    });
+    return b;
+  }
+  $("#pAgain").addEventListener("click", () => { audio(); sndTap(); say(pPrompt, .8); });
+
+  /* ---------- おなじ かたち ---------- */
+  const SH = {
+    "まる":'<circle cx="50" cy="50" r="42"/>', "さんかく":'<polygon points="50,8 94,88 6,88"/>', "しかく":'<rect x="10" y="10" width="80" height="80" rx="8"/>',
+    "ほし":'<polygon points="50,5 61,38 96,38 68,59 79,92 50,72 21,92 32,59 4,38 39,38"/>',
+    "ハート":'<path d="M50 88 C10 58 6 30 26 18 C38 11 48 18 50 28 C52 18 62 11 74 18 C94 30 90 58 50 88Z"/>'
+  };
+  function shapeSvg(name, col){ return '<svg viewBox="0 0 100 100" fill="' + col + '" stroke="rgba(0,0,0,.15)" stroke-width="2">' + SH[name] + '</svg>'; }
+  let sName = "";
+  starters.shape = () => newShape();
+  function newShape(){
+    locked = false; rounds.shape++;
+    const names = Object.keys(SH), list = shuffle(names).slice(0,3), target = list[rnd(3)]; sName = target;
+    const tcol = COLS[rnd(COLS.length)];
+    $("#sTarget").innerHTML = shapeSvg(target, tcol);
+    const box = $("#sOpts"); box.innerHTML = "";
+    list.forEach(n => {
+      const b = document.createElement("button"); b.className = "opt"; b.innerHTML = shapeSvg(n, COLS[rnd(COLS.length)]); b.setAttribute("aria-label", n);
+      b.addEventListener("click", () => {
+        audio(); if(locked) return;
+        if(n === target){ correct(b, "せいかい！ " + target + "だね！"); nextLater(newShape, 3000); } else wrong(b, "おしい！ おなじ かたちを さがそう");
+      });
+      box.appendChild(b);
+    });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "shape") say("おなじ かたちは どれ？", .8); }, 350);
+  }
+  $("#sAgain").addEventListener("click", () => { audio(); sndTap(); say("おなじ かたちは どれ？", .8); });
+
+  /* ---------- つぎは どれ？ ---------- */
+  const PAIRS = [["🚗","🚌"],["🍎","🍌"],["⭐","🌙"],["🐶","🐱"],["🚓","🚒"],["🍓","🍊"]];
+  starters.pattern = () => newPat();
+  function newPat(){
+    locked = false; rounds.pattern++;
+    const pair = PAIRS[rnd(PAIRS.length)], A = pair[0], B = pair[1];
+    const seq = $("#tSeq"); seq.innerHTML = "";
+    [A,B,A,B].forEach(e => { const s = document.createElement("span"); s.textContent = e; seq.appendChild(s); });
+    const q = document.createElement("span"); q.className = "q"; q.textContent = "?"; seq.appendChild(q);
+    const others = PAIRS.filter(p => p !== pair), C = others[rnd(others.length)][0];
+    const box = $("#tOpts"); box.innerHTML = "";
+    shuffle([A,B,C]).forEach(e => {
+      const b = document.createElement("button"); b.className = "opt"; b.innerHTML = '<span class="e">' + e + '</span>'; b.setAttribute("aria-label", e);
+      b.addEventListener("click", () => {
+        audio(); if(locked) return;
+        if(e === A){ q.className = ""; q.textContent = A; q.style.border = "0"; correct(b, "せいかい！ ならんだね！"); nextLater(newPat, 3000); } else wrong(b, "おしい！ ならびを よく みてね");
+      });
+      box.appendChild(b);
+    });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "pattern") say("つぎは どれかな？", .8); }, 350);
+  }
+  $("#tAgain").addEventListener("click", () => { audio(); sndTap(); say("つぎは どれかな？", .8); });
+
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("gesturestart", e => e.preventDefault());
+})();
+</script>
+</body>
+</html>

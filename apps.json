@@ -54,5 +54,29 @@
     "age": "2歳〜",
     "description": "Animals、Cars、Colors、Count、ABC。えいごの ことばを きいて、タッチで あそぼう。Where is the cat? の ききとり あそびも。",
     "path": "apps/eigo-asobi/"
+  },
+  {
+    "id": "sansu-asobi",
+    "title": "ぽんぽん さんすう",
+    "emoji": "🔢",
+    "age": "2歳〜",
+    "description": "かぞえよう、いくつ？、おおい・すくない、おなじ かたち、つぎは どれ？。タッチで たのしく かずと かたちに なかよし。",
+    "path": "apps/sansu-asobi/"
+  },
+  {
+    "id": "shokuiku-asobi",
+    "title": "ぽんぽん ごはん",
+    "emoji": "🥕",
+    "age": "2歳〜",
+    "description": "たべもの ずかん、どこで できる？、いろいろ いろ、もぐもぐ ごはん（いただきます・ごちそうさま）、サンドイッチ つくり。",
+    "path": "apps/shokuiku-asobi/"
+  },
+  {
+    "id": "keizai-asobi",
+    "title": "ぽんぽん おかいもの",
+    "emoji": "🛒",
+    "age": "2歳〜",
+    "description": "コインで おかいもの、おみせやさん、おてつだいで コインを ためる、ちょきん、はたらく ひと。おかねの ふしぎに ふれよう。",
+    "path": "apps/keizai-asobi/"
   }
 ]

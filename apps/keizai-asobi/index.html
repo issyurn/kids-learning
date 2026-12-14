@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ぽんぽん おかいもの</title>
+<meta name="claude:search" content="Gentle money and shopping play app for toddlers in Japanese. Buy items from a shelf by paying coins, play shopkeeper and hand customers what they ask for, do small chores to earn coins, save coins in a piggy bank toward a toy, and meet people who work. Bright rounded cartoon look with emoji and spoken voice. Also known as a toddler economics app.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{height:100dvh;overflow:hidden;background:#fff6dd;color:#4a3b2e;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 84px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+  .screen.on{display:flex}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 0;pointer-events:none}
+  #bar button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fff;
+    box-shadow:0 4px 0 #e6d7b5;font-size:32px;display:grid;place-items:center}
+  #bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d7b5}
+  #homeBtn.hide{visibility:hidden}
+  #wallet{pointer-events:none;background:#fff;border-radius:32px;box-shadow:0 4px 0 #e6d7b5;height:64px;padding:0 18px;display:flex;align-items:center;gap:6px;font-weight:900;font-size:30px;color:#c98a00}
+  #wallet.bump{animation:boing .45s}
+  h1{margin:0 0 10px;text-align:center;font-size:clamp(28px,8vw,44px);letter-spacing:.05em;color:#ff7a59}
+  .menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
+  .menu button{border:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-weight:800;font-size:clamp(18px,5.2vw,26px);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.14);padding:6px}
+  .menu button .ic{font-size:clamp(46px,14vw,80px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+  .menu button:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .menu button:last-child{grid-column:1 / 3}
+  .qText{font-size:clamp(22px,6.6vw,34px);font-weight:900;text-align:center;color:#b5532a;line-height:1.3;min-height:1.4em}
+  .qTop{display:flex;align-items:center;justify-content:center;gap:14px;min-height:80px}
+  .again{width:64px;height:64px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #e6d7b5;font-size:30px;flex:none}
+  .bit{position:fixed;z-index:60;pointer-events:none;font-size:34px;line-height:1}
+  .wig{animation:wig .5s}
+  @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg) scale(1.03)}}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+  @keyframes boing{0%{transform:scale(.3)}60%{transform:scale(1.15)}80%{transform:scale(.96)}100%{transform:scale(1)}}
+
+  .tile{border:0;border-radius:24px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;line-height:1;position:relative}
+  .tile:active{transform:translateY(4px);box-shadow:0 2px 0 #e6d7b5}
+  .tile .e{font-size:clamp(44px,13vw,70px)} .tile .w{font-size:clamp(14px,4vw,19px);font-weight:800;color:#8a7760}
+  .price{display:flex;gap:2px;font-size:20px;line-height:1;min-height:22px}
+  .grid3{flex:1;display:grid;gap:10px;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(110px,1fr);min-height:0;overflow-y:auto;padding-bottom:12px;align-content:start}
+
+  #shopMsg,#oMsg{text-align:center;font-weight:900;font-size:clamp(22px,6.5vw,32px);color:#b5532a;min-height:1.4em;padding:6px 0}
+  #payBar{display:flex;gap:8px;justify-content:center;align-items:center;min-height:84px;padding:6px 0}
+  .coin{width:64px;height:64px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffe680,#f2b705);box-shadow:0 4px 0 #b88700;font-size:30px;display:grid;place-items:center;line-height:1}
+  .coin:active{transform:translateY(3px)}
+  .coin.fly{position:fixed;z-index:65;pointer-events:none}
+
+  /* shopkeeper */
+  #custArea{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0}
+  #cust{font-size:min(38vw,170px);line-height:1}
+  #bubble{background:#fff;border-radius:28px;box-shadow:0 5px 0 #e6d7b5;padding:10px 22px;font-size:clamp(24px,7vw,36px);font-weight:900;display:flex;align-items:center;gap:10px;min-height:70px}
+  #bubble span.e{font-size:min(14vw,64px)}
+  #oShelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #oShelf .tile{aspect-ratio:1;min-height:0} #oShelf .tile .e{font-size:min(17vw,76px)}
+
+  /* chores */
+  #chores{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;min-height:0}
+  .chore{border:0;border-radius:28px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;line-height:1}
+  .chore:active{transform:translateY(4px)}
+  .chore .e{font-size:min(20vw,84px)} .chore .w{font-size:clamp(17px,5vw,24px);font-weight:900;color:#8a7760}
+  .dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;background:#eadfc7;display:block}.dots i.on{background:#f2b705}
+  .chore.done{opacity:.45;pointer-events:none}
+
+  /* piggy */
+  #piggyStage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
+  #piggy{font-size:min(52vw,230px);line-height:1;border:0;background:transparent;padding:0}
+  #goalRow{display:flex;align-items:center;gap:12px;font-size:min(14vw,60px)}
+  #slots{display:flex;gap:8px}.slot{width:44px;height:44px;border-radius:50%;border:4px dashed #e0cfa6;display:grid;place-items:center;font-size:24px}
+  .slot.on{border:0;background:radial-gradient(circle at 35% 30%,#ffe680,#f2b705);box-shadow:0 3px 0 #b88700}
+  #saveBtn{border:0;border-radius:36px;background:#f59e0b;color:#fff;box-shadow:0 6px 0 #b56f00;font-weight:900;font-size:clamp(22px,6.5vw,32px);padding:14px 34px;text-shadow:0 2px 0 rgba(0,0,0,.14)}
+  #saveBtn:active{transform:translateY(5px);box-shadow:0 1px 0 #b56f00}
+
+  #pop{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(255,246,221,.95)}
+  #pop.on{display:grid}
+  #pop .box{text-align:center;animation:boing .6s;padding:0 20px}
+  #pEm{font-size:min(52vw,260px);line-height:1}
+  #pName{font-size:clamp(40px,14vw,76px);font-weight:900;color:#e8452c;margin-top:6px}
+  #pFact{font-size:clamp(22px,6.6vw,34px);font-weight:800;color:#3a9ad9;margin-top:6px;line-height:1.4}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <button id="homeBtn" class="hide" aria-label="ホーム">🏠</button>
+  <div id="wallet" aria-label="おかね"><span>🪙</span><span id="wNum">6</span></div>
+  <button id="soundBtn" aria-label="おと">🔊</button>
+</div>
+
+<section id="home" class="screen on">
+  <h1>ぽんぽん おかいもの</h1>
+  <div class="menu">
+    <button data-go="shop" style="background:#43a047"><span class="ic">🛒</span>おかいもの</button>
+    <button data-go="owner" style="background:#e8452c"><span class="ic">🏪</span>おみせやさん</button>
+    <button data-go="chore" style="background:#3a9ad9"><span class="ic">🧹</span>おてつだい</button>
+    <button data-go="piggy" style="background:#e86aa8"><span class="ic">🐷</span>ちょきん</button>
+    <button data-go="jobs" style="background:#8e5bd6"><span class="ic">👩‍🚒</span>はたらく ひと</button>
+  </div>
+</section>
+
+<section id="shop" class="screen">
+  <div id="shopMsg"></div>
+  <div id="shopGrid" class="grid3"></div>
+  <div id="payBar"></div>
+</section>
+
+<section id="owner" class="screen">
+  <div id="oMsg"></div>
+  <div id="custArea"><div id="cust"></div><div id="bubble"></div></div>
+  <div id="oShelf"></div>
+</section>
+
+<section id="chore" class="screen">
+  <div class="qText" id="chMsg">おてつだいを して コインを ためよう</div>
+  <div id="chores"></div>
+</section>
+
+<section id="piggy" class="screen">
+  <div class="qText" id="pgMsg"></div>
+  <div id="piggyStage">
+    <button id="piggy" aria-label="ぶたの ちょきんばこ">🐷</button>
+    <div id="goalRow"><span id="goalEm">🚗</span><div id="slots"></div></div>
+    <button id="saveBtn">コインを いれる</button>
+  </div>
+</section>
+
+<section id="jobs" class="screen"><div id="jGrid" class="grid3"></div></section>
+
+<div id="pop"><div class="box"><div id="pEm"></div><div id="pName"></div><div id="pFact"></div></div></div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  let soundOn = true;
+
+  /* ---------- 音・こえ ---------- */
+  let ac = null;
+  function audio(){
+    try{ if(!ac){ const C = window.AudioContext || window.webkitAudioContext; if(C) ac = new C(); }
+      if(ac && ac.state === "suspended") ac.resume(); }catch(e){}
+    return ac;
+  }
+  function tone(freq, start, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (start||0);
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sndTap(){ tone(660,0,.12,"sine",.16); tone(880,.07,.15,"sine",.12); }
+  function sndCoin(){ tone(1319,0,.1,"square",.08); tone(1760,.08,.28,"square",.08); }
+  function sndCheer(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,"sine",.18)); }
+  function sndOops(){ tone(300,0,.18,"triangle",.14); tone(240,.12,.22,"triangle",.14); }
+  let jaVoice = null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+    if(!vs.length) return;
+    jaVoice = vs.find(v => /kyoko|o-ren|nanami|haruka|google|siri/i.test(v.name)) || vs[0];
+  }
+  if("speechSynthesis" in window){ pickVoice(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function say(text, rate){
+    if(!soundOn || !("speechSynthesis" in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP"; u.rate = rate || .8; u.pitch = 1.05; u.volume = 1;
+      if(jaVoice) u.voice = jaVoice;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function burst(x, y, chars, n){
+    chars = chars || ["⭐","✨","💖","🌟"];
+    for(let i=0;i<(n||8);i++){
+      const s = document.createElement("span"); s.className = "bit"; s.textContent = chars[i % chars.length];
+      s.style.left = x+"px"; s.style.top = y+"px"; document.body.appendChild(s);
+      const ang = Math.random()*Math.PI*2, d = 70 + Math.random()*90;
+      const a = s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+        {transform:`translate(calc(-50% + ${Math.cos(ang)*d}px),calc(-50% + ${Math.sin(ang)*d}px)) scale(1.3)`,opacity:0}],
+        {duration:700+Math.random()*300,easing:"ease-out"});
+      a.onfinish = () => s.remove();
+    }
+  }
+  function centerOf(el){ const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
+  function retrigger(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+  function rnd(n){ return Math.floor(Math.random()*n); }
+
+  /* ---------- おさいふ ---------- */
+  let coins = 6;
+  function setCoins(n){ coins = Math.max(0, n); $("#wNum").textContent = String(coins); retrigger($("#wallet"), "bump"); }
+  function flyCoin(fromEl, toEl, done){
+    const [x1,y1] = centerOf(fromEl), [x2,y2] = centerOf(toEl);
+    const c = document.createElement("div"); c.className = "coin fly"; c.textContent = "🪙"; c.style.left = (x1-32)+"px"; c.style.top = (y1-32)+"px"; document.body.appendChild(c);
+    const a = c.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${x2-x1}px,${y2-y1}px) scale(.6)`}],{duration:450,easing:"ease-in"});
+    a.onfinish = () => { c.remove(); if(done) done(); };
+  }
+
+  /* ---------- 画面切り替え ---------- */
+  let current = "home", timer = null, locked = true; const starters = {};
+  function show(name){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    hidePop(); clearTimeout(timer); locked = true;
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
+    $("#homeBtn").classList.toggle("hide", name === "home");
+    current = name; if(starters[name]) starters[name]();
+  }
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { audio(); sndTap(); show(b.dataset.go); }));
+  $("#homeBtn").addEventListener("click", () => { sndTap(); show("home"); });
+  $("#soundBtn").addEventListener("click", () => {
+    soundOn = !soundOn; $("#soundBtn").textContent = soundOn ? "🔊" : "🔇";
+    if(!soundOn){ try{ speechSynthesis.cancel(); }catch(e){} } else { audio(); sndTap(); }
+  });
+  function later(fn, ms){ clearTimeout(timer); timer = setTimeout(() => { fn(); }, ms || 2500); }
+  let popTimer = null;
+  function showPop(em, name, fact){
+    $("#pEm").textContent = em; $("#pName").textContent = name; $("#pFact").textContent = fact || "";
+    const p = $("#pop"); p.classList.remove("on"); void p.offsetWidth; p.classList.add("on");
+    clearTimeout(popTimer); popTimer = setTimeout(hidePop, 4500);
+  }
+  function hidePop(){ $("#pop").classList.remove("on"); clearTimeout(popTimer); }
+  $("#pop").addEventListener("pointerdown", hidePop);
+  function priceHTML(n){ return Array(n).fill("🪙").join(""); }
+
+  /* ---------- おかいもの ---------- */
+  const ITEMS = [
+    ["🍎","りんご",1],["🍌","バナナ",1],["🍪","クッキー",1],
+    ["🍙","おにぎり",2],["🥛","ぎゅうにゅう",2],["🍦","アイス",2],
+    ["🚗","くるま",3],["🧸","くまさん",3],["⚽","ボール",3]
+  ];
+  let picked = null, paid = 0;
+  starters.shop = () => { picked = null; paid = 0; locked = false; renderShop(); $("#shopMsg").textContent = "ほしい ものを えらぼう";
+    $("#payBar").innerHTML = ""; later(() => { if(current === "shop") say("ほしい ものを えらんでね", .8); }, 350); };
+  function renderShop(){
+    const g = $("#shopGrid"); g.innerHTML = "";
+    ITEMS.forEach(it => {
+      const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", it[1] + " " + it[2] + "コイン");
+      b.innerHTML = '<span class="e">'+it[0]+'</span><span class="price">'+priceHTML(it[2])+'</span>';
+      b.addEventListener("click", () => {
+        audio(); if(locked) return; sndTap(); retrigger(b,"wig");
+        picked = it; paid = 0; $("#shopMsg").textContent = it[1] + "を かう！ コインを はらおう";
+        say(it[1] + "ください。コインを はらってね", .85); showPay();
+      });
+      g.appendChild(b);
+    });
+  }
+  function showPay(){
+    const bar = $("#payBar"); bar.innerHTML = "";
+    const need = picked[2] - paid;
+    for(let i=0;i<Math.max(need,0);i++){ /* お金の 数を 見せる */
+      const c = document.createElement("button"); c.className = "coin"; c.textContent = "🪙"; c.setAttribute("aria-label", "コインを はらう");
+      c.addEventListener("click", () => payOne(c)); bar.appendChild(c);
+    }
+  }
+  function payOne(btn){
+    audio(); if(locked || !picked) return;
+    if(coins <= 0){ sndOops(); retrigger(btn,"shake"); $("#shopMsg").textContent = "おかねが たりないよ。おてつだいで ためよう"; say("おかねが たりないよ。おてつだいで ためようね", .85); return; }
+    locked = true; sndCoin(); setCoins(coins - 1); paid++;
+    flyCoin(btn, $("#shopGrid"), () => {
+      if(paid >= picked[2]){
+        sndCheer(); $("#shopMsg").textContent = "ありがとう！"; say("ありがとう！ " + picked[1] + "を かったね", .85);
+        const [x,y] = centerOf($("#shopGrid")); burst(x,y,["⭐","✨",picked[0],"💖"],10);
+        $("#payBar").innerHTML = ""; const it = picked; picked = null;
+        showPop(it[0], it[1], "かえたね！");
+        later(() => { if(current === "shop"){ hidePop(); locked = false; $("#shopMsg").textContent = coins > 0 ? "つぎは なにを かう？" : "おかねが ないよ。おてつだいしよう"; } }, 2600);
+      } else { locked = false; showPay(); }
+    });
+  }
+
+  /* ---------- おみせやさん ---------- */
+  const CUSTOMERS = ["👩","👨","👧","👦","👵","👴"];
+  let want = null;
+  starters.owner = () => newCustomer();
+  function newCustomer(){
+    locked = false;
+    const cust = CUSTOMERS[rnd(CUSTOMERS.length)];
+    want = ITEMS[rnd(ITEMS.length)];
+    $("#cust").textContent = cust;
+    $("#bubble").innerHTML = '<span class="e">'+want[0]+'</span><span>ください</span>';
+    $("#oMsg").textContent = "おきゃくさんが きたよ";
+    const sh = $("#oShelf"); sh.innerHTML = "";
+    const opts = shuffle([want].concat(shuffle(ITEMS.filter(i => i !== want)).slice(0,2)));
+    opts.forEach(it => {
+      const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", it[1]);
+      b.innerHTML = '<span class="e">'+it[0]+'</span>';
+      b.addEventListener("click", () => {
+        audio(); if(locked) return;
+        if(it === want){
+          locked = true; retrigger(b,"wig"); sndCheer(); setCoins(coins + it[2]);
+          $("#oMsg").textContent = "ありがとう！ コインを もらったよ"; say("ありがとう！ コインを もらったね", .85);
+          const [x,y] = centerOf(b); burst(x,y,["🪙","✨","⭐"],8);
+          later(() => { if(current === "owner") newCustomer(); }, 2600);
+        } else { retrigger(b,"shake"); sndOops(); say(want[1] + "を ください", .85); }
+      });
+      sh.appendChild(b);
+    });
+    later(() => { if(current === "owner") say(want[1] + "ください", .8); }, 400);
+  }
+  $("#bubble").addEventListener("click", () => { audio(); if(want){ sndTap(); say(want[1] + "ください", .8); } });
+
+  /* ---------- おてつだい ---------- */
+  const CHORES = [["🧸","おもちゃを かたづける"],["🧦","せんたくもの たたむ"],["🍽️","おさらを はこぶ"],["🌱","おみずを あげる"]];
+  let choreState = [];
+  starters.chore = () => { choreState = CHORES.map(() => 0); locked = false; renderChores();
+    later(() => { if(current === "chore") say("おてつだいを して、コインを ためよう", .8); }, 350); };
+  function renderChores(){
+    const box = $("#chores"); box.innerHTML = "";
+    CHORES.forEach((c, i) => {
+      const b = document.createElement("button"); b.className = "chore" + (choreState[i] >= 3 ? " done" : ""); b.setAttribute("aria-label", c[1]);
+      b.innerHTML = '<span class="e">'+c[0]+'</span><span class="w">'+c[1]+'</span><span class="dots">'+[0,1,2].map(k => '<i class="'+(k < choreState[i] ? "on" : "")+'"></i>').join("")+'</span>';
+      b.addEventListener("click", () => {
+        audio(); if(choreState[i] >= 3) return; sndTap(); choreState[i]++; retrigger(b,"wig");
+        const done = choreState[i] >= 3; const [x,y] = centerOf(b);
+        if(done){ sndCoin(); burst(x,y,["🪙","✨","⭐"],8); setCoins(coins + 1); say("ありがとう！ コインを ひとつ あげるね", .85); $("#chMsg").textContent = "コインを もらったよ！"; }
+        else say(c[1].replace("を","を"), .9);
+        renderChores();
+        if(choreState.every(n => n >= 3)){ later(() => { if(current === "chore"){ choreState = CHORES.map(() => 0); renderChores(); $("#chMsg").textContent = "また おてつだい しよう"; } }, 2800); }
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- ちょきん ---------- */
+  const GOALS = [["🚗","くるま"],["🚒","しょうぼうしゃ"],["🧸","くまさん"]];
+  let saved = 0, goal = GOALS[0];
+  starters.piggy = () => {
+    goal = GOALS[rnd(GOALS.length)]; saved = 0; locked = false;
+    $("#goalEm").textContent = goal[0]; renderSlots();
+    $("#pgMsg").textContent = goal[1] + "を かうために ためよう";
+    later(() => { if(current === "piggy") say(goal[1] + "を かうために、コインを ためよう", .8); }, 350);
+  };
+  function renderSlots(){
+    const s = $("#slots"); s.innerHTML = "";
+    for(let i=0;i<5;i++){ const d = document.createElement("div"); d.className = "slot" + (i < saved ? " on" : ""); d.textContent = i < saved ? "🪙" : ""; s.appendChild(d); }
+  }
+  $("#saveBtn").addEventListener("click", () => {
+    audio(); if(locked) return;
+    if(coins <= 0){ sndOops(); retrigger($("#saveBtn"),"shake"); $("#pgMsg").textContent = "コインが ないよ。おてつだいで ためよう"; say("コインが ないよ。おてつだいで ためようね", .85); return; }
+    sndCoin(); setCoins(coins - 1); saved++; retrigger($("#piggy"),"wig"); renderSlots(); say("ちゃりん", 1);
+    if(saved >= 5){
+      locked = true; later(() => { if(current !== "piggy") return;
+        sndCheer(); const [x,y] = centerOf($("#piggy")); burst(x,y,["⭐","✨","🌟",goal[0]],12);
+        say("やったね！ コインが たまったよ。" + goal[1] + "が かえるね", .85); showPop(goal[0], goal[1], "ためて かえたね！");
+        later(() => { if(current === "piggy"){ hidePop(); starters.piggy(); } }, 3600); }, 500);
+    }
+  });
+  $("#piggy").addEventListener("click", () => { audio(); sndTap(); retrigger($("#piggy"),"wig"); say("ぶたさんの ちょきんばこ", .85); });
+
+  /* ---------- はたらく ひと ---------- */
+  const JOBS = [
+    ["👩‍🚒","しょうぼうしさん","かじを けして みんなを まもるよ"],
+    ["👮","おまわりさん","まちの あんぜんを まもるよ"],
+    ["👩‍⚕️","おいしゃさん","びょうきの ひとを なおすよ"],
+    ["👨‍🍳","コックさん","おいしい ごはんを つくるよ"],
+    ["🧑‍🌾","のうかさん","やさいを そだてるよ"],
+    ["👨‍✈️","パイロット","ひこうきを うんてんするよ"],
+    ["🚌","うんてんしゅさん","バスで みんなを はこぶよ"],
+    ["💈","りようしさん","かみのけを きるよ"],
+    ["🛒","おみせの ひと","しょうひんを うっているよ"]
+  ];
+  (function(){
+    const g = $("#jGrid");
+    JOBS.forEach(j => {
+      const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", j[1]);
+      b.innerHTML = '<span class="e">'+j[0]+'</span><span class="w">'+j[1]+'</span>';
+      b.addEventListener("click", () => { audio(); retrigger(b,"wig"); sndTap(); const [x,y] = centerOf(b); burst(x,y,["✨","⭐"],4);
+        showPop(j[0], j[1], j[2]); setTimeout(() => say(j[1] + "。" + j[2], .8), 200); });
+      g.appendChild(b);
+    });
+  })();
+
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("gesturestart", e => e.preventDefault());
+})();
+</script>
+</body>
+</html>
