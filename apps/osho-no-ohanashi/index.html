@@ -21,7 +21,7 @@
   #bar button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fff;
     box-shadow:0 4px 0 #e6d2a8;font-size:32px;display:grid;place-items:center}
   #bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d2a8}
-  #homeBtn.hide{visibility:hidden}
+  #homeBtn.hide{visibility:visible;opacity:.8}
 
   h1{margin:0 0 10px;text-align:center;font-size:clamp(26px,7.5vw,40px);letter-spacing:.05em;color:#b5532a}
   #list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:1fr 1fr;gap:12px;
@@ -621,6 +621,21 @@
   document.addEventListener("gesturestart", e => e.preventDefault());
   buildHome();
 })();
+
+  /* ポータルへ戻る：トップ画面で🏠を ながおし */
+  (function(){
+    var b = document.getElementById("homeBtn"), t = null;
+    if(!b) return;
+    b.setAttribute("aria-label", "ホーム（トップでは ながおしで ポータルへ）");
+    function atTop(){ return b.classList.contains("hide"); }
+    function clr(){ clearTimeout(t); t = null; b.style.transform = ""; }
+    b.addEventListener("pointerdown", function(){
+      if(!atTop()) return;
+      b.style.transform = "scale(.88)";
+      t = setTimeout(function(){ t = null; location.href = "../../"; }, 700);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ b.addEventListener(ev, clr); });
+  })();
 </script>
 </body>
 </html>
