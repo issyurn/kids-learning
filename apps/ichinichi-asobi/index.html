@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ぽんぽん いちにち</title>
-<meta name="claude:search" content="Gentle daily routine play app for toddlers in Japanese. Follow a whole day in order: wake up, breakfast, play and study, nap, lunch, play and study, nap, dinner, tooth brushing, play and study, and good night. Tap to wake the sun, eat, play, brush teeth and say oyasumi, then play a what comes next order quiz. Bright rounded cartoon look with spoken voice. Also known as a toddler daily life routine app.">
+<meta name="claude:search" content="Gentle daily routine play app for toddlers in Japanese. Follow a whole day in order: wake up, breakfast, play and study, tidy up, nap, lunch, play and study, tidy up, nap, dinner, bath, tooth brushing, play and study, tidy up and good night. Tap to wake the sun, eat, play, brush teeth and say oyasumi, then play a what comes next order quiz. Bright rounded cartoon look with spoken voice. Also known as a toddler daily life routine app.">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
@@ -40,9 +40,9 @@
   @keyframes fadein{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 
   /* ならび */
-  #strip{display:flex;justify-content:center;gap:2px;padding-bottom:4px}
-  #strip span{font-size:21px;line-height:1;opacity:.28;transition:opacity .3s,transform .3s}
-  #strip span.past{opacity:.9} #strip span.now{opacity:1;transform:scale(1.35)}
+  #strip{display:flex;justify-content:center;gap:0;padding-bottom:4px}
+  #strip span{font-size:17px;line-height:1;opacity:.28;transition:opacity .3s,transform .3s}
+  #strip span.past{opacity:.9} #strip span.now{opacity:1;transform:scale(1.3)}
 
   /* ばめん */
   #stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;position:relative;overflow:hidden}
@@ -196,20 +196,28 @@
      start:"あさごはんの じかんだよ。たべものを タッチして、いただきます", items:[{e:"🍞",l:"パン",say:"パン、もぐもぐ"},{e:"🍳",l:"たまご",say:"たまご、もぐもぐ"},{e:"🥛",l:"ぎゅうにゅう",say:"ぎゅうにゅう、ごくごく"}], end:"ごちそうさまでした！", eat:true},
     {n:"あそぶ",ic:"🧩",sky:"morning",main:"🧒",done:"😄",prop:"🎈",msg:"あそんだり おべんきょう",
      start:"あそんだり、おべんきょうを したり。タッチして みよう", items:[{e:"🚗",l:"くるま",say:"くるまで あそぼう。ぶっぶー"},{e:"🧩",l:"パズル",say:"パズルを しよう。ぴったり"},{e:"📖",l:"えほん",say:"えほんを よもう"}], end:"たのしかったね！"},
+    {n:"おかたづけ",ic:"🧺",sky:"morning",main:"🧒",done:"😊",prop:"🧸",msg:"おかたづけ",
+     start:"あそんだら、おかたづけ。おもちゃを もとの ばしょに もどそう", items:[{e:"🧸",l:"おもちゃ",say:"おもちゃを ないない"},{e:"📚",l:"えほん",say:"えほんを ほんだなへ"},{e:"🚗",l:"くるま",say:"くるまを はこへ。ぶっぶー ないない"}], end:"きれいに なったね。おかたづけ、じょうず！"},
     {n:"おひるね",ic:"😴",sky:"morning",main:"🛌",done:"😊",prop:"☁️",msg:"おひるね",nap:true,
      start:"ねむく なったね。おひるねの じかんだよ", items:[{e:"🧸",l:"くまさん",say:"くまさんと ぎゅっ"},{e:"🌙",l:"おやすみ",say:"おやすみなさい"}], end:"ぐっすり ねたね。おはよう！"},
     {n:"ひるごはん",ic:"🍙",sky:"noon",main:"🧒",done:"😋",prop:"🍽️",msg:"ひるごはん",
      start:"ひるごはんの じかんだよ。いただきます", items:[{e:"🍙",l:"おにぎり",say:"おにぎり、もぐもぐ"},{e:"🍲",l:"おみそしる",say:"おみそしる、ふーふー"},{e:"🥕",l:"にんじん",say:"にんじん、もぐもぐ"}], end:"ごちそうさまでした！", eat:true},
     {n:"あそぶ",ic:"🧩",sky:"noon",main:"🧒",done:"😄",prop:"🎈",msg:"あそんだり おべんきょう",
      start:"またまた あそぼう。おべんきょうも しよう", items:[{e:"⚽",l:"ボール",say:"ボールで あそぼう。ころころ"},{e:"🎨",l:"おえかき",say:"おえかきを しよう"},{e:"🔢",l:"かず",say:"かずを かぞえよう。いち、に、さん"}], end:"たのしかったね！"},
+    {n:"おかたづけ",ic:"🧺",sky:"noon",main:"🧒",done:"😊",prop:"🧸",msg:"おかたづけ",
+     start:"あそんだら、おかたづけ。おもちゃを もとの ばしょに もどそう", items:[{e:"🧸",l:"おもちゃ",say:"おもちゃを ないない"},{e:"📚",l:"えほん",say:"えほんを ほんだなへ"},{e:"🚗",l:"くるま",say:"くるまを はこへ。ぶっぶー ないない"}], end:"きれいに なったね。おかたづけ、じょうず！"},
     {n:"おひるね",ic:"😴",sky:"evening",main:"🛌",done:"😊",prop:"☁️",msg:"おひるね",nap:true,
      start:"あそんで ねむく なったね。ねんねの じかんだよ", items:[{e:"🧸",l:"くまさん",say:"くまさんと ぎゅっ"},{e:"🌙",l:"おやすみ",say:"おやすみなさい"}], end:"ぐっすり ねたね。おはよう！"},
     {n:"ばんごはん",ic:"🍚",sky:"evening",main:"🧒",done:"😋",prop:"🍽️",msg:"ばんごはん",
      start:"ばんごはんの じかんだよ。いただきます", items:[{e:"🍚",l:"ごはん",say:"ごはん、もぐもぐ"},{e:"🐟",l:"さかな",say:"さかな、もぐもぐ"},{e:"🥦",l:"ブロッコリー",say:"ブロッコリー、もぐもぐ"}], end:"ごちそうさまでした！", eat:true},
+    {n:"おふろ",ic:"🛁",sky:"evening",main:"🧒",done:"😌",prop:"🫧",msg:"おふろ",bath:true,
+     start:"おふろの じかんだよ。あわあわで きれいに しよう", items:[{e:"🧼",l:"せっけん",say:"せっけんで あわあわ"},{e:"🚿",l:"シャワー",say:"シャワーで ざーっ"},{e:"🛁",l:"おふろ",say:"おふろに ちゃぽん。あったかいね"}], end:"さっぱり ぽかぽか！ きもちいいね"},
     {n:"はみがき",ic:"🪥",sky:"night",dark:true,main:"😁",done:"✨😁✨",prop:"🦷",msg:"はみがき",
      start:"はみがきの じかんだよ。はぶらしを タッチして、しゅっ しゅっ", items:[{e:"🪥",l:"はぶらし",say:"しゅっ しゅっ",times:5}], end:"ぴかぴか！ きれいに なったね", brush:true},
     {n:"あそぶ",ic:"🧩",sky:"night",dark:true,main:"🧒",done:"😄",prop:"🎈",msg:"あそんだり おべんきょう",
      start:"ねるまえに、しずかに あそぼう", items:[{e:"📚",l:"えほん",say:"えほんを よもう"},{e:"🧸",l:"ぬいぐるみ",say:"ぬいぐるみと あそぼう"},{e:"🎵",l:"おんがく",say:"らーらー、おうたを うたおう"}], end:"たのしかったね。そろそろ ねようね"},
+    {n:"おかたづけ",ic:"🧺",sky:"night",dark:true,main:"🧒",done:"😊",prop:"🧸",msg:"おかたづけ",
+     start:"あそんだら、おかたづけ。おもちゃを もとの ばしょに もどそう", items:[{e:"🧸",l:"おもちゃ",say:"おもちゃを ないない"},{e:"📚",l:"えほん",say:"えほんを ほんだなへ"},{e:"🚗",l:"くるま",say:"くるまを はこへ。ぶっぶー ないない"}], end:"きれいに なったね。おかたづけ、じょうず！"},
     {n:"おやすみ",ic:"🌙",sky:"night",dark:true,main:"🛌",done:"😴",prop:"🌙",msg:"おやすみ",night:true,
      start:"ねる じかんだよ。おやすみなさい", items:[{e:"🧸",l:"くまさん",say:"くまさんと ぎゅっ"},{e:"💡",l:"でんき",say:"でんきを けすよ"}], end:"おやすみなさい。また あした", last:true}
   ];
@@ -238,7 +246,7 @@
     tapped[i]++; sndTap(); retrigger(b,"wig"); const [x,y] = centerOf(b);
     if(s.eat) sndMogu(); if(s.brush) sndBrush(); if(s.nap && it.e === "🌙") sndLullaby();
     if(it.times){ const dots = b.querySelectorAll("i"); for(let k=0;k<tapped[i];k++) dots[k].classList.add("on"); burst(x,y,["🫧","✨"],3); }
-    else burst(x,y,s.eat ? ["😋","✨"] : ["⭐","✨"],4);
+    else burst(x,y,s.eat ? ["😋","✨"] : s.bath ? ["🫧","💧","✨"] : ["⭐","✨"],4);
     if(tapped[i] < need){ say(it.say, 1); return; }
     b.classList.add("done"); say(it.say, .85);
     if(s.items.every((t,k) => tapped[k] >= (t.times || 1))) finishScene();
