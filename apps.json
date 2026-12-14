@@ -78,5 +78,13 @@
     "age": "2歳〜",
     "description": "コインで おかいもの、おみせやさん、おてつだいで コインを ためる、ちょきん、はたらく ひと。おかねの ふしぎに ふれよう。",
     "path": "apps/keizai-asobi/"
+  },
+  {
+    "id": "tomodachi-asobi",
+    "title": "ぽんぽん ともだち",
+    "emoji": "🧑‍🤝‍🧑",
+    "age": "2歳〜",
+    "description": "ともだちを よんで あつまろう。ごあいさつ、かして・どうぞ、みんなで ダンス。ともだち たくさん、たのしいな！",
+    "path": "apps/tomodachi-asobi/"
   }
 ]
