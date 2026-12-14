@@ -28,7 +28,14 @@
     font-weight:800;font-size:clamp(18px,5.2vw,26px);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.14);padding:6px}
   .menu button .ic{font-size:clamp(46px,14vw,80px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
   .menu button:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-  .menu button:last-child{grid-column:1 / 3}
+  
+  #gStage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0;position:relative}
+  #gKid{font-size:min(60vw,260px);line-height:1;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform:scale(.45)}
+  #gKid.chew{animation:wig .4s}
+  #gRule{position:absolute;left:8px;top:0;bottom:0;width:10px;border-radius:6px;background:#eadfc7;overflow:hidden}
+  #gRule i{position:absolute;left:0;right:0;bottom:0;background:#43a047;height:0;transition:height .6s}
+  #gOpts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:10px}
+  #gOpts .tile{aspect-ratio:1;min-height:0} #gOpts .tile .e{font-size:min(14vw,60px)}
 
   .grid{flex:1;display:grid;gap:10px;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(110px,1fr);min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px}
   .tile{border:0;border-radius:24px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;line-height:1}
@@ -99,6 +106,7 @@
     <button data-go="where" style="background:#3a9ad9"><span class="ic">🌱</span>どこで できる？</button>
     <button data-go="color" style="background:#e8452c"><span class="ic">🌈</span>いろいろ いろ</button>
     <button data-go="meal" style="background:#f59e0b"><span class="ic">🍚</span>もぐもぐ ごはん</button>
+    <button data-go="grow" style="background:#e86aa8"><span class="ic">💪</span>ぱくぱく おおきく</button>
     <button data-go="sand" style="background:#8e5bd6"><span class="ic">🥪</span>サンドイッチ つくろう</button>
   </div>
 </section>
@@ -117,6 +125,12 @@
 
 <section id="meal" class="screen">
   <div id="mealStage"><div id="mealMsg"></div><div id="plate"></div><button id="bigBtn"></button></div>
+</section>
+
+<section id="grow" class="screen">
+  <div class="qText" id="gMsg"></div>
+  <div id="gStage"><div id="gRule"><i id="gFill"></i></div><div id="gKid">🧒</div></div>
+  <div id="gOpts"></div>
 </section>
 
 <section id="sand" class="screen">
@@ -377,6 +391,34 @@
       locked = true; setTimeout(() => { if(current !== "sand") return; sndCheer(); say("できあがり！ いただきます！", .85); burst(innerWidth/2, innerHeight*.35, ["🥪","✨","⭐","🌟"], 10); nextLater(sandStart, 4200); }, 500);
     } else if(L.k === "pan" && hasBottom){ say("ぐを のせてから パンを のせよう", .85); }
     if(stack.length > 7){ stack = []; $("#sStack").innerHTML = ""; }
+  }
+
+  /* ---------- ぱくぱく おおきく ---------- */
+  const GROW = ["🍚","🐟","🥦","🥕","🥚","🥛","🍎","🍌"];
+  let gCount = 0; const GMAX = 6;
+  starters.grow = () => { gCount = 0; locked = false; gUpdate(); $("#gMsg").textContent = "ごはんを たべさせてね";
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "grow") say("ごはんを ぱくぱく たべて、おおきく なろう", .8); }, 350); };
+  function gUpdate(){
+    $("#gKid").style.transform = "scale(" + (0.45 + 0.55 * gCount / GMAX) + ")";
+    $("#gFill").style.height = (100 * gCount / GMAX) + "%";
+    const o = $("#gOpts"); o.innerHTML = "";
+    shuffle(GROW).slice(0,4).forEach(em => { const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", em);
+      b.innerHTML = '<span class="e">'+em+'</span>'; b.addEventListener("click", () => gEat(b)); o.appendChild(b); });
+  }
+  function gEat(b){
+    audio(); if(locked) return; locked = true;
+    const kid = $("#gKid"), [x1,y1] = centerOf(b), [x2,y2] = centerOf(kid);
+    const f = document.createElement("span"); f.className = "bit"; f.textContent = b.textContent; f.style.left = x1+"px"; f.style.top = y1+"px"; f.style.fontSize = "48px"; document.body.appendChild(f);
+    const a = f.animate([{transform:"translate(-50%,-50%)",opacity:1},{transform:`translate(calc(-50% + ${x2-x1}px),calc(-50% + ${y2-y1-60}px)) scale(.4)`,opacity:.6}],{duration:420,easing:"ease-in"});
+    a.onfinish = () => {
+      f.remove(); sndMogu(); say("ぱくぱく", 1); retrigger(kid,"chew"); gCount++;
+      kid.style.transform = "scale(" + (0.45 + 0.55 * gCount / GMAX) + ")"; $("#gFill").style.height = (100 * gCount / GMAX) + "%";
+      if(gCount >= GMAX){
+        setTimeout(() => { if(current !== "grow") return; sndCheer(); burst(innerWidth/2, innerHeight*.4, ["⭐","✨","🌟","💪"], 12);
+          $("#gMsg").textContent = "おおきく なったね！"; say("ぱくぱく たべて、おおきく なったね！ ごちそうさま", .85);
+          nextLater(() => starters.grow(), 4200); }, 600);
+      } else { setTimeout(() => { if(current === "grow"){ locked = false; } }, 250); }
+    };
   }
 
   document.addEventListener("contextmenu", e => e.preventDefault());
