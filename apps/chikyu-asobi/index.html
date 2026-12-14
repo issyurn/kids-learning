@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ぽんぽん ちきゅう</title>
+<meta name="claude:search" content="Gentle geography play app for toddlers in Japanese. Zoom out step by step from home to Tokyo, Japan, the surrounding seas and neighbouring countries full of people, the round Earth where sea and land connect, and finally space. Tap the map to hear about the sea, Japan and nearby countries, spin the globe, and meet the sun, moon and stars. Bright rounded cartoon look with spoken voice. Also known as a toddler chikyu geography app.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{height:100dvh;overflow:hidden;background:#fff6dd;color:#4a3b2e;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 84px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+  .screen.on{display:flex}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 0;pointer-events:none}
+  #bar button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fff;
+    box-shadow:0 4px 0 #e6d7b5;font-size:32px;display:grid;place-items:center}
+  #bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d7b5}
+  #homeBtn.hide{visibility:visible;opacity:.8}
+  h1{margin:0 0 10px;text-align:center;font-size:clamp(28px,8vw,44px);letter-spacing:.05em;color:#ff7a59}
+  .menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
+  .menu button{border:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-weight:800;font-size:clamp(18px,5.2vw,26px);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.14);padding:6px}
+  .menu button .ic{font-size:clamp(46px,14vw,80px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+  .menu button:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .qText{font-size:clamp(22px,6.4vw,32px);font-weight:900;text-align:center;color:#b5532a;line-height:1.35;min-height:2.7em;padding:2px 0 6px;display:flex;align-items:center;justify-content:center}
+  .bit{position:fixed;z-index:60;pointer-events:none;font-size:34px;line-height:1}
+  .wig{animation:wig .5s}
+  @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg) scale(1.03)}}
+  @keyframes boing{0%{transform:scale(.3)}60%{transform:scale(1.15)}80%{transform:scale(.96)}100%{transform:scale(1)}}
+  @keyframes fadein{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* たび */
+  #tStage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+  #tScene{width:100%;max-width:440px;aspect-ratio:1;max-height:100%;animation:fadein .6s}
+  #tScene svg{width:100%;height:100%;display:block;border-radius:32px;box-shadow:0 6px 0 #e6d7b5}
+  #tNav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px}
+  #tNav button{border:0;border-radius:36px;background:#fff;box-shadow:0 5px 0 #e6d7b5;font-weight:900;font-size:clamp(20px,6vw,28px);padding:14px 22px;min-height:64px}
+  #tNav button#tNext{background:#43a047;color:#fff;box-shadow:0 5px 0 #2d7a30;text-shadow:0 2px 0 rgba(0,0,0,.14);flex:1}
+  #tNav button:active{transform:translateY(4px)}
+  #tNav button:disabled{opacity:.35;pointer-events:none}
+  #tDots{display:flex;gap:6px;justify-content:center;padding-top:8px}#tDots i{width:12px;height:12px;border-radius:50%;background:#eadfc7;display:block}#tDots i.on{background:#ff7a59}
+
+  /* ちず */
+  #mapWrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+  #mapWrap svg{width:100%;max-width:440px;max-height:100%;aspect-ratio:1;border-radius:32px;box-shadow:0 6px 0 #e6d7b5}
+  #mapWrap .hit{cursor:pointer}
+  #mapWrap .hit:active{opacity:.8}
+
+  /* ちきゅう */
+  #gStage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0}
+  #globeEm{border:0;background:transparent;padding:0;font-size:min(62vw,280px);line-height:1;animation:bob 3s ease-in-out infinite}
+  #globeEm.spin{animation:spin .9s ease-in-out}
+  #gTag{display:flex;gap:10px;font-weight:900;font-size:clamp(20px,6vw,28px)}
+  #gTag span{border-radius:28px;padding:10px 18px;color:#fff}
+
+  /* うちゅう */
+  #spaceWrap{flex:1;position:relative;border-radius:32px;background:radial-gradient(circle at 50% 40%,#2a2f6b,#0d1033);overflow:hidden;box-shadow:0 6px 0 #1a1d4d;min-height:0}
+  .star{position:absolute;color:#fff;font-size:10px;animation:bob 2.4s ease-in-out infinite;pointer-events:none}
+  .obj{position:absolute;border:0;background:transparent;padding:0;line-height:1;transform:translate(-50%,-50%)}
+  .obj:active{transform:translate(-50%,-50%) scale(.92)}
+  .obj span{display:block}
+  #pop{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(255,246,221,.95)}
+  #pop.on{display:grid}
+  #pop .box{text-align:center;animation:boing .6s;padding:0 20px}
+  #pEm{font-size:min(46vw,230px);line-height:1}
+  #pName{font-size:clamp(40px,14vw,76px);font-weight:900;color:#e8452c;margin-top:6px}
+  #pFact{font-size:clamp(22px,6.6vw,34px);font-weight:800;color:#3a9ad9;margin-top:6px;line-height:1.4}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <button id="homeBtn" class="hide" aria-label="ホーム">🏠</button>
+  <button id="soundBtn" aria-label="おと">🔊</button>
+</div>
+
+<section id="home" class="screen on">
+  <h1>ぽんぽん ちきゅう</h1>
+  <div class="menu">
+    <button data-go="trip" style="background:#3a9ad9"><span class="ic">🚀</span>ちきゅうの たび</button>
+    <button data-go="map" style="background:#43a047"><span class="ic">🗾</span>にほんの まわり</button>
+    <button data-go="globe" style="background:#f59e0b"><span class="ic">🌏</span>まんまる ちきゅう</button>
+    <button data-go="space" style="background:#8e5bd6"><span class="ic">🪐</span>うちゅう</button>
+  </div>
+</section>
+
+<section id="trip" class="screen">
+  <div class="qText" id="tMsg"></div>
+  <div id="tStage"><div id="tScene"></div></div>
+  <div id="tDots"></div>
+  <div id="tNav"><button id="tPrev" aria-label="もどる">◀</button><button id="tNext" aria-label="つぎへ">つぎへ ▶</button></div>
+</section>
+
+<section id="map" class="screen">
+  <div class="qText" id="mMsg">タッチして みてね</div>
+  <div id="mapWrap"></div>
+</section>
+
+<section id="globe" class="screen">
+  <div class="qText" id="gMsg"></div>
+  <div id="gStage">
+    <button id="globeBtn" aria-label="ちきゅう"><span id="globeEm">🌏</span></button>
+    <div id="gTag"><span style="background:#3a9ad9">🌊 うみ</span><span style="background:#43a047">🌳 りく</span></div>
+  </div>
+</section>
+
+<section id="space" class="screen">
+  <div class="qText" id="sMsg">ほしを タッチして みてね</div>
+  <div id="spaceWrap"></div>
+</section>
+
+<div id="pop"><div class="box"><div id="pEm"></div><div id="pName"></div><div id="pFact"></div></div></div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  let soundOn = true;
+
+  /* ---------- 音・こえ ---------- */
+  let ac = null;
+  function audio(){
+    try{ if(!ac){ const C = window.AudioContext || window.webkitAudioContext; if(C) ac = new C(); }
+      if(ac && ac.state === "suspended") ac.resume(); }catch(e){}
+    return ac;
+  }
+  function tone(freq, start, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (start||0);
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sndTap(){ tone(660,0,.12,"sine",.16); tone(880,.07,.15,"sine",.12); }
+  function sndWhoosh(){ const a = audio(); if(!a || !soundOn) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    o.type = "sine"; o.frequency.setValueAtTime(300,t); o.frequency.exponentialRampToValueAtTime(900,t+.5);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.1); g.gain.exponentialRampToValueAtTime(.0001,t+.55);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+.6); }
+  function sndCheer(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,"sine",.18)); }
+  let jaVoice = null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+    if(!vs.length) return;
+    jaVoice = vs.find(v => /kyoko|o-ren|nanami|haruka|google|siri/i.test(v.name)) || vs[0];
+  }
+  if("speechSynthesis" in window){ pickVoice(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function say(text, rate){
+    if(!soundOn || !("speechSynthesis" in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP"; u.rate = rate || .8; u.pitch = 1.05; u.volume = 1;
+      if(jaVoice) u.voice = jaVoice;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function burst(x, y, chars, n){
+    chars = chars || ["⭐","✨","💖","🌟"];
+    for(let i=0;i<(n||8);i++){
+      const s = document.createElement("span"); s.className = "bit"; s.textContent = chars[i % chars.length];
+      s.style.left = x+"px"; s.style.top = y+"px"; document.body.appendChild(s);
+      const ang = Math.random()*Math.PI*2, d = 70 + Math.random()*90;
+      const a = s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+        {transform:`translate(calc(-50% + ${Math.cos(ang)*d}px),calc(-50% + ${Math.sin(ang)*d}px)) scale(1.3)`,opacity:0}],
+        {duration:700+Math.random()*300,easing:"ease-out"});
+      a.onfinish = () => s.remove();
+    }
+  }
+  function centerOf(el){ const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
+  function retrigger(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+
+  /* ---------- 画面 ---------- */
+  let current = "home", timer = null; const starters = {};
+  function show(name){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    hidePop(); clearTimeout(timer);
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
+    $("#homeBtn").classList.toggle("hide", name === "home");
+    current = name; if(starters[name]) starters[name]();
+  }
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { audio(); sndTap(); show(b.dataset.go); }));
+  $("#homeBtn").addEventListener("click", () => { sndTap(); show("home"); });
+  $("#soundBtn").addEventListener("click", () => {
+    soundOn = !soundOn; $("#soundBtn").textContent = soundOn ? "🔊" : "🔇";
+    if(!soundOn){ try{ speechSynthesis.cancel(); }catch(e){} } else { audio(); sndTap(); }
+  });
+  let popTimer = null;
+  function showPop(em, name, fact){
+    $("#pEm").textContent = em; $("#pName").textContent = name; $("#pFact").textContent = fact || "";
+    const p = $("#pop"); p.classList.remove("on"); void p.offsetWidth; p.classList.add("on");
+    clearTimeout(popTimer); popTimer = setTimeout(hidePop, 5200);
+  }
+  function hidePop(){ $("#pop").classList.remove("on"); clearTimeout(popTimer); }
+  $("#pop").addEventListener("pointerdown", hidePop);
+
+  /* ---------- SVG 部品 ---------- */
+  const SEA = "#8fd0f5", LAND = "#8fcf6a", LANDD = "#6fb552";
+  // 日本（ようすを つかむ かんたんな かたち）: [cx, cy, rx, ry, rot]
+  function japan(cx, cy, s, tokyo){
+    // かんたんな れっとう：北海道・本州・四国・九州
+    return '<g transform="translate('+cx+' '+cy+') scale('+s+')">' +
+      '<ellipse cx="22" cy="-70" rx="22" ry="17" fill="'+LAND+'" stroke="'+LANDD+'" stroke-width="3" transform="rotate(-10 22 -70)"/>' +
+      '<path d="M10 -48 C26 -40 30 -22 22 -6 C14 10 -6 30 -26 46 C-34 52 -42 44 -34 34 C-22 22 -6 6 -6 -8 C-6 -22 -2 -38 10 -48 Z" fill="'+LAND+'" stroke="'+LANDD+'" stroke-width="3" stroke-linejoin="round"/>' +
+      '<ellipse cx="-30" cy="58" rx="13" ry="9" fill="'+LAND+'" stroke="'+LANDD+'" stroke-width="3" transform="rotate(-20 -30 58)"/>' +
+      '<ellipse cx="-56" cy="66" rx="14" ry="11" fill="'+LAND+'" stroke="'+LANDD+'" stroke-width="3" transform="rotate(10 -56 66)"/>' +
+      (tokyo ? '<circle cx="12" cy="6" r="8" fill="#e8452c" stroke="#fff" stroke-width="3"/>' : '') + '</g>';
+  }
+  function wave(x,y){ return '<path d="M'+x+' '+y+' q8 -8 16 0 t16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>'; }
+  function waves(){ return wave(30,330)+wave(300,350)+wave(300,60)+wave(60,70)+wave(190,370)+wave(330,200)+wave(150,40); }
+
+  /* ---------- ちきゅうの たび ---------- */
+  const STEPS = [
+    {t:"ぼくの おうち", say:"ここは ぼくの おうち", svg:function(){ return '<svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#bfe8ff"/><rect y="290" width="400" height="110" fill="'+LAND+'"/><text x="200" y="260" font-size="150" text-anchor="middle">🏠</text><text x="90" y="330" font-size="60" text-anchor="middle">🌳</text><text x="320" y="330" font-size="60" text-anchor="middle">🌷</text><text x="320" y="90" font-size="70" text-anchor="middle">☀️</text></svg>'; }},
+    {t:"とうきょう。ぼくの まち", say:"おうちの ある まちは、とうきょう。たくさんの おうちや ビルが あるよ", svg:function(){ return '<svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#d9ecff"/><rect y="300" width="400" height="100" fill="#9aa5b1"/><text x="200" y="285" font-size="110" text-anchor="middle">🗼</text><text x="70" y="290" font-size="70" text-anchor="middle">🏢</text><text x="330" y="290" font-size="70" text-anchor="middle">🏬</text><text x="135" y="290" font-size="60" text-anchor="middle">🏠</text><text x="265" y="290" font-size="60" text-anchor="middle">🏠</text><text x="140" y="365" font-size="54" text-anchor="middle">🚃</text><text x="270" y="365" font-size="54" text-anchor="middle">🚗</text><text x="320" y="80" font-size="60" text-anchor="middle">☁️</text></svg>'; }},
+    {t:"にほん", say:"とうきょうは、にほんと いう くに にあるよ。にほんの まわりは、ぐるっと うみ。うみに かこまれて いるよ", svg:function(){ return '<svg viewBox="0 0 400 400"><rect width="400" height="400" fill="'+SEA+'"/>'+waves()+japan(200,200,1.55,true)+'<text x="200" y="385" font-size="30" font-weight="900" text-anchor="middle" fill="#17508a">うみ に かこまれた にほん</text></svg>'; }},
+    {t:"うみの むこうの くに", say:"うみの むこうには、べつの くにが あるよ。どの くにも、たくさんの ひとが すんでいるよ", svg:function(){ return '<svg viewBox="0 0 400 400"><rect width="400" height="400" fill="'+SEA+'"/>'+wave(150,360)+wave(240,300)+'<path d="M0 0 H150 C170 60 140 100 160 150 C120 170 130 230 100 260 C80 300 40 330 0 330 Z" fill="#e0c97b" stroke="#c8ad54" stroke-width="3"/><path d="M165 150 C185 160 190 200 180 240 C170 260 160 230 160 200 Z" fill="#e0c97b" stroke="#c8ad54" stroke-width="3"/>'+japan(300,230,1,false)+'<text x="60" y="120" font-size="60" text-anchor="middle">🇨🇳</text><text x="155" y="285" font-size="46" text-anchor="middle">🇰🇷</text><text x="300" y="130" font-size="46" text-anchor="middle">🇯🇵</text><text x="60" y="200" font-size="50" text-anchor="middle">👨‍👩‍👧‍👦</text><text x="110" y="280" font-size="40" text-anchor="middle">👫</text><text x="330" y="330" font-size="40" text-anchor="middle">👨‍👩‍👦</text></svg>'; }},
+    {t:"まんまるの ちきゅう", say:"ちきゅうは、まんまるいよ。うみと りくは、ぜんぶ つながっているよ", svg:function(){ return '<svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#0d1033"/><text x="200" y="285" font-size="280" text-anchor="middle">🌏</text><text x="60" y="70" font-size="20" fill="#fff">✨</text><text x="330" y="90" font-size="24">⭐</text><text x="340" y="340" font-size="20">✨</text><text x="50" y="330" font-size="22">⭐</text></svg>'; }},
+    {t:"うちゅうの なか", say:"ちきゅうは、うちゅうの いちぶ。おひさまや おつきさま、ほしと いっしょに うちゅうに うかんで いるよ", svg:function(){ return '<svg viewBox="0 0 400 400"><defs><radialGradient id="sp" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2a2f6b"/><stop offset="1" stop-color="#0d1033"/></radialGradient></defs><rect width="400" height="400" fill="url(#sp)"/><text x="80" y="120" font-size="110" text-anchor="middle">☀️</text><text x="210" y="260" font-size="120" text-anchor="middle">🌏</text><text x="320" y="190" font-size="50" text-anchor="middle">🌙</text><text x="300" y="70" font-size="26">⭐</text><text x="40" y="300" font-size="24">✨</text><text x="140" y="360" font-size="22">⭐</text><text x="350" y="340" font-size="26">✨</text></svg>'; }}
+  ];
+  let step = 0;
+  starters.trip = () => { step = 0; renderStep(true); };
+  function renderStep(first){
+    const s = STEPS[step];
+    $("#tMsg").textContent = s.t;
+    const sc = $("#tScene"); sc.innerHTML = s.svg(); sc.style.animation = "none"; void sc.offsetWidth; sc.style.animation = "";
+    $("#tPrev").disabled = step === 0;
+    $("#tNext").textContent = step === STEPS.length - 1 ? "もういちど ▶" : "つぎへ ▶";
+    const d = $("#tDots"); d.innerHTML = STEPS.map((_, i) => '<i class="' + (i === step ? "on" : "") + '"></i>').join("");
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "trip") say(s.say, .78); }, first ? 400 : 250);
+  }
+  $("#tNext").addEventListener("click", () => { audio(); sndWhoosh();
+    if(step >= STEPS.length - 1){ step = 0; } else { step++; if(step === STEPS.length - 1){ setTimeout(sndCheer, 300); } }
+    renderStep(); });
+  $("#tPrev").addEventListener("click", () => { audio(); sndTap(); if(step > 0){ step--; renderStep(); } });
+  $("#tScene").addEventListener("click", () => { audio(); sndTap(); say(STEPS[step].say, .78); });
+
+  /* ---------- にほんの まわり ---------- */
+  const MAP = {
+    sea:{em:"🌊",n:"うみ",f:"にほんの まわりは、ぐるっと うみ。おおきくて あおいね"},
+    japan:{em:"🗾",n:"にほん",f:"ぼくの すんでいる くに。うみに かこまれた しまの くにだよ"},
+    tokyo:{em:"🗼",n:"とうきょう",f:"ぼくの すんでいる まち。にほんの まんなかへんに あるよ"},
+    korea:{em:"🇰🇷",n:"かんこく",f:"うみを はさんだ おとなりの くに。たくさんの ひとが すんでいるよ"},
+    china:{em:"🇨🇳",n:"ちゅうごく",f:"おおきな くに。たくさん たくさんの ひとが すんでいるよ"}
+  };
+  starters.map = () => {
+    $("#mMsg").textContent = "タッチして みてね";
+    $("#mapWrap").innerHTML = '<svg viewBox="0 0 400 400"><rect class="hit" data-k="sea" width="400" height="400" fill="'+SEA+'"/>'+waves()+
+      '<g class="hit" data-k="china"><path d="M0 0 H150 C170 60 140 100 160 150 C120 170 130 230 100 260 C80 300 40 330 0 330 Z" fill="#e0c97b" stroke="#c8ad54" stroke-width="3"/><text x="60" y="140" font-size="64" text-anchor="middle">🇨🇳</text><text x="60" y="210" font-size="36" text-anchor="middle">👥</text></g>'+
+      '<g class="hit" data-k="korea"><path d="M165 150 C185 160 190 200 180 240 C170 260 160 230 160 200 Z" fill="#e0c97b" stroke="#c8ad54" stroke-width="3"/><text x="170" y="285" font-size="46" text-anchor="middle">🇰🇷</text></g>'+
+      '<g class="hit" data-k="japan">'+japan(300,230,1.15,false)+'</g>'+
+      '<g class="hit" data-k="tokyo"><circle cx="318" cy="238" r="20" fill="#e8452c" stroke="#fff" stroke-width="4"/><text x="318" y="246" font-size="22" text-anchor="middle">🗼</text></g>'+
+      '<text x="300" y="380" font-size="26" font-weight="900" text-anchor="middle" fill="#17508a">にほん</text></svg>';
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "map") say("うみ、にほん、とうきょう、おとなりの くに。タッチして みてね", .8); }, 350);
+  };
+  $("#mapWrap").addEventListener("click", e => {
+    audio(); const g = e.target.closest("[data-k]"); if(!g) return; const k = MAP[g.dataset.k]; if(!k) return;
+    sndTap(); $("#mMsg").textContent = k.n; burst(e.clientX, e.clientY, ["✨","⭐",k.em], 5);
+    showPop(k.em, k.n, k.f); setTimeout(() => say(k.n + "。" + k.f, .78), 200);
+  });
+
+  /* ---------- まんまる ちきゅう ---------- */
+  const GLOBES = ["🌏","🌍","🌎"], GTXT = ["にほんが みえるよ","ヨーロッパや アフリカが みえるよ","アメリカが みえるよ"];
+  let gi = 0;
+  starters.globe = () => { gi = 0; $("#globeEm").textContent = GLOBES[0]; $("#gMsg").textContent = "ちきゅうを タッチ！ ぐるぐる まわるよ";
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "globe") say("ちきゅうは まんまる。タッチすると ぐるぐる まわるよ", .8); }, 350); };
+  $("#globeBtn").addEventListener("click", () => {
+    audio(); sndWhoosh(); const gl = $("#globeEm"); retrigger(gl,"spin");
+    gi = (gi + 1) % GLOBES.length;
+    setTimeout(() => { gl.textContent = GLOBES[gi]; }, 400);
+    $("#gMsg").textContent = GTXT[gi];
+    const [x,y] = centerOf(gl); burst(x,y,["✨","⭐"],6);
+    say("ぐるぐる。" + GTXT[gi] + "。あおい うみと みどりの りくが、ぜんぶ つながっているね", .78);
+  });
+  document.querySelectorAll("#gTag span").forEach((sp, i) => sp.addEventListener("click", () => { audio(); sndTap();
+    say(i === 0 ? "うみ。ちきゅうの おおくは うみだよ" : "りく。くにや まちが あるよ。うみと つながって いるよ", .8); }));
+
+  /* ---------- うちゅう ---------- */
+  const SPACE = [
+    {k:"sun",em:"☀️",n:"たいよう",f:"あかるくて あったかい。ちきゅうを てらしているよ",x:20,y:24,s:92},
+    {k:"earth",em:"🌏",n:"ちきゅう",f:"ぼくたちの すんでいる ほし。うちゅうの いちぶだよ",x:55,y:56,s:110},
+    {k:"moon",em:"🌙",n:"おつきさま",f:"ちきゅうの まわりを ぐるぐる まわっているよ",x:82,y:34,s:64},
+    {k:"star",em:"⭐",n:"おほしさま",f:"よるに ひかって みえるよ。うちゅうには たくさん あるよ",x:30,y:80,s:56},
+    {k:"rocket",em:"🚀",n:"ロケット",f:"ロケットで うちゅうへ いけるよ",x:80,y:82,s:60}
+  ];
+  starters.space = () => {
+    const w = $("#spaceWrap"); w.innerHTML = "";
+    for(let i=0;i<22;i++){ const s = document.createElement("span"); s.className = "star"; s.textContent = i%3 ? "✦" : "⭐";
+      s.style.left = (Math.random()*96)+"%"; s.style.top = (Math.random()*96)+"%"; s.style.animationDelay = (Math.random()*2)+"s"; s.style.fontSize = (8+Math.random()*10)+"px"; w.appendChild(s); }
+    SPACE.forEach(o => { const b = document.createElement("button"); b.className = "obj"; b.setAttribute("aria-label", o.n);
+      b.style.left = o.x+"%"; b.style.top = o.y+"%"; b.style.fontSize = "min("+(o.s*0.2)+"vw,"+o.s+"px)"; b.innerHTML = '<span>'+o.em+'</span>';
+      b.addEventListener("click", () => { audio(); sndTap(); retrigger(b,"wig"); const [x,y] = centerOf(b); burst(x,y,["✨","⭐"],5);
+        $("#sMsg").textContent = o.n; showPop(o.em, o.n, o.f); setTimeout(() => say(o.n + "。" + o.f, .78), 200); });
+      w.appendChild(b); });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "space") say("ちきゅうは、うちゅうの いちぶ。ほしを タッチして みてね", .8); }, 350);
+  };
+
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("gesturestart", e => e.preventDefault());
+})();
+
+  /* ポータルへ戻る：トップ画面で🏠を ながおし */
+  (function(){
+    var b = document.getElementById("homeBtn"), t = null, anim = null;
+    if(!b) return;
+    b.setAttribute("aria-label", "ホーム（トップでは ながおしで ポータルへ）");
+    var hint = document.createElement("div");
+    hint.setAttribute("aria-hidden", "true");
+    hint.style.cssText = "position:fixed;z-index:49;left:88px;top:calc(env(safe-area-inset-top) + 10px);height:64px;width:120px;display:none;flex-direction:column;justify-content:center;text-align:left;font:800 13px/1.35 'Hiragino Maru Gothic ProN','Yu Gothic',system-ui,sans-serif;color:#8a7760;pointer-events:none";
+    hint.innerHTML = '◀ ながおしで<br>　ポータルへ<div style="height:5px;border-radius:3px;background:#eadfc7;margin-top:3px;overflow:hidden"><i style="display:block;height:100%;width:100%;background:#43a047;transform-origin:left;transform:scaleX(0)"></i></div>';
+    document.body.appendChild(hint);
+    var bar = hint.querySelector("i");
+    function atTop(){ return b.classList.contains("hide"); }
+    function sync(){ hint.style.display = atTop() ? "flex" : "none"; }
+    new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:["class"]}); sync();
+    function clr(){ clearTimeout(t); t = null; b.style.transform = ""; if(anim){ anim.cancel(); anim = null; } bar.style.transform = "scaleX(0)"; }
+    b.addEventListener("pointerdown", function(){
+      if(!atTop()) return;
+      b.style.transform = "scale(.88)";
+      try{ anim = bar.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}], {duration:700, fill:"forwards", easing:"linear"}); }catch(e){}
+      t = setTimeout(function(){ t = null; location.href = "../../"; }, 700);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ b.addEventListener(ev, clr); });
+  })();
+</script>
+</body>
+</html>

@@ -86,5 +86,13 @@
     "age": "2歳〜",
     "description": "ともだちを よんで あつまろう。ごあいさつ、かして・どうぞ、みんなで ダンス。ともだち たくさん、たのしいな！",
     "path": "apps/tomodachi-asobi/"
+  },
+  {
+    "id": "chikyu-asobi",
+    "title": "ぽんぽん ちきゅう",
+    "emoji": "🌏",
+    "age": "2歳〜",
+    "description": "おうち→とうきょう→にほん→うみの むこうの くに→まんまるの ちきゅう→うちゅう。だんだん ひろがる ちきゅうの たび。",
+    "path": "apps/chikyu-asobi/"
   }
 ]
