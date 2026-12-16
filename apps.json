@@ -81,6 +81,15 @@
     "category": "hito"
   },
   {
+    "id": "oshigoto-asobi",
+    "title": "ぽんぽん おしごと",
+    "emoji": "👩‍🚒",
+    "age": "2歳〜",
+    "description": "しょうぼうし・コック・パイロットなど13の おしごと。ずかん、おしごとごっこ、どうぐクイズ、だれの おしごと？",
+    "path": "apps/oshigoto-asobi/",
+    "category": "hito"
+  },
+  {
     "id": "chikyu-asobi",
     "title": "ぽんぽん ちきゅう",
     "emoji": "🌏",
