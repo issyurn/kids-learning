@@ -90,6 +90,15 @@
     "category": "hito"
   },
   {
+    "id": "kimochi-asobi",
+    "title": "ぽんぽん きもち",
+    "emoji": "😊",
+    "age": "2歳〜",
+    "description": "うれしい・かなしい・おこってる・こわい・びっくり。かおと きもちを むすんで、ともだちの きもちに きづこう。",
+    "path": "apps/kimochi-asobi/",
+    "category": "hito"
+  },
+  {
     "id": "oshigoto-asobi",
     "title": "ぽんぽん おしごと",
     "emoji": "👩‍🚒",
