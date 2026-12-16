@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ぽんぽん ともだち</title>
-<meta name="claude:search" content="Gentle friendship and social skills play app for toddlers in Japanese. Gather friends into a circle and count them, practice greetings like konnichiwa and arigatou, play kashite and douzo sharing with a friend, and make every friend dance with a musical note. Bright rounded cartoon look with emoji and spoken voice. Also known as a toddler tomodachi app.">
+<meta name="claude:search" content="Gentle friendship and social skills play app for toddlers in Japanese. Gather friends into a circle and count them, practice greetings like konnichiwa and arigatou, play kashite and irete with a friend, where douzo, atode ne and iya are all fine answers, and make every friend dance with a musical note. Bright rounded cartoon look with emoji and spoken voice. Also known as a toddler tomodachi app.">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
@@ -63,8 +63,8 @@
   #kFriend{font-size:min(40vw,180px);line-height:1}
   #kBubble{background:#fff;border-radius:28px;box-shadow:0 5px 0 #e6d7b5;padding:10px 22px;font-size:clamp(24px,7vw,36px);font-weight:900;display:flex;align-items:center;gap:10px;min-height:70px}
   #kBubble .e{font-size:min(14vw,64px)}
-  #kOpts{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:min(30vw,130px)}
-  #kOpts .tile .e{font-size:min(16vw,64px)} #kOpts .tile .w{font-size:clamp(20px,6vw,28px);color:#b5532a}
+  #kOpts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-height:min(30vw,130px)}
+  #kOpts .tile{aspect-ratio:1;min-height:0} #kOpts .tile .e{font-size:min(15vw,60px)} #kOpts .tile .w{font-size:clamp(16px,4.8vw,22px);color:#b5532a}
 
   /* ダンス */
   #danceGrid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:10px;min-height:0}
@@ -84,7 +84,7 @@
   <div class="menu">
     <button data-go="gather" style="background:#43a047"><span class="ic">🧑‍🤝‍🧑</span>あつまれ！</button>
     <button data-go="greet" style="background:#f59e0b"><span class="ic">👋</span>ごあいさつ</button>
-    <button data-go="kasite" style="background:#e86aa8"><span class="ic">🤝</span>かして・どうぞ</button>
+    <button data-go="kasite" style="background:#e86aa8"><span class="ic">🤝</span>かして・いれて</button>
     <button data-go="dance" style="background:#8e5bd6"><span class="ic">🎶</span>みんなで ダンス</button>
   </div>
 </section>
@@ -254,31 +254,41 @@
     });
   })();
 
-  /* ---------- かして・どうぞ ---------- */
+  /* ---------- かして・いれて ---------- */
+  // どれを えらんでも ただしい。ともだちは どれにも やさしく へんじを する。
   const TOYS = [["🚗","くるま"],["⚽","ボール"],["🧸","くまさん"],["🚒","しょうぼうしゃ"],["🎈","ふうせん"]];
-  let ktoy = null, kfriend = null;
+  const PLACES = [["🧱","ブロック"],["🏖️","すなば"],["🛝","すべりだい"],["🧩","パズル"]];
+  let kscene = null, kfriend = null;
   starters.kasite = () => newK();
   function newK(){
-    locked = false; kfriend = FRIENDS[rnd(FRIENDS.length)]; ktoy = TOYS[rnd(TOYS.length)];
+    locked = false; kfriend = FRIENDS[rnd(FRIENDS.length)];
+    const borrow = Math.random() < .5, it = borrow ? TOYS[rnd(TOYS.length)] : PLACES[rnd(PLACES.length)];
+    kscene = {borrow, em:it[0], n:it[1]};
     $("#kFriend").textContent = kfriend;
-    $("#kBubble").innerHTML = '<span class="e">'+ktoy[0]+'</span><span>かして</span>';
-    $("#kMsg").textContent = NAMES[kfriend] + "が きたよ";
+    $("#kBubble").innerHTML = '<span class="e">'+it[0]+'</span><span>' + (borrow ? "かして" : "いれて") + '</span>';
+    $("#kMsg").textContent = NAMES[kfriend] + "が きたよ。どうする？";
     const o = $("#kOpts"); o.innerHTML = "";
-    [["🤝","どうぞ",true],["🙅","いや",false]].forEach(([em,w,ok]) => {
+    const choices = borrow
+      ? [["🤝","どうぞ","ありがとう！","いっしょに あそぼう！","どうぞ、できたね。ありがとう、って いってくれたね"],
+         ["⏰","あとでね","うん、まってるね","あとで かして あげようね","あとでね、って いえたね。ともだちも まってくれるよ"],
+         ["🙅","いや","そっか、わかった","いやって いえたね","いやだって いえて えらいね。ともだちも わかってくれたよ"]]
+      : [["👍","いいよ","やったー！","いっしょに あそぼう！","いいよ、って いえたね。いっしょに あそぼうね"],
+         ["⏰","あとでね","うん、あとで ね","あとで いっしょに あそぼうね","あとでね、って いえたね。ともだちも まってくれるよ"],
+         ["🙅","いや","そっか、わかった","いやって いえたね","いやだって いえて えらいね。ともだちも わかってくれたよ"]];
+    choices.forEach(([em,w,reply,msg,voice]) => {
       const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", w);
       b.innerHTML = '<span class="e">'+em+'</span><span class="w">'+w+'</span>';
       b.addEventListener("click", () => {
-        audio(); if(locked) return;
-        if(ok){ locked = true; retrigger(b,"wig"); sndCheer(); $("#kBubble").innerHTML = '<span class="e">'+ktoy[0]+'</span><span>ありがとう！</span>';
-          $("#kMsg").textContent = "いっしょに あそぼう！"; const [x,y] = centerOf(b); burst(x,y,["💖","✨","⭐"],10);
-          say("どうぞ、できたね！ ありがとう！ いっしょに あそぼう", .85); later(() => { if(current === "kasite") newK(); }, 3600); }
-        else { retrigger(b,"shake"); sndOops(); say("いっしょに あそぶと たのしいよ。どうぞ、してみよう", .85); }
+        audio(); if(locked) return; locked = true; retrigger(b,"wig"); sndTap();
+        $("#kBubble").innerHTML = '<span class="e">'+kfriend+'</span><span>' + reply + '</span>'; $("#kMsg").textContent = msg;
+        const [x,y] = centerOf(b); burst(x,y,["💖","✨","⭐"],8); setTimeout(sndCheer, 200);
+        say(voice, .82); later(() => { if(current === "kasite") newK(); }, 4200);
       });
       o.appendChild(b);
     });
-    later(() => { if(current === "kasite") say(ktoy[1] + "、かして", .8); }, 400);
+    later(() => { if(current === "kasite") say(kscene.n + "、" + (kscene.borrow ? "かして" : "いれて"), .8); }, 400);
   }
-  $("#kBubble").addEventListener("click", () => { audio(); if(ktoy){ sndTap(); say(ktoy[1] + "、かして", .8); } });
+  $("#kBubble").addEventListener("click", () => { audio(); if(kscene){ sndTap(); say(kscene.n + "、" + (kscene.borrow ? "かして" : "いれて"), .8); } });
 
   /* ---------- みんなで ダンス ---------- */
   const NOTES = [523,587,659,698,784,880];
