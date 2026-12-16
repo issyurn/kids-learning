@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ぽんぽん うんち</title>
+<meta name="claude:search" content="Gentle toilet-training play app for toddlers in Japanese. Eat food and see how it becomes poop, learn the toilet steps in order from pulling down pants to flushing and washing hands, meet animals and their poop of different sizes, and wave goodbye to poop by sending it to the toilet. Cheerful rounded cartoon look with emoji and spoken voice, never shaming. Also known as a toddler unchi potty game.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{height:100dvh;overflow:hidden;background:#fff6dd;color:#4a3b2e;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 84px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+  .screen.on{display:flex}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 0;pointer-events:none}
+  #bar button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fff;
+    box-shadow:0 4px 0 #e6d7b5;font-size:32px;display:grid;place-items:center}
+  #bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d7b5}
+  #homeBtn.hide{visibility:visible;opacity:.8}
+  h1{margin:0 0 10px;text-align:center;font-size:clamp(28px,8vw,44px);letter-spacing:.05em;color:#ff7a59}
+  .menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
+  .menu button{border:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-weight:800;font-size:clamp(18px,5.2vw,26px);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.14);padding:6px;text-align:center}
+  .menu button .ic{font-size:clamp(46px,14vw,80px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+  .menu button:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .qText{font-size:clamp(22px,6.4vw,32px);font-weight:900;text-align:center;color:#b5532a;line-height:1.35;min-height:2.4em;padding:2px 0 6px;display:flex;align-items:center;justify-content:center}
+  .bit{position:fixed;z-index:60;pointer-events:none;font-size:34px;line-height:1}
+  .wig{animation:wig .5s}
+  @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg) scale(1.03)}}
+  @keyframes boing{0%{transform:scale(.3)}60%{transform:scale(1.15)}80%{transform:scale(.96)}100%{transform:scale(1)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes drop{0%{transform:translateY(-60px) scale(.5);opacity:0}60%{transform:translateY(6px) scale(1.1);opacity:1}100%{transform:translateY(0) scale(1)}}
+  @keyframes whirl{0%{transform:rotate(0) scale(1)}100%{transform:rotate(720deg) scale(0)}}
+  @keyframes grumble{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .tile{border:0;border-radius:24px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;line-height:1}
+  .tile:active{transform:translateY(4px);box-shadow:0 2px 0 #e6d7b5}
+  .tile .e{font-size:clamp(44px,13vw,70px)} .tile .w{font-size:clamp(13px,3.8vw,18px);font-weight:800;color:#8a7760;text-align:center}
+  .bigBtn{border:0;border-radius:36px;background:#43a047;color:#fff;box-shadow:0 6px 0 #2d7a30;font-weight:900;font-size:clamp(22px,6.5vw,32px);padding:16px 34px;text-shadow:0 2px 0 rgba(0,0,0,.14);animation:boing .4s}
+  .bigBtn:active{transform:translateY(5px);box-shadow:0 1px 0 #2d7a30}
+  .hid{display:none!important}
+
+  /* たべたら */
+  #eStage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0}
+  #eKid{font-size:min(40vw,170px);line-height:1}
+  #eKid.grumble{animation:grumble .5s 2}
+  #eToilet{font-size:min(44vw,200px);line-height:1;position:relative;display:flex;align-items:center;justify-content:center}
+  #ePoop{position:absolute;font-size:min(26vw,110px);animation:drop .6s}
+  #eFoods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+  #eFoods .tile{aspect-ratio:1;min-height:0} #eFoods .tile .e{font-size:min(14vw,58px)}
+  #eFoods .tile.used{opacity:.3;pointer-events:none}
+
+  /* てじゅん */
+  #sStage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
+  #sBtn{border:0;background:#fff;border-radius:50%;width:min(66vw,290px);aspect-ratio:1;box-shadow:0 8px 0 #e6d7b5;font-size:min(34vw,150px);display:grid;place-items:center;line-height:1;animation:bob 2.4s ease-in-out infinite}
+  #sBtn:active{transform:translateY(5px)}
+  #sLabel{font-size:clamp(26px,8vw,40px);font-weight:900;color:#e8452c;text-align:center;min-height:1.3em}
+  .dots{display:flex;gap:6px;justify-content:center}.dots i{width:12px;height:12px;border-radius:50%;background:#eadfc7;display:block}.dots i.on{background:#43a047}
+
+  /* どうぶつ */
+  #aGrid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(110px,1fr);min-height:0;flex:1;align-content:start}
+  #aShow{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(255,246,221,.96)}
+  #aShow.on{display:grid}
+  #aShow .box{text-align:center;padding:0 20px}
+  #aAnimal{font-size:min(36vw,160px);line-height:1;animation:boing .5s}
+  #aPoop{line-height:1;min-height:min(40vw,180px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;max-width:340px;margin:6px auto 0}
+  #aPoop span{animation:drop .6s both;display:block}
+  #aName{font-size:clamp(28px,8.6vw,44px);font-weight:900;color:#e8452c;margin-top:8px;line-height:1.35}
+
+  /* ばいばい */
+  #bField{flex:1;position:relative;min-height:0;overflow:hidden}
+  .p{position:absolute;border:0;background:transparent;padding:0;line-height:1;font-size:min(22vw,92px);transform:translate(-50%,-50%);animation:bob 2s ease-in-out infinite}
+  #bToilet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:min(30vw,130px);line-height:1}
+  #bCount{position:absolute;right:6px;top:2px;font-size:clamp(22px,6.5vw,32px);font-weight:900;color:#b5532a;background:#fff;border-radius:99px;padding:4px 16px;box-shadow:0 3px 0 #e6d7b5}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <button id="homeBtn" class="hide" aria-label="ホーム">🏠</button>
+  <button id="soundBtn" aria-label="おと">🔊</button>
+</div>
+
+<section id="home" class="screen on">
+  <h1>ぽんぽん うんち</h1>
+  <div class="menu">
+    <button data-go="eat" style="background:#f59e0b"><span class="ic">🍙</span>たべたら うんち</button>
+    <button data-go="steps" style="background:#3a9ad9"><span class="ic">🚽</span>トイレで しよう</button>
+    <button data-go="animal" style="background:#43a047"><span class="ic">🐘</span>どうぶつの うんち</button>
+    <button data-go="bye" style="background:#8e5bd6"><span class="ic">💩</span>ばいばい ゲーム</button>
+  </div>
+</section>
+
+<section id="eat" class="screen">
+  <div class="qText" id="eMsg"></div>
+  <div id="eStage"><div id="eKid">🧒</div><div id="eToilet" class="hid"><span>🚽</span></div></div>
+  <div id="eFoods"></div>
+  <button class="bigBtn hid" id="eBtn"></button>
+</section>
+
+<section id="steps" class="screen">
+  <div class="qText" id="sMsg"></div>
+  <div id="sStage"><button id="sBtn"></button><div id="sLabel"></div><div class="dots" id="sDots"></div></div>
+</section>
+
+<section id="animal" class="screen">
+  <div class="qText">どうぶつを タッチしてね</div>
+  <div id="aGrid"></div>
+</section>
+<div id="aShow"><div class="box"><div id="aAnimal"></div><div id="aPoop"></div><div id="aName"></div></div></div>
+
+<section id="bye" class="screen">
+  <div class="qText" id="bMsg"></div>
+  <div id="bField"><div id="bCount"></div><div id="bToilet">🚽</div></div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  let soundOn = true;
+
+  /* ---------- 音・こえ ---------- */
+  let ac = null;
+  function audio(){
+    try{ if(!ac){ const C = window.AudioContext || window.webkitAudioContext; if(C) ac = new C(); }
+      if(ac && ac.state === "suspended") ac.resume(); }catch(e){}
+    return ac;
+  }
+  function tone(freq, start, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (start||0);
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sweep(f1, f2, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sndTap(){ tone(660,0,.12,"sine",.16); tone(880,.07,.15,"sine",.12); }
+  function sndCheer(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,"sine",.18)); }
+  function sndPlop(big){ sweep(big ? 260 : 520, big ? 90 : 180, big ? .35 : .2, "sine", .3); }
+  function sndGrumble(){ for(let i=0;i<4;i++) sweep(140+Math.random()*60, 90, .18, "sawtooth", .08); }
+  function sndFlush(){
+    const a = audio(); if(!a || !soundOn) return;
+    const len = Math.floor(a.sampleRate * 1.3), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+    const src = a.createBufferSource(); src.buffer = buf;
+    const f = a.createBiquadFilter(); f.type = "lowpass"; const t = a.currentTime;
+    f.frequency.setValueAtTime(2400,t); f.frequency.exponentialRampToValueAtTime(260,t+1.2);
+    const g = a.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.22,t+.15); g.gain.exponentialRampToValueAtTime(.0001,t+1.25);
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start(t);
+  }
+  let jaVoice = null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+    if(!vs.length) return;
+    jaVoice = vs.find(v => /kyoko|o-ren|nanami|haruka|google|siri/i.test(v.name)) || vs[0];
+  }
+  if("speechSynthesis" in window){ pickVoice(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function say(text, rate){
+    if(!soundOn || !("speechSynthesis" in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP"; u.rate = rate || .8; u.pitch = 1.05; u.volume = 1;
+      if(jaVoice) u.voice = jaVoice;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function burst(x, y, chars, n){
+    chars = chars || ["⭐","✨","💖","🌟"];
+    for(let i=0;i<(n||8);i++){
+      const s = document.createElement("span"); s.className = "bit"; s.textContent = chars[i % chars.length];
+      s.style.left = x+"px"; s.style.top = y+"px"; document.body.appendChild(s);
+      const ang = Math.random()*Math.PI*2, d = 70 + Math.random()*90;
+      const a = s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+        {transform:`translate(calc(-50% + ${Math.cos(ang)*d}px),calc(-50% + ${Math.sin(ang)*d}px)) scale(1.3)`,opacity:0}],
+        {duration:700+Math.random()*300,easing:"ease-out"});
+      a.onfinish = () => s.remove();
+    }
+  }
+  function centerOf(el){ const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
+  function retrigger(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+  function rnd(n){ return Math.floor(Math.random()*n); }
+
+  /* ---------- 画面 ---------- */
+  let current = "home", timer = null, locked = true; const starters = {};
+  function show(name){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    $("#aShow").classList.remove("on"); clearTimeout(timer); locked = true;
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
+    $("#homeBtn").classList.toggle("hide", name === "home");
+    current = name; if(starters[name]) starters[name]();
+  }
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { audio(); sndTap(); show(b.dataset.go); }));
+  $("#homeBtn").addEventListener("click", () => { sndTap(); show("home"); });
+  $("#soundBtn").addEventListener("click", () => {
+    soundOn = !soundOn; $("#soundBtn").textContent = soundOn ? "🔊" : "🔇";
+    if(!soundOn){ try{ speechSynthesis.cancel(); }catch(e){} } else { audio(); sndTap(); }
+  });
+  function later(fn, ms){ clearTimeout(timer); timer = setTimeout(fn, ms || 2500); }
+
+  /* ---------- たべたら うんち ---------- */
+  const FOODS = ["🍙","🍎","🥕","🍌","🥛","🐟","🥦","🍞"];
+  let ate = 0, ePhase = 0;
+  starters.eat = () => {
+    ate = 0; ePhase = 0; locked = false;
+    $("#eKid").textContent = "🧒"; $("#eKid").classList.remove("grumble"); $("#eToilet").classList.add("hid"); $("#eKid").classList.remove("hid"); $("#eBtn").classList.add("hid");
+    $("#eMsg").textContent = "ごはんを たべさせてね";
+    const box = $("#eFoods"); box.classList.remove("hid"); box.innerHTML = "";
+    shuffle(FOODS).slice(0,4).forEach(em => {
+      const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", em);
+      b.innerHTML = '<span class="e">'+em+'</span>';
+      b.addEventListener("click", () => eatFood(b)); box.appendChild(b);
+    });
+    later(() => { if(current === "eat") say("ごはんを たべると、うんちが でるよ。ごはんを たべさせてね", .8); }, 350);
+  };
+  function eatFood(b){
+    audio(); if(locked || ePhase !== 0) return; b.classList.add("used"); ate++; sndTap(); say("もぐもぐ", 1);
+    const [x,y] = centerOf(b); burst(x,y,[b.textContent,"✨"],4); retrigger($("#eKid"),"wig");
+    if(ate >= 3){
+      ePhase = 1; locked = true; $("#eMsg").textContent = "おなかが ぐるぐる…";
+      setTimeout(() => { if(current !== "eat") return; $("#eKid").textContent = "😖"; $("#eKid").classList.add("grumble"); sndGrumble(); say("おなかが ぐるぐる。うんちが でそう！", .8); }, 500);
+      setTimeout(() => { if(current !== "eat") return; $("#eFoods").classList.add("hid"); const bt = $("#eBtn"); bt.textContent = "トイレに いこう！"; bt.classList.remove("hid"); locked = false; }, 1800);
+    }
+  }
+  $("#eBtn").addEventListener("click", () => {
+    audio(); if(locked) return; sndTap();
+    if(ePhase === 1){
+      ePhase = 2; locked = true; $("#eBtn").classList.add("hid"); $("#eKid").classList.add("hid"); $("#eToilet").classList.remove("hid"); $("#eMsg").textContent = "トイレに すわったよ";
+      const old = $("#ePoop"); if(old) old.remove();
+      say("トイレに すわって、ふんばって…", .8);
+      setTimeout(() => { if(current !== "eat") return; const p = document.createElement("span"); p.id = "ePoop"; p.textContent = "💩"; $("#eToilet").appendChild(p);
+        sndPlop(true); $("#eMsg").textContent = "ぷりっ！ でたね！"; say("ぷりっ！ うんち、でたね！", .85); const [x,y] = centerOf($("#eToilet")); burst(x,y,["✨","⭐","💖"],8);
+        const bt = $("#eBtn"); bt.textContent = "ながす ▶"; bt.classList.remove("hid"); locked = false; ePhase = 3; }, 1700);
+    } else if(ePhase === 3){
+      ePhase = 4; locked = true; $("#eBtn").classList.add("hid"); sndFlush(); say("ざーっ。ばいばい、うんち", .85);
+      const p = $("#ePoop"); if(p){ p.style.animation = "whirl 1.1s ease-in forwards"; }
+      setTimeout(() => { if(current !== "eat") return; sndCheer(); $("#eMsg").textContent = "すっきり！"; say("すっきり！ ごはんを たべて、うんちが でたね。げんきな からだだね", .82);
+        burst(innerWidth/2, innerHeight*.4, ["⭐","✨","🌟","💖"], 12);
+        const bt = $("#eBtn"); bt.textContent = "もういちど ▶"; bt.classList.remove("hid"); ePhase = 5; locked = false; }, 1400);
+    } else if(ePhase === 5){ starters.eat(); }
+  });
+
+  /* ---------- トイレで しよう（てじゅん） ---------- */
+  const STEPS = [
+    {e:"😖",l:"うんち でそう",say:"うんち、でそう。トイレに いこう"},
+    {e:"🩲",l:"パンツを おろす",say:"パンツを おろすよ"},
+    {e:"🚽",l:"トイレに すわる",say:"トイレに すわろう"},
+    {e:"💩",l:"ぷりっ！ でた",say:"ぷりっ！ でたね。えらいね", plop:true},
+    {e:"🧻",l:"おしりを ふく",say:"かみで、おしりを ふくよ"},
+    {e:"🚿",l:"みずを ながす",say:"レバーを おして、ながすよ", flush:true},
+    {e:"🧼",l:"てを あらう",say:"せっけんで、てを あらうよ。ごしごし"},
+    {e:"🧒",l:"できた！",say:"ぜんぶ できたね！ すごい！", last:true}
+  ];
+  let st = 0;
+  starters.steps = () => { st = 0; locked = false; renderStep(true); };
+  function renderStep(first){
+    const s = STEPS[st];
+    $("#sMsg").textContent = "トイレの じゅんばん";
+    $("#sBtn").textContent = s.e; retrigger($("#sBtn"),"wig"); $("#sLabel").textContent = s.l;
+    $("#sDots").innerHTML = STEPS.map((_, i) => '<i class="' + (i <= st ? "on" : "") + '"></i>').join("");
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "steps") say(s.say + "。タッチしてね", .8); }, first ? 400 : 300);
+  }
+  $("#sBtn").addEventListener("click", () => {
+    audio(); if(locked) return; const s = STEPS[st]; sndTap(); const [x,y] = centerOf($("#sBtn")); burst(x,y,["✨","⭐"],5);
+    if(s.plop) sndPlop(true); if(s.flush) sndFlush();
+    if(s.last){ locked = true; sndCheer(); burst(innerWidth/2, innerHeight*.4, ["⭐","✨","🌟","💖"], 12); say(s.say, .85); later(() => { if(current === "steps") starters.steps(); }, 4200); return; }
+    say(s.say, .85); st++; setTimeout(() => { if(current === "steps") renderStep(); }, 900);
+  });
+
+  /* ---------- どうぶつの うんち ---------- */
+  const ANIMALS = [
+    {e:"🐘",n:"ぞうさん",f:"ぞうさんの うんちは、おおきい！ どすーん",p:["💩"],size:"min(56vw,240px)",big:true},
+    {e:"🦒",n:"きりんさん",f:"きりんさんは、ぽろぽろ ころころ",p:["💩","💩","💩","💩","💩","💩"],size:"min(13vw,56px)"},
+    {e:"🐶",n:"わんちゃん",f:"わんちゃんは、さんぽで うんち。ふくろに いれるよ",p:["💩"],size:"min(26vw,110px)"},
+    {e:"🐱",n:"ねこちゃん",f:"ねこちゃんは、すなの トイレ。ちいさい うんち",p:["💩"],size:"min(16vw,66px)"},
+    {e:"🐰",n:"うさぎさん",f:"うさぎさんは、ちいさな まるい うんち。ころころ",p:["💩","💩","💩","💩","💩","💩","💩","💩"],size:"min(9vw,38px)"},
+    {e:"🐦",n:"ことりさん",f:"ことりさんは、ぽとん。ちいさい うんち",p:["💩"],size:"min(10vw,44px)"}
+  ];
+  starters.animal = () => { locked = false; };
+  (function(){
+    const g = $("#aGrid");
+    ANIMALS.forEach(a => {
+      const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", a.n);
+      b.innerHTML = '<span class="e">'+a.e+'</span><span class="w">'+a.n+'</span>';
+      b.addEventListener("click", () => {
+        audio(); retrigger(b,"wig"); sndTap();
+        $("#aAnimal").textContent = a.e; $("#aName").textContent = a.f;
+        const box = $("#aPoop"); box.innerHTML = ""; box.style.fontSize = a.size;
+        a.p.forEach((c,i) => { const sp = document.createElement("span"); sp.textContent = c; sp.style.animationDelay = (0.3 + i*0.12)+"s"; box.appendChild(sp); });
+        $("#aShow").classList.remove("on"); void $("#aShow").offsetWidth; $("#aShow").classList.add("on");
+        a.p.forEach((_,i) => setTimeout(() => { if($("#aShow").classList.contains("on")) sndPlop(a.big); }, 300 + i*120));
+        setTimeout(() => say(a.n + "。" + a.f, .8), 200);
+      });
+      g.appendChild(b);
+    });
+    $("#aShow").addEventListener("pointerdown", () => { $("#aShow").classList.remove("on"); try{ speechSynthesis.cancel(); }catch(e){} });
+  })();
+
+  /* ---------- ばいばい ゲーム ---------- */
+  const GOAL = 10; let sent = 0;
+  starters.bye = () => {
+    sent = 0; locked = false; $("#bMsg").textContent = "うんちを タッチして、トイレへ ばいばい！"; updCount();
+    document.querySelectorAll("#bField .p").forEach(x => x.remove());
+    for(let i=0;i<4;i++) spawn();
+    later(() => { if(current === "bye") say("うんちを タッチして、トイレへ ばいばい", .8); }, 350);
+  };
+  function updCount(){ $("#bCount").textContent = "💩 " + sent + " / " + GOAL; }
+  function spawn(){
+    const f = $("#bField"); if(!f) return; const r = f.getBoundingClientRect();
+    const b = document.createElement("button"); b.className = "p"; b.textContent = "💩"; b.setAttribute("aria-label", "うんち");
+    b.style.left = (15 + Math.random()*70) + "%"; b.style.top = (22 + Math.random()*40) + "%"; b.style.animationDelay = (Math.random()*1.5)+"s";
+    b.addEventListener("click", () => sendPoop(b)); f.appendChild(b);
+  }
+  function sendPoop(b){
+    audio(); if(locked || b.dataset.go) return; b.dataset.go = "1"; sndTap();
+    const t = $("#bToilet").getBoundingClientRect(), r = b.getBoundingClientRect();
+    const dx = (t.left + t.width/2) - (r.left + r.width/2), dy = (t.top + t.height*.4) - (r.top + r.height/2);
+    b.style.animation = "none";
+    const a = b.animate([{transform:"translate(-50%,-50%) scale(1) rotate(0)"},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.2) rotate(540deg)`}],{duration:600,easing:"ease-in",fill:"forwards"});
+    a.onfinish = () => { b.remove(); sent++; updCount(); sndFlush(); retrigger($("#bToilet"),"wig"); const [x,y] = centerOf($("#bToilet")); burst(x,y,["💧","✨"],4);
+      if(sent >= GOAL){ locked = true; sndCheer(); burst(innerWidth/2, innerHeight*.35, ["⭐","✨","🌟","💖"], 12); $("#bMsg").textContent = "ぜんぶ ばいばい！ すっきり！"; say("ぜんぶ ばいばい！ すっきり！", .85); later(() => { if(current === "bye") starters.bye(); }, 4200); }
+      else if(document.querySelectorAll("#bField .p").length < 3 && sent + document.querySelectorAll("#bField .p").length < GOAL) spawn(); };
+    say("ばいばい", 1);
+  }
+
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("gesturestart", e => e.preventDefault());
+})();
+
+  /* ポータルへ戻る：トップ画面で🏠を ながおし */
+  (function(){
+    var b = document.getElementById("homeBtn"), t = null, anim = null;
+    if(!b) return;
+    b.setAttribute("aria-label", "ホーム（トップでは ながおしで ポータルへ）");
+    var hint = document.createElement("div");
+    hint.setAttribute("aria-hidden", "true");
+    hint.style.cssText = "position:fixed;z-index:49;left:88px;top:calc(env(safe-area-inset-top) + 10px);height:64px;width:120px;display:none;flex-direction:column;justify-content:center;text-align:left;font:800 13px/1.35 'Hiragino Maru Gothic ProN','Yu Gothic',system-ui,sans-serif;color:#8a7760;pointer-events:none";
+    hint.innerHTML = '◀ ながおしで<br>　ポータルへ<div style="height:5px;border-radius:3px;background:#eadfc7;margin-top:3px;overflow:hidden"><i style="display:block;height:100%;width:100%;background:#43a047;transform-origin:left;transform:scaleX(0)"></i></div>';
+    document.body.appendChild(hint);
+    var bar = hint.querySelector("i");
+    function atTop(){ return b.classList.contains("hide"); }
+    function sync(){ hint.style.display = atTop() ? "flex" : "none"; }
+    new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:["class"]}); sync();
+    function clr(){ clearTimeout(t); t = null; b.style.transform = ""; if(anim){ anim.cancel(); anim = null; } bar.style.transform = "scaleX(0)"; }
+    b.addEventListener("pointerdown", function(){
+      if(!atTop()) return;
+      b.style.transform = "scale(.88)";
+      try{ anim = bar.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}], {duration:700, fill:"forwards", easing:"linear"}); }catch(e){}
+      t = setTimeout(function(){ t = null; location.href = "../../"; }, 700);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ b.addEventListener(ev, clr); });
+  })();
+</script>
+</body>
+</html>

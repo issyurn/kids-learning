@@ -54,6 +54,15 @@
     "category": "seikatsu"
   },
   {
+    "id": "unchi-asobi",
+    "title": "ぽんぽん うんち",
+    "emoji": "💩",
+    "age": "2歳〜",
+    "description": "たべたら うんち、トイレの じゅんばん、どうぶつの うんち、ばいばい ゲーム。トイレに なかよしに なろう。",
+    "path": "apps/unchi-asobi/",
+    "category": "seikatsu"
+  },
+  {
     "id": "keizai-asobi",
     "title": "ぽんぽん おかいもの",
     "emoji": "🛒",
