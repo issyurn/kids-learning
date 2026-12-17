@@ -135,6 +135,15 @@
     "category": "sekai"
   },
   {
+    "id": "butsuri-asobi",
+    "title": "ぽんぽん ぶつり",
+    "emoji": "🧲",
+    "age": "2さい〜",
+    "description": "ころがる・ころがらない、おもい・かるい、おちる・うかぶ、じしゃく。みぢかな ふしぎで ぶつりに ふれよう。",
+    "path": "apps/butsuri-asobi/",
+    "category": "sekai"
+  },
+  {
     "id": "kuruma-asobi",
     "title": "ぶっぶー くるまあそび",
     "emoji": "🚒",
