@@ -359,7 +359,7 @@
   }
   document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { audio(); sndTap(); show(b.dataset.go); }));
   $("#homeBtn").addEventListener("click", () => { sndTap(); location.href = "../osho-no-ohanashi/"; });
-  show("journey");
+  setTimeout(() => show("journey"), 0);
   $("#soundBtn").addEventListener("click", () => {
     soundOn = !soundOn; $("#soundBtn").textContent = soundOn ? "🔊" : "🔇";
     if(!soundOn){ try{ speechSynthesis.cancel(); }catch(e){} } else { audio(); sndTap(); }
