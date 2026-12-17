@@ -27,6 +27,10 @@
   .t{font-size:16px;font-weight:800;margin:8px 0 4px;line-height:1.3}
   .d{margin:0 0 8px;font-size:12px;line-height:1.45;color:#8a7760;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .age{margin-top:auto;align-self:flex-start;font-size:11px;background:#ffe3d9;color:#d4502c;border-radius:99px;padding:2px 9px}
+  .plays{margin-top:6px;font-size:12px;font-weight:700;color:#43a047}
+  .plays.zero{color:#b9a98c;font-weight:600}
+  #total{text-align:center;color:#8a7760;font-size:13px;margin:0 0 6px}
+  #resetBtn{display:block;margin:28px auto 0;border:0;background:none;color:#b9a98c;font-size:12px;text-decoration:underline;padding:8px}
   .err{text-align:center;color:#a38f72}
 </style>
 </head>
@@ -34,8 +38,10 @@
 <main>
   <h1>こどもの まなびば</h1>
   <p class="lead">タッチして あそべる ミニアプリ</p>
+  <p id="total" hidden></p>
   <nav id="nav" aria-label="ジャンル"></nav>
   <div id="list"></div>
+  <button id="resetBtn" hidden>あそんだ きろくを けす（おとなの かた）</button>
   <p class="err" id="err" hidden>アプリ一覧を読み込めませんでした。</p>
 </main>
 <script>
@@ -49,8 +55,11 @@ const CATS = [
 ];
 const OTHER = {id:"other", name:"そのほか", em:"📦", color:"#8a7760", sub:""};
 
+const PK = "kids-learning:plays";
+function loadPlays(){ try{ return JSON.parse(localStorage.getItem(PK) || "{}") || {}; }catch(e){ return {}; } }
 fetch("apps.json").then(r => r.json()).then(apps => {
-  const list = document.getElementById("list"), nav = document.getElementById("nav");
+  const list = document.getElementById("list"), nav = document.getElementById("nav"), plays = loadPlays();
+  let total = 0;
   const known = new Set(CATS.map(c => c.id));
   const groups = CATS.concat([OTHER]).map(c => ({cat:c, items:apps.filter(a => c === OTHER ? !known.has(a.category) : a.category === c.id)})).filter(g => g.items.length);
   groups.forEach(g => {
@@ -66,10 +75,15 @@ fetch("apps.json").then(r => r.json()).then(apps => {
       const t = document.createElement("div"); t.className = "t"; t.textContent = a.title;
       const d = document.createElement("p"); d.className = "d"; d.textContent = a.description;
       const age = document.createElement("span"); age.className = "age"; age.textContent = a.age;
-      el.append(em, t, d, age); grid.appendChild(el);
+      const n = (plays[a.id] && plays[a.id].n) || 0; total += n;
+      const pl = document.createElement("div"); pl.className = "plays" + (n ? "" : " zero"); pl.textContent = n ? "▶ " + n + "かい あそんだ" : "まだ あそんでないよ";
+      el.append(em, t, d, pl, age); grid.appendChild(el);
     });
     sec.append(h, grid); list.appendChild(sec);
   });
+  if(total > 0){ const tt = document.getElementById("total"); tt.textContent = "ぜんぶで " + total + "かい あそんだよ"; tt.hidden = false; }
+  const rb = document.getElementById("resetBtn"); rb.hidden = false;
+  rb.addEventListener("click", () => { if(confirm("この たんまつの あそんだ きろくを ぜんぶ けしますか？")){ try{ localStorage.removeItem(PK); }catch(e){} location.reload(); } });
 }).catch(() => { document.getElementById("err").hidden = false; });
 </script>
 </body>
