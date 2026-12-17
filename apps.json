@@ -81,6 +81,15 @@
     "category": "seikatsu"
   },
   {
+    "id": "karada-asobi",
+    "title": "ぽんぽん からだ",
+    "emoji": "🧒",
+    "age": "2さい〜",
+    "description": "めやはな、てやあしを さわって おぼえよう。どこかな？、なにで わかる？、からだを うごかす あそび。",
+    "path": "apps/karada-asobi/",
+    "category": "hito"
+  },
+  {
     "id": "kazoku-no-onamae",
     "title": "かぞくの おなまえ",
     "emoji": "👨‍👩‍👦",
