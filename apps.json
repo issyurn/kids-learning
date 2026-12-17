@@ -126,6 +126,15 @@
     "category": "sekai"
   },
   {
+    "id": "kagaku-asobi",
+    "title": "ぽんぽん かがく",
+    "emoji": "🧊",
+    "age": "2歳〜",
+    "description": "こおり・みず・ゆげの へんしん、うく・しずむ、とける・とけない、あわあわ。みぢかな ふしぎで あそぼう。",
+    "path": "apps/kagaku-asobi/",
+    "category": "sekai"
+  },
+  {
     "id": "kuruma-asobi",
     "title": "ぶっぶー くるまあそび",
     "emoji": "🚒",
