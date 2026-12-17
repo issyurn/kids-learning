@@ -144,6 +144,15 @@
     "category": "sekai"
   },
   {
+    "id": "tenki-asobi",
+    "title": "ぽんぽん てんき",
+    "emoji": "🌦️",
+    "age": "2さい〜",
+    "description": "はれ・あめ・ゆきの てんきずかん、なにを きる？、はる・なつ・あき・ふゆの きせつ あそび。",
+    "path": "apps/tenki-asobi/",
+    "category": "sekai"
+  },
+  {
     "id": "kuruma-asobi",
     "title": "ぶっぶー くるまあそび",
     "emoji": "🚒",
