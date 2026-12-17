@@ -9,6 +9,15 @@
     "category": "kotoba"
   },
   {
+    "id": "iro-asobi",
+    "title": "ぽんぽん いろ",
+    "emoji": "🎨",
+    "age": "2歳〜",
+    "description": "10この いろの なまえ、どれが あか？、ちがう いろは どれ？、あかと きいろを まぜると…？ いろの ちがいを あそんで まなぼう。",
+    "path": "apps/iro-asobi/",
+    "category": "kotoba"
+  },
+  {
     "id": "moji-asobi",
     "title": "もじと なかよし",
     "emoji": "あ",

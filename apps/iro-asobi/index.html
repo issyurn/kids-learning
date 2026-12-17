@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ぽんぽん いろ</title>
+<meta name="claude:search" content="Gentle colors play app for toddlers in Japanese. Learn ten colors with names and things that have those colors, pick the color you are asked for, find the one circle that is a different color, and mix colors like red and yellow to make orange. Bright rounded cartoon look with spoken voice and big color swatches. Also known as a toddler iro colors app.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{height:100dvh;overflow:hidden;background:#fff6dd;color:#4a3b2e;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 84px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+  .screen.on{display:flex}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 0;pointer-events:none}
+  #bar button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fff;
+    box-shadow:0 4px 0 #e6d7b5;font-size:32px;display:grid;place-items:center}
+  #bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d7b5}
+  #homeBtn.hide{visibility:visible;opacity:.8}
+  h1{margin:0 0 10px;text-align:center;font-size:clamp(28px,8vw,44px);letter-spacing:.05em;color:#ff7a59}
+  .menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
+  .menu button{border:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-weight:800;font-size:clamp(18px,5.2vw,26px);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.14);padding:6px;text-align:center}
+  .menu button .ic{font-size:clamp(46px,14vw,80px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+  .menu button:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .qText{font-size:clamp(22px,6.4vw,32px);font-weight:900;text-align:center;color:#b5532a;line-height:1.35;min-height:2.4em;padding:2px 0 6px;display:flex;align-items:center;justify-content:center}
+  .qTop{display:flex;align-items:center;justify-content:center;gap:12px}
+  .again{width:64px;height:64px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #e6d7b5;font-size:30px;flex:none}
+  .bit{position:fixed;z-index:60;pointer-events:none;font-size:34px;line-height:1}
+  .wig{animation:wig .5s}
+  @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg) scale(1.03)}}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+  @keyframes boing{0%{transform:scale(.3)}60%{transform:scale(1.15)}80%{transform:scale(.96)}100%{transform:scale(1)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .sw{border:0;border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.2);display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;font-weight:900;font-size:clamp(16px,4.8vw,22px);line-height:1}
+  .sw:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+  .sw.light{border:3px solid #e6d7b5}
+  .sw span{background:rgba(255,255,255,.88);color:#4a3b2e;border-radius:14px;padding:3px 10px}
+  .grid2{flex:1;display:grid;gap:12px;grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(96px,1fr);min-height:0;overflow-y:auto;padding-bottom:12px;align-content:start}
+
+  #pop{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(255,246,221,.97)}
+  #pop.on{display:grid}
+  #pop .box{text-align:center;animation:boing .6s;padding:0 20px}
+  #pBlob{width:min(56vw,250px);aspect-ratio:1;border-radius:50%;margin:0 auto;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+  #pName{font-size:clamp(44px,15vw,80px);font-weight:900;margin-top:14px;line-height:1.1;-webkit-text-stroke:0}
+  #pObjs{font-size:min(16vw,72px);letter-spacing:.1em;margin-top:8px;line-height:1.3}
+
+  .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0}
+  .big{width:min(52vw,230px);aspect-ratio:1;border-radius:50%;box-shadow:0 8px 0 rgba(0,0,0,.18);animation:bob 3s ease-in-out infinite}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .opts .sw{aspect-ratio:1;min-height:0}
+
+  /* ちがう */
+  #oGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(100%,380px)}
+  #oGrid button{aspect-ratio:1;border-radius:50%;border:0;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+  #oGrid button:active{transform:translateY(4px)}
+  #oGrid button.light{border:3px solid #e6d7b5}
+
+  /* まぜまぜ */
+  #mBowl{display:flex;align-items:center;justify-content:center;gap:10px;min-height:min(48vw,210px)}
+  .blob{width:min(31vw,140px);aspect-ratio:1;border-radius:50%;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .5s,background .5s}
+  .blob.empty{background:#fff;border:4px dashed #e0cfa6;box-shadow:none}
+  .plus{font-size:clamp(34px,10vw,52px);font-weight:900;color:#b5532a}
+  #mSrc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  #mSrc .sw{aspect-ratio:1;min-height:0}
+  #mSrc .sw.sel{outline:6px solid #ff7a59;outline-offset:2px}
+  #mName{font-size:clamp(30px,9vw,46px);font-weight:900;text-align:center;min-height:1.3em}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <button id="homeBtn" class="hide" aria-label="ホーム">🏠</button>
+  <button id="soundBtn" aria-label="おと">🔊</button>
+</div>
+
+<section id="home" class="screen on">
+  <h1>ぽんぽん いろ</h1>
+  <div class="menu">
+    <button data-go="zukan" style="background:#e8452c"><span class="ic">🎨</span>いろ ずかん</button>
+    <button data-go="pick" style="background:#3a9ad9"><span class="ic">👆</span>どれが あか？</button>
+    <button data-go="odd" style="background:#43a047"><span class="ic">🔍</span>ちがうのは どれ？</button>
+    <button data-go="mix" style="background:#8e5bd6"><span class="ic">🌈</span>まぜまぜ</button>
+  </div>
+</section>
+
+<section id="zukan" class="screen"><div id="zGrid" class="grid2"></div></section>
+
+<section id="pick" class="screen">
+  <div class="qTop"><div class="qText" id="pMsg"></div><button class="again" id="pAgain" aria-label="もういちど">🔁</button></div>
+  <div class="stage"><div class="big" id="pBig" style="background:#fff;border:4px dashed #e0cfa6;box-shadow:none"></div></div>
+  <div class="opts" id="pOpts"></div>
+</section>
+
+<section id="odd" class="screen">
+  <div class="qText" id="oMsg"></div>
+  <div class="stage"><div id="oGrid"></div></div>
+</section>
+
+<section id="mix" class="screen">
+  <div class="qText" id="mMsg"></div>
+  <div class="stage"><div id="mBowl"><div class="blob empty" id="mA"></div><div class="plus">＋</div><div class="blob empty" id="mB"></div></div><div id="mName"></div></div>
+  <div id="mSrc"></div>
+</section>
+
+<div id="pop"><div class="box"><div id="pBlob"></div><div id="pName"></div><div id="pObjs"></div></div></div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  let soundOn = true;
+
+  /* ---------- 音・こえ ---------- */
+  let ac = null;
+  function audio(){
+    try{ if(!ac){ const C = window.AudioContext || window.webkitAudioContext; if(C) ac = new C(); }
+      if(ac && ac.state === "suspended") ac.resume(); }catch(e){}
+    return ac;
+  }
+  function tone(freq, start, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (start||0);
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sndTap(){ tone(660,0,.12,"sine",.16); tone(880,.07,.15,"sine",.12); }
+  function sndCheer(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,"sine",.18)); }
+  function sndOops(){ tone(300,0,.18,"triangle",.14); tone(240,.12,.22,"triangle",.14); }
+  function sndMix(){ for(let i=0;i<6;i++) tone(400+i*70, i*.08, .18, "triangle", .1); }
+  let jaVoice = null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+    if(!vs.length) return;
+    jaVoice = vs.find(v => /kyoko|o-ren|nanami|haruka|google|siri/i.test(v.name)) || vs[0];
+  }
+  if("speechSynthesis" in window){ pickVoice(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function say(text, rate){
+    if(!soundOn || !("speechSynthesis" in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP"; u.rate = rate || .8; u.pitch = 1.05; u.volume = 1;
+      if(jaVoice) u.voice = jaVoice;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function burst(x, y, chars, n){
+    chars = chars || ["⭐","✨","💖","🌟"];
+    for(let i=0;i<(n||8);i++){
+      const s = document.createElement("span"); s.className = "bit"; s.textContent = chars[i % chars.length];
+      s.style.left = x+"px"; s.style.top = y+"px"; document.body.appendChild(s);
+      const ang = Math.random()*Math.PI*2, d = 70 + Math.random()*90;
+      const a = s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+        {transform:`translate(calc(-50% + ${Math.cos(ang)*d}px),calc(-50% + ${Math.sin(ang)*d}px)) scale(1.3)`,opacity:0}],
+        {duration:700+Math.random()*300,easing:"ease-out"});
+      a.onfinish = () => s.remove();
+    }
+  }
+  function centerOf(el){ const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
+  function retrigger(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+  function rnd(n){ return Math.floor(Math.random()*n); }
+
+  /* ---------- 画面 ---------- */
+  let current = "home", timer = null, locked = true; const starters = {};
+  function show(name){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    hidePop(); clearTimeout(timer); locked = true;
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
+    $("#homeBtn").classList.toggle("hide", name === "home");
+    current = name; if(starters[name]) starters[name]();
+  }
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { audio(); sndTap(); show(b.dataset.go); }));
+  $("#homeBtn").addEventListener("click", () => { sndTap(); show("home"); });
+  $("#soundBtn").addEventListener("click", () => {
+    soundOn = !soundOn; $("#soundBtn").textContent = soundOn ? "🔊" : "🔇";
+    if(!soundOn){ try{ speechSynthesis.cancel(); }catch(e){} } else { audio(); sndTap(); }
+  });
+  function later(fn, ms){ clearTimeout(timer); timer = setTimeout(fn, ms || 2500); }
+  let popTimer = null;
+  function showPop(c){
+    const bl = $("#pBlob"); bl.style.background = c.hex; bl.style.border = c.light ? "4px solid #e6d7b5" : "0";
+    const nm = $("#pName"); nm.textContent = c.n; nm.style.color = c.light ? "#8a7760" : c.hex;
+    $("#pObjs").textContent = c.objs.join(" ");
+    const p = $("#pop"); p.classList.remove("on"); void p.offsetWidth; p.classList.add("on");
+    clearTimeout(popTimer); popTimer = setTimeout(hidePop, 5200);
+  }
+  function hidePop(){ $("#pop").classList.remove("on"); clearTimeout(popTimer); }
+  $("#pop").addEventListener("pointerdown", hidePop);
+
+  /* ---------- いろ データ ---------- */
+  const COLORS = [
+    {k:"red",n:"あか",hex:"#e8452c",objs:["🍎","🍓","🚒"],say:"りんごや いちごは あかい"},
+    {k:"blue",n:"あお",hex:"#2f8fe0",objs:["🌊","🐳","🚙"],say:"うみや くじらは あおい"},
+    {k:"yellow",n:"きいろ",hex:"#ffd23f",objs:["🍌","🌻","🐥"],say:"バナナや ひまわりは きいろい"},
+    {k:"green",n:"みどり",hex:"#43a047",objs:["🐸","🥦","🌳"],say:"かえるや ブロッコリーは みどり"},
+    {k:"orange",n:"オレンジ",hex:"#ff9a2e",objs:["🍊","🥕","🎃"],say:"みかんや にんじんは オレンジ"},
+    {k:"purple",n:"むらさき",hex:"#8e5bd6",objs:["🍇","🍆","🔮"],say:"ぶどうや なすは むらさき"},
+    {k:"pink",n:"ピンク",hex:"#ff8fb8",objs:["🌸","🍑","🐷"],say:"さくらや ぶたさんは ピンク"},
+    {k:"white",n:"しろ",hex:"#ffffff",light:true,objs:["☁️","⛄","🥚"],say:"くもや ゆきだるまは しろい"},
+    {k:"black",n:"くろ",hex:"#33302e",objs:["🐈‍⬛","🕶️","🎩"],say:"くろねこや サングラスは くろい"},
+    {k:"brown",n:"ちゃいろ",hex:"#8b5a3c",objs:["🐻","🍫","🌰"],say:"くまさんや チョコは ちゃいろ"}
+  ];
+  const byK = {}; COLORS.forEach(c => byK[c.k] = c);
+  function swatch(c, label){
+    const b = document.createElement("button"); b.className = "sw" + (c.light ? " light" : ""); b.style.background = c.hex; b.setAttribute("aria-label", c.n);
+    if(label) b.innerHTML = '<span>'+c.n+'</span>'; return b;
+  }
+
+  /* ---------- いろ ずかん ---------- */
+  (function(){
+    const g = $("#zGrid");
+    COLORS.forEach(c => { const b = swatch(c, true);
+      b.addEventListener("click", () => { audio(); retrigger(b,"wig"); sndTap(); const [x,y] = centerOf(b); burst(x,y,c.objs.concat(["✨"]),5);
+        showPop(c); setTimeout(() => say(c.n + "。" + c.say, .78), 200); });
+      g.appendChild(b); });
+  })();
+
+  /* ---------- どれが あか？ ---------- */
+  let pc = null, pPrompt = "", pLock = true;
+  starters.pick = () => newPick();
+  function newPick(){
+    pLock = false; pc = COLORS[rnd(COLORS.length)];
+    const big = $("#pBig"); big.style.background = "#fff"; big.style.border = "4px dashed #e0cfa6"; big.style.boxShadow = "none"; big.textContent = "";
+    big.style.display = "grid"; big.style.placeItems = "center"; big.style.fontSize = "min(30vw,130px)"; big.textContent = pc.objs[rnd(pc.objs.length)];
+    pPrompt = pc.n + "は どれかな？"; $("#pMsg").textContent = pPrompt;
+    const box = $("#pOpts"); box.innerHTML = "";
+    const wrong = shuffle(COLORS.filter(c => c.k !== pc.k)).slice(0,2);
+    shuffle([pc].concat(wrong)).forEach(c => { const b = swatch(c, false);
+      b.addEventListener("click", () => { audio(); if(pLock) return;
+        if(c.k === pc.k){ pLock = true; retrigger(b,"wig"); sndCheer(); const [x,y] = centerOf(b); burst(x,y,["⭐","✨","💖"],8);
+          big.style.background = pc.hex; big.style.border = pc.light ? "4px solid #e6d7b5" : "0"; big.style.boxShadow = ""; 
+          say("せいかい！ " + pc.n + "。" + pc.say, .8); later(newPick, 4000); }
+        else { retrigger(b,"shake"); sndOops(); say("おしい！ もういちど えらんでみよう", .85); } });
+      box.appendChild(b); });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "pick") say(pPrompt, .8); }, 400);
+  }
+  $("#pAgain").addEventListener("click", () => { audio(); sndTap(); say(pPrompt, .8); });
+
+  /* ---------- ちがうのは どれ？ ---------- */
+  // かんたん → ちょっと にている いろ へ だんだん すすむ
+  const PAIRS_EASY = [["red","blue"],["yellow","purple"],["green","orange"],["blue","yellow"],["pink","green"],["white","black"],["brown","blue"]];
+  const PAIRS_HARD = [["red","pink"],["orange","yellow"],["blue","purple"],["green","yellow"],["red","orange"],["brown","orange"],["purple","pink"]];
+  let oRound = 0, oLock = true;
+  starters.odd = () => { oRound = 0; newOdd(); };
+  function newOdd(){
+    oLock = false; const pool = oRound < 3 ? PAIRS_EASY : PAIRS_EASY.concat(PAIRS_HARD, PAIRS_HARD); const [a,b] = shuffle(pool[rnd(pool.length)]).map(k => byK[k]);
+    const same = a, odd = b, pos = rnd(4);
+    $("#oMsg").textContent = "ちがう いろは どれかな？";
+    const g = $("#oGrid"); g.innerHTML = "";
+    for(let i=0;i<4;i++){ const c = i === pos ? odd : same;
+      const bt = document.createElement("button"); bt.style.background = c.hex; if(c.light) bt.className = "light"; bt.setAttribute("aria-label", "いろ");
+      bt.addEventListener("click", () => { audio(); if(oLock) return;
+        if(i === pos){ oLock = true; oRound++; retrigger(bt,"wig"); sndCheer(); const [x,y] = centerOf(bt); burst(x,y,["⭐","✨","💖"],8);
+          $("#oMsg").textContent = same.n + "と " + odd.n; say("せいかい！ " + same.n + "と " + odd.n + "は ちがう いろだね", .8); later(newOdd, 3800); }
+        else { retrigger(bt,"shake"); sndOops(); say("おなじ いろだよ。もういちど みてみよう", .85); } });
+      g.appendChild(bt); }
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "odd") say("ちがう いろは どれかな？", .8); }, 400);
+  }
+
+  /* ---------- まぜまぜ ---------- */
+  const SRC = ["red","blue","yellow","white"];
+  const MIXES = {
+    "red+yellow":{n:"オレンジ",hex:"#ff9a2e"}, "blue+yellow":{n:"みどり",hex:"#43a047"}, "blue+red":{n:"むらさき",hex:"#8e5bd6"},
+    "red+white":{n:"ピンク",hex:"#ff8fb8"}, "blue+white":{n:"みずいろ",hex:"#8fd0f5"}, "white+yellow":{n:"うすい きいろ",hex:"#fff1a8"}
+  };
+  let picked = [];
+  starters.mix = () => {
+    picked = []; locked = false; $("#mMsg").textContent = "ふたつの いろを えらんで まぜよう"; $("#mName").textContent = "";
+    ["#mA","#mB"].forEach(id => { const e = $(id); e.className = "blob empty"; e.style.background = ""; });
+    const box = $("#mSrc"); box.innerHTML = "";
+    SRC.forEach(k => { const c = byK[k], b = swatch(c, true); b.addEventListener("click", () => pickSrc(k, b)); box.appendChild(b); });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "mix") say("ふたつの いろを えらんで、まぜてみよう", .8); }, 400);
+  };
+  function pickSrc(k, b){
+    audio(); if(locked) return; const c = byK[k]; picked.push(k); sndTap(); retrigger(b,"wig");
+    const el = picked.length === 1 ? $("#mA") : $("#mB"); el.className = "blob"; el.style.background = c.hex; if(c.light) el.style.border = "4px solid #e6d7b5";
+    say(c.n, .9);
+    if(picked.length === 2){
+      locked = true; const [a1,b1] = picked; const key = [a1,b1].sort().join("+");
+      setTimeout(() => { if(current !== "mix") return; sndMix();
+        let res, text;
+        if(a1 === b1){ res = byK[a1]; text = res.n + "と " + res.n + "は、おなじ " + res.n; }
+        else { const m = MIXES[key] || MIXES[[b1,a1].join("+")]; res = m; text = byK[a1].n + "と " + byK[b1].n + "を まぜると、" + m.n + "！"; }
+        ["#mA","#mB"].forEach(id => { $(id).style.background = res.hex; retrigger($(id),"wig"); });
+        $("#mName").textContent = res.n; $("#mName").style.color = res.hex === "#fff1a8" || res.hex === "#8fd0f5" || res.hex === "#ffffff" ? "#8a7760" : res.hex;
+        $("#mMsg").textContent = text; setTimeout(sndCheer, 400); burst(innerWidth/2, innerHeight*.4, ["🌈","✨","⭐"], 10); say(text, .8);
+        later(() => { if(current === "mix") starters.mix(); }, 4800); }, 600);
+    }
+  }
+
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("gesturestart", e => e.preventDefault());
+})();
+
+  /* ポータルへ戻る：トップ画面で🏠を ながおし */
+  (function(){
+    var b = document.getElementById("homeBtn"), t = null, anim = null;
+    if(!b) return;
+    b.setAttribute("aria-label", "ホーム（トップでは ながおしで ポータルへ）");
+    var hint = document.createElement("div");
+    hint.setAttribute("aria-hidden", "true");
+    hint.style.cssText = "position:fixed;z-index:49;left:88px;top:calc(env(safe-area-inset-top) + 10px);height:64px;width:120px;display:none;flex-direction:column;justify-content:center;text-align:left;font:800 13px/1.35 'Hiragino Maru Gothic ProN','Yu Gothic',system-ui,sans-serif;color:#8a7760;pointer-events:none";
+    hint.innerHTML = '◀ ながおしで<br>　ポータルへ<div style="height:5px;border-radius:3px;background:#eadfc7;margin-top:3px;overflow:hidden"><i style="display:block;height:100%;width:100%;background:#43a047;transform-origin:left;transform:scaleX(0)"></i></div>';
+    document.body.appendChild(hint);
+    var bar = hint.querySelector("i");
+    function atTop(){ return b.classList.contains("hide"); }
+    function sync(){ hint.style.display = atTop() ? "flex" : "none"; }
+    new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:["class"]}); sync();
+    function clr(){ clearTimeout(t); t = null; b.style.transform = ""; if(anim){ anim.cancel(); anim = null; } bar.style.transform = "scaleX(0)"; }
+    b.addEventListener("pointerdown", function(){
+      if(!atTop()) return;
+      b.style.transform = "scale(.88)";
+      try{ anim = bar.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}], {duration:700, fill:"forwards", easing:"linear"}); }catch(e){}
+      t = setTimeout(function(){ t = null; location.href = "../../"; }, 700);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ b.addEventListener(ev, clr); });
+  })();
+
+/* プレイ回数：最初のタッチで1回と数える（3分以内の再訪は同じプレイ）。この端末の localStorage だけに保存 */
+  (function(){
+    var K = "kids-learning:plays", m = location.pathname.match(/apps\/([^\/]+)\//), id = m ? m[1] : null, done = false;
+    if(!id) return;
+    function count(){
+      if(done) return; done = true;
+      try{
+        var d = JSON.parse(localStorage.getItem(K) || "{}") || {}, r = d[id] || {n:0,last:0}, now = Date.now();
+        if(now - (r.last || 0) > 180000) r.n = (r.n || 0) + 1;
+        r.last = now; d[id] = r; localStorage.setItem(K, JSON.stringify(d));
+      }catch(e){}
+    }
+    document.addEventListener("pointerdown", count, {once:true, capture:true});
+  })();
+</script>
+</body>
+</html>
