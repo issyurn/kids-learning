@@ -234,12 +234,48 @@
     "category": "ohanashi"
   },
   {
+    "id": "katorikku-asobi",
+    "title": "ぽんぽん カトリック",
+    "emoji": "📿",
+    "age": "2さい〜",
+    "description": "きょうかい、じゅうじを きる、ロザリオ、どうぶつの ともだち フランシスコ。",
+    "path": "apps/katorikku-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "purotesutanto-asobi",
+    "title": "ぽんぽん プロテスタント",
+    "emoji": "🎶",
+    "age": "2さい〜",
+    "description": "きょうかい、にちようがっこう、さんびか、ノアの はこぶね。",
+    "path": "apps/purotesutanto-asobi/",
+    "category": "ohanashi"
+  },
+  {
     "id": "judaism-asobi",
     "title": "ぽんぽん ユダヤ",
     "emoji": "🕎",
     "age": "2さい〜",
     "description": "シナゴーグや トーラー、ハヌカの ひかり、おやすみの ひ、シャロームの あいさつ。",
     "path": "apps/judaism-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "jukyo-asobi",
+    "title": "ぽんぽん じゅきょう",
+    "emoji": "📜",
+    "age": "2さい〜",
+    "description": "こうしさまの おしえ。おじぎ、たいせつな ひとへの やさしさ、まなぶ たのしさ。",
+    "path": "apps/jukyo-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "shugendo-asobi",
+    "title": "ぽんぽん しゅげんどう",
+    "emoji": "🐚",
+    "age": "2さい〜",
+    "description": "やまぶしさんと やまの おはなし。やまのぼり、ほらがい、しぜんに ありがとう。",
+    "path": "apps/shugendo-asobi/",
     "category": "ohanashi"
   }
 ]
