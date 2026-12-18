@@ -171,6 +171,15 @@
     "category": "seikatsu"
   },
   {
+    "id": "oekaki-asobi",
+    "title": "ぽんぽん おえかき",
+    "emoji": "🎨",
+    "age": "2さい〜",
+    "description": "ゆびで じゆうに おえかき。ぬりえ、スタンプ、にじいろの きらきら ペン。",
+    "path": "apps/oekaki-asobi/",
+    "category": "seikatsu"
+  },
+  {
     "id": "karada-asobi",
     "title": "ぽんぽん からだ",
     "emoji": "🧒",
