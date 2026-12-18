@@ -214,5 +214,14 @@
     "description": "おしゃかさま、だるま、がんじん、くうかい、どうげん…。11人の おぼうさんの おはなしを あそびながら たどろう。",
     "path": "apps/osho-no-ohanashi/",
     "category": "ohanashi"
+  },
+  {
+    "id": "islam-asobi",
+    "title": "ぽんぽん イスラム",
+    "emoji": "🕌",
+    "age": "2さい〜",
+    "description": "モスクや ラマダンを しろう。アラビアごの あいさつ、ごはんの ことば、1にち5かいの おいのり。",
+    "path": "apps/islam-asobi/",
+    "category": "ohanashi"
   }
 ]
