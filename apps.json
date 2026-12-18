@@ -99,6 +99,15 @@
     "category": "kotoba"
   },
   {
+    "id": "katachi-asobi",
+    "title": "ぽんぽん かたち",
+    "emoji": "🔶",
+    "age": "2さい〜",
+    "description": "まる・さんかく・しかく、おなじ かたち、おおきい・ちいさい、うえ・した・なか。",
+    "path": "apps/katachi-asobi/",
+    "category": "kotoba"
+  },
+  {
     "id": "ichinichi-asobi",
     "title": "ぽんぽん いちにち",
     "emoji": "🌞",
