@@ -108,6 +108,15 @@
     "category": "seikatsu"
   },
   {
+    "id": "taiso-asobi",
+    "title": "ぽんぽん たいそう",
+    "emoji": "🙆",
+    "age": "2さい〜",
+    "description": "いっしょに たいそう、どうぶつの まねっこ、リズムに のって ぴたっ！",
+    "path": "apps/taiso-asobi/",
+    "category": "seikatsu"
+  },
+  {
     "id": "jikan-asobi",
     "title": "ぽんぽん じかん",
     "emoji": "🕐",
