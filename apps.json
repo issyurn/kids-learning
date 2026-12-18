@@ -232,5 +232,14 @@
     "description": "きょうかい、クリスマスの おはなし、ありがとうの おいのり、やさしい こころ。",
     "path": "apps/christian-asobi/",
     "category": "ohanashi"
+  },
+  {
+    "id": "judaism-asobi",
+    "title": "ぽんぽん ユダヤ",
+    "emoji": "🕎",
+    "age": "2さい〜",
+    "description": "シナゴーグや トーラー、ハヌカの ひかり、おやすみの ひ、シャロームの あいさつ。",
+    "path": "apps/judaism-asobi/",
+    "category": "ohanashi"
   }
 ]
