@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ぽんぽん じかん</title>
+<meta name="claude:search" content="Gentle Japanese time learning app for toddlers. Turn a clock hand to learn what time it is, guess the hour, sort things into morning, noon and night, and learn the days of the week with today highlighted. Bright rounded cartoon look with spoken voice. Also known as a toddler jikan tokei clock app.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{height:100dvh;overflow:hidden;background:#fff6dd;color:#4a3b2e;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 84px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+  .screen.on{display:flex}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 0;pointer-events:none}
+  #bar button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fff;
+    box-shadow:0 4px 0 #e6d7b5;font-size:32px;display:grid;place-items:center}
+  #bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d7b5}
+  #homeBtn.hide{visibility:visible;opacity:.8}
+  h1{margin:0 0 10px;text-align:center;font-size:clamp(28px,8vw,44px);letter-spacing:.05em;color:#ff7a59}
+  .menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
+  .menu button{border:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-weight:800;font-size:clamp(18px,5.2vw,26px);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.14);padding:6px;text-align:center}
+  .menu button .ic{font-size:clamp(46px,14vw,80px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+  .menu button:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .qText{font-size:clamp(22px,6.4vw,32px);font-weight:900;text-align:center;color:#b5532a;line-height:1.35;min-height:2.4em;padding:2px 0 6px;display:flex;align-items:center;justify-content:center}
+  .qSub{font-size:clamp(18px,5.4vw,26px);font-weight:800;color:#3a9ad9;text-align:center;min-height:2.6em;line-height:1.35;padding:0 8px}
+  .bit{position:fixed;z-index:60;pointer-events:none;font-size:34px;line-height:1}
+  .wig{animation:wig .5s}
+  @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg) scale(1.03)}}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+  .tile{min-width:0;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;line-height:1;aspect-ratio:1}
+  .tile:active{transform:translateY(4px);box-shadow:0 2px 0 #e6d7b5}
+  .tile.used{opacity:.3;pointer-events:none}
+  .tile .e{font-size:min(14vw,56px)} .tile .w{font-size:clamp(12px,3.4vw,16px);font-weight:800;color:#8a7760}
+  .row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .field{flex:1;position:relative;min-height:0;overflow:hidden;border-radius:30px}
+
+  .field{display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .clk{height:100%;max-height:100%;width:auto;max-width:100%}
+  .hh,.mh{transition:transform 1.2s cubic-bezier(.4,1.4,.5,1);transform-origin:100px 100px}
+  #cField{background:linear-gradient(#e8f6ff,#fff6dd);gap:4px}
+  #cNow{font-size:clamp(26px,8vw,40px);font-weight:900;color:#3a9ad9;min-height:1.4em}
+  #qField{background:linear-gradient(#e8f6ff,#fff6dd)}
+  #aField{transition:background .6s;background:#fff6dd}
+  #aBig{font-size:min(46vw,190px);line-height:1.2}
+  #wField{background:#fff6dd;gap:8px}
+  #wBig{white-space:nowrap;font-size:min(20vw,84px);font-weight:900;color:#e8452c;line-height:1.1}
+  #wDate{font-size:clamp(22px,6.4vw,30px);font-weight:800;color:#8a7760}
+  #wYes{font-size:clamp(17px,5vw,22px);font-weight:800;color:#3a9ad9;text-align:center;line-height:1.5;padding:0 6px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .row7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .row7 .tile{aspect-ratio:auto;min-height:min(22vw,86px);font-weight:900;font-size:clamp(20px,6vw,30px);color:#fff}
+  .tile.big{aspect-ratio:auto;min-height:min(28vw,110px)}
+  .tile.big .e{font-size:min(11vw,44px);font-weight:900;white-space:nowrap}
+  .tile.big .w{font-size:clamp(15px,4.6vw,21px)}
+  .btnRow{display:flex;gap:12px}
+  .btnRow button{flex:1;border:0;border-radius:26px;background:#3a9ad9;color:#fff;font-weight:900;font-size:clamp(22px,6.5vw,30px);padding:16px;box-shadow:0 6px 0 #2a78b0}
+  .btnRow button:active{transform:translateY(5px);box-shadow:0 1px 0 #2a78b0}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <button id="homeBtn" class="hide" aria-label="ホーム">🏠</button>
+  <button id="soundBtn" aria-label="おと">🔊</button>
+</div>
+
+<section id="home" class="screen on">
+  <h1>ぽんぽん じかん</h1>
+  <div class="menu">
+    <button data-go="clock" style="background:#3a9ad9"><span class="ic">🕐</span>とけい</button>
+    <button data-go="nanji" style="background:#f59e0b"><span class="ic">❓</span>なんじかな？</button>
+    <button data-go="asa" style="background:#e86a9a"><span class="ic">🌅</span>あさ・ひる・よる</button>
+    <button data-go="youbi" style="background:#43a047"><span class="ic">📅</span>ようび</button>
+  </div>
+</section>
+
+<section id="clock" class="screen">
+  <div class="qText" id="cMsg"></div>
+  <div class="field" id="cField"></div>
+  <div class="btnRow"><button id="cPrev">◀</button><button id="cNext">▶</button></div>
+</section>
+
+<section id="nanji" class="screen">
+  <div class="qText" id="nMsg"></div>
+  <div class="field" id="qField"></div>
+  <div class="row3" id="nOpts"></div>
+</section>
+
+<section id="asa" class="screen">
+  <div class="qText" id="aMsg"></div>
+  <div class="field" id="aField"><div id="aBig"></div></div>
+  <div class="row3" id="aOpts"></div>
+</section>
+
+<section id="youbi" class="screen">
+  <div class="qText" id="wMsg"></div>
+  <div class="field" id="wField"><div id="wBig"></div><div id="wDate"></div><div id="wYes"></div></div>
+  <div class="row7" id="wTiles"></div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  let soundOn = true;
+
+  /* ---------- 音・こえ ---------- */
+  let ac = null;
+  function audio(){
+    try{ if(!ac){ const C = window.AudioContext || window.webkitAudioContext; if(C) ac = new C(); }
+      if(ac && ac.state === "suspended") ac.resume(); }catch(e){}
+    return ac;
+  }
+  function tone(freq, start, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (start||0);
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sweep(f1, f2, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sndTap(){ tone(660,0,.12,"sine",.16); tone(880,.07,.15,"sine",.12); }
+  function sndCheer(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,"sine",.18)); }
+  function sndRoll(){ for(let i=0;i<8;i++) tone(200+(i%2)*40, i*.1, .09, "triangle", .08); }
+  function sndThud(){ sweep(220,70,.15,"sine",.25); }
+  function sndBounce(){ sweep(500,220,.1,"sine",.2); }
+  function sndClick(){ tone(1400,0,.05,"square",.08); tone(900,.04,.07,"square",.07); }
+  let jaVoice = null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+    if(!vs.length) return;
+    jaVoice = vs.find(v => /kyoko|o-ren|nanami|haruka|google|siri/i.test(v.name)) || vs[0];
+  }
+  if("speechSynthesis" in window){ pickVoice(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function say(text, rate){
+    if(!soundOn || !("speechSynthesis" in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP"; u.rate = rate || .8; u.pitch = 1.05; u.volume = 1;
+      if(jaVoice) u.voice = jaVoice;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function burst(x, y, chars, n){
+    chars = chars || ["⭐","✨","💖","🌟"];
+    for(let i=0;i<(n||8);i++){
+      const s = document.createElement("span"); s.className = "bit"; s.textContent = chars[i % chars.length];
+      s.style.left = x+"px"; s.style.top = y+"px"; document.body.appendChild(s);
+      const ang = Math.random()*Math.PI*2, d = 70 + Math.random()*90;
+      const a = s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+        {transform:`translate(calc(-50% + ${Math.cos(ang)*d}px),calc(-50% + ${Math.sin(ang)*d}px)) scale(1.3)`,opacity:0}],
+        {duration:700+Math.random()*300,easing:"ease-out"});
+      a.onfinish = () => s.remove();
+    }
+  }
+  function centerOf(el){ const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
+  function retrigger(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+  function rnd(n){ return Math.floor(Math.random()*n); }
+
+  /* ---------- 画面 ---------- */
+  let current = "home", timer = null, locked = true; const starters = {};
+  function show(name){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    clearTimeout(timer); locked = true;
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
+    $("#homeBtn").classList.toggle("hide", name === "home");
+    current = name; if(starters[name]) starters[name]();
+  }
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { audio(); sndTap(); show(b.dataset.go); }));
+  $("#homeBtn").addEventListener("click", () => { sndTap(); show("home"); });
+  $("#soundBtn").addEventListener("click", () => {
+    soundOn = !soundOn; $("#soundBtn").textContent = soundOn ? "🔊" : "🔇";
+    if(!soundOn){ try{ speechSynthesis.cancel(); }catch(e){} } else { audio(); sndTap(); }
+  });
+  function later(fn, ms){ clearTimeout(timer); timer = setTimeout(fn, ms || 2500); }
+
+  function celebrate(el){ sndCheer(); const [x,y] = centerOf(el); burst(x,y,["⭐","✨","💖","🕐"],8); }
+  const JI = ["","いちじ","にじ","さんじ","よじ","ごじ","ろくじ","しちじ","はちじ","くじ","じゅうじ","じゅういちじ","じゅうにじ"];
+  function clockSvg(h){
+    let nums = ""; for(let i=1;i<=12;i++){ const a = i*30*Math.PI/180; nums += '<text x="'+(100+Math.sin(a)*76).toFixed(1)+'" y="'+(100-Math.cos(a)*76+9).toFixed(1)+'" text-anchor="middle" font-size="26" font-weight="900" fill="#4a3b2e">'+i+'</text>'; }
+    return '<svg class="clk" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#e8452c" stroke-width="8"/>'+nums+
+      '<g class="mh" style="transform:rotate(0deg)"><rect x="95" y="26" width="10" height="78" rx="5" fill="#3a9ad9"/></g>'+
+      '<g class="hh" style="transform:rotate('+(h*30)+'deg)"><rect x="93" y="48" width="14" height="56" rx="7" fill="#e8452c"/></g>'+
+      '<circle cx="100" cy="100" r="9" fill="#4a3b2e"/></svg>';
+  }
+  function setHour(svg, h, spin){ svg.querySelector(".hh").style.transform = "rotate(" + (h*30) + "deg)"; if(spin){ const m = svg.querySelector(".mh"); m.animate([{transform:"rotate(0deg)"},{transform:"rotate(360deg)"}],{duration:900,easing:"ease-in-out"}); } }
+
+  /* ---------- とけい ---------- */
+  const HS = {7:["🍚","あさごはん"],12:["🍱","ひるごはん"],3:["🍪","おやつ"],6:["🍛","ばんごはん"],8:["🛁","よるの おふろ"],9:["😴","よるの おやすみ"]};
+  let ch = 7;
+  starters.clock = () => {
+    locked = false; ch = 7; const f = $("#cField"); f.innerHTML = clockSvg(ch) + '<div id="cNow"></div>'; showHour(false);
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "clock") say("ながい はりは うえ。みじかい はりが なんじかを おしえてくれるよ。やじるしを おしてね", .8); }, 400);
+  };
+  function showHour(speak){
+    const svg = $("#cField svg"); setHour(svg, ch, true); const s = HS[ch];
+    $("#cMsg").textContent = JI[ch].replace("じゅうにじ","12じ") && (ch + "じ"); $("#cNow").textContent = s ? s[0] + " " + s[1] : "";
+    if(speak) say(JI[ch] + (s ? "。" + s[1] : ""), .82);
+  }
+  function stepHour(d){ audio(); sndTap(); ch = ((ch - 1 + d + 12) % 12) + 1; showHour(true); tone(500+ch*30,0,.2,"sine",.15); }
+  $("#cNext").addEventListener("click", () => stepHour(1)); $("#cPrev").addEventListener("click", () => stepHour(-1));
+
+  /* ---------- なんじかな？ ---------- */
+  let qh = 3;
+  starters.nanji = () => newNanji();
+  function newNanji(){
+    locked = false; const prev = qh; do{ qh = 1 + rnd(12); }while(qh === prev);
+    const f = $("#qField"); f.innerHTML = clockSvg(qh); $("#nMsg").textContent = "なんじ かな？";
+    const keys = shuffle([1,2,3,4,5,6,7,8,9,10,11,12].filter(x => x !== qh)).slice(0,2).concat([qh]);
+    const box = $("#nOpts"); box.innerHTML = "";
+    shuffle(keys).forEach(k => { const b = document.createElement("button"); b.className = "tile big"; b.setAttribute("aria-label", JI[k]);
+      b.innerHTML = '<span class="e">'+k+'じ</span>'; b.addEventListener("click", () => nPick(k,b)); box.appendChild(b); });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "nanji") say("みじかい はりを みてね。なんじ かな？", .8); }, 300);
+  }
+  function nPick(k, b){
+    audio(); if(locked) return; locked = true; sndTap();
+    if(k === qh){ celebrate(b); $("#nMsg").textContent = "せいかい！ " + k + "じ"; say("せいかい！ " + JI[k] + "だね", .82); }
+    else { $("#nMsg").textContent = "これは " + qh + "じ だよ"; say("そうなんだ。これは " + JI[qh] + "だよ。みじかい はりを みてね", .82); }
+    later(() => { if(current === "nanji") newNanji(); }, 3200);
+  }
+
+  /* ---------- あさ・ひる・よる ---------- */
+  const PT = [["あさ","🌅","#ffe3b3"],["ひる","☀️","#cfeeff"],["よる","🌙","#2c3e6b"]];
+  const AI = [
+    {e:"🌅",p:"あさ",w:"おひさまが でてきたよ"},{e:"🐓",p:"あさ",w:"こけこっこー"},{e:"🥞",p:"あさ",w:"あさごはん"},
+    {e:"🛝",p:"ひる",w:"こうえんで あそぶ"},{e:"🍱",p:"ひる",w:"おひるごはん"},{e:"🌞",p:"ひる",w:"おひさまが たかい"},
+    {e:"🌙",p:"よる",w:"おつきさま"},{e:"⭐",p:"よる",w:"おほしさま"},{e:"😴",p:"よる",w:"おやすみなさい"},{e:"🛁",p:"よる",w:"おふろ"}
+  ];
+  let acur = null;
+  starters.asa = () => newAsa();
+  function newAsa(){
+    locked = false; const prev = acur; do{ acur = AI[rnd(AI.length)]; }while(acur === prev);
+    $("#aBig").textContent = acur.e; $("#aMsg").textContent = "いつの ことかな？"; $("#aField").style.background = "#fff6dd";
+    const box = $("#aOpts"); box.innerHTML = "";
+    PT.forEach(p => { const b = document.createElement("button"); b.className = "tile big"; b.setAttribute("aria-label", p[0]);
+      b.innerHTML = '<span class="e">'+p[1]+'</span><span class="w">'+p[0]+'</span>'; b.addEventListener("click", () => aPick(p,b)); box.appendChild(b); });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "asa") say(acur.w + "。いつの ことかな？", .8); }, 300);
+  }
+  function aPick(p, b){
+    audio(); if(locked) return; locked = true; sndTap();
+    if(p[0] === acur.p){ celebrate(b); $("#aField").style.background = p[2]; $("#aMsg").textContent = "せいかい！ " + p[0] + "だね"; say("せいかい！ " + p[0] + "だね", .82); }
+    else { retrigger($("#aBig"),"shake"); $("#aMsg").textContent = "これは " + acur.p + "だよ"; say("そうなんだ。これは " + acur.p + "の ことだよ", .82); }
+    later(() => { if(current === "asa") newAsa(); }, 3000);
+  }
+
+  /* ---------- ようび ---------- */
+  const WD = [["日","にちようび","#e8452c"],["月","げつようび","#3a9ad9"],["火","かようび","#f08a24"],["水","すいようび","#2fa6b0"],["木","もくようび","#43a047"],["金","きんようび","#d4a000"],["土","どようび","#8e5bd6"]];
+  starters.youbi = () => {
+    locked = false; const d = new Date(), w = d.getDay(); $("#wMsg").textContent = "きょうは なんようび？";
+    $("#wBig").textContent = WD[w][0] + "ようび"; $("#wDate").textContent = (d.getMonth()+1) + "がつ " + d.getDate() + "にち";
+    $("#wYes").innerHTML = "きのうは " + WD[(w+6)%7][1] + "<br>あしたは " + WD[(w+1)%7][1];
+    const box = $("#wTiles"); box.innerHTML = "";
+    WD.forEach((x,i) => { const b = document.createElement("button"); b.className = "tile"; b.style.background = x[2]; b.textContent = x[0]; b.setAttribute("aria-label", x[1]);
+      if(i === w){ b.style.outline = "5px solid #4a3b2e"; }
+      b.addEventListener("click", () => { audio(); sndTap(); retrigger(b,"wig"); $("#wMsg").textContent = x[1]; say(x[1] + (i === w ? "。きょうだね" : ""), .82); }); box.appendChild(b); });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "youbi") say("きょうは " + WD[w][1] + "。きのうは " + WD[(w+6)%7][1] + "、あしたは " + WD[(w+1)%7][1], .8); }, 400);
+  };
+
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("gesturestart", e => e.preventDefault());
+})();
+
+  /* ポータルへ戻る：トップ画面で🏠を ながおし */
+  (function(){
+    var b = document.getElementById("homeBtn"), t = null, anim = null;
+    if(!b) return;
+    b.setAttribute("aria-label", "ホーム（トップでは ながおしで ポータルへ）");
+    var hint = document.createElement("div");
+    hint.setAttribute("aria-hidden", "true");
+    hint.style.cssText = "position:fixed;z-index:49;left:88px;top:calc(env(safe-area-inset-top) + 10px);height:64px;width:120px;display:none;flex-direction:column;justify-content:center;text-align:left;font:800 13px/1.35 'Hiragino Maru Gothic ProN','Yu Gothic',system-ui,sans-serif;color:#8a7760;pointer-events:none";
+    hint.innerHTML = '◀ ながおしで<br>　ポータルへ<div style="height:5px;border-radius:3px;background:#eadfc7;margin-top:3px;overflow:hidden"><i style="display:block;height:100%;width:100%;background:#43a047;transform-origin:left;transform:scaleX(0)"></i></div>';
+    document.body.appendChild(hint);
+    var bar = hint.querySelector("i");
+    function atTop(){ return b.classList.contains("hide"); }
+    function sync(){ hint.style.display = atTop() ? "flex" : "none"; }
+    new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:["class"]}); sync();
+    function clr(){ clearTimeout(t); t = null; b.style.transform = ""; if(anim){ anim.cancel(); anim = null; } bar.style.transform = "scaleX(0)"; }
+    b.addEventListener("pointerdown", function(){
+      if(!atTop()) return;
+      b.style.transform = "scale(.88)";
+      try{ anim = bar.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}], {duration:700, fill:"forwards", easing:"linear"}); }catch(e){}
+      t = setTimeout(function(){ t = null; location.href = "../../"; }, 700);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ b.addEventListener(ev, clr); });
+  })();
+
+/* プレイ回数：最初のタッチで1回と数える（3分以内の再訪は同じプレイ）。この端末の localStorage だけに保存 */
+  (function(){
+    var K = "kids-learning:plays", m = location.pathname.match(/apps\/([^\/]+)\//), id = m ? m[1] : null, done = false;
+    if(!id) return;
+    function count(){
+      if(done) return; done = true;
+      try{
+        var d = JSON.parse(localStorage.getItem(K) || "{}") || {}, r = d[id] || {n:0,last:0}, now = Date.now();
+        if(now - (r.last || 0) > 180000) r.n = (r.n || 0) + 1;
+        r.last = now; d[id] = r; localStorage.setItem(K, JSON.stringify(d));
+      }catch(e){}
+    }
+    document.addEventListener("pointerdown", count, {once:true, capture:true});
+  })();
+</script>
+</body>
+</html>

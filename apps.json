@@ -63,6 +63,15 @@
     "category": "seikatsu"
   },
   {
+    "id": "jikan-asobi",
+    "title": "ぽんぽん じかん",
+    "emoji": "🕐",
+    "age": "2さい〜",
+    "description": "とけいの はりを うごかそう。なんじかな？、あさ・ひる・よる、きょうは なんようび？",
+    "path": "apps/jikan-asobi/",
+    "category": "seikatsu"
+  },
+  {
     "id": "shokuiku-asobi",
     "title": "ぽんぽん ごはん",
     "emoji": "🥕",
