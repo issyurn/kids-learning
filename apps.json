@@ -54,6 +54,42 @@
     "category": "kotoba"
   },
   {
+    "id": "kankoku-asobi",
+    "title": "ぽんぽん かんこくご",
+    "emoji": "🇰🇷",
+    "age": "2さい〜",
+    "description": "えいごの つぎは かんこくご。ことば、あいさつ、1〜5の かぞえかた、ききとり。",
+    "path": "apps/kankoku-asobi/",
+    "category": "kotoba"
+  },
+  {
+    "id": "chugoku-asobi",
+    "title": "ぽんぽん ちゅうごくご",
+    "emoji": "🇨🇳",
+    "age": "2さい〜",
+    "description": "ことば、あいさつ、1〜5の かぞえかた、ききとり。ニーハオ！",
+    "path": "apps/chugoku-asobi/",
+    "category": "kotoba"
+  },
+  {
+    "id": "furansu-asobi",
+    "title": "ぽんぽん フランスご",
+    "emoji": "🇫🇷",
+    "age": "2さい〜",
+    "description": "ことば、あいさつ、1〜5の かぞえかた、ききとり。ボンジュール！",
+    "path": "apps/furansu-asobi/",
+    "category": "kotoba"
+  },
+  {
+    "id": "roshia-asobi",
+    "title": "ぽんぽん ロシアご",
+    "emoji": "🇷🇺",
+    "age": "2さい〜",
+    "description": "ことば、あいさつ、1〜5の かぞえかた、ききとり。プリヴェート！",
+    "path": "apps/roshia-asobi/",
+    "category": "kotoba"
+  },
+  {
     "id": "sansu-asobi",
     "title": "ぽんぽん さんすう",
     "emoji": "🔢",
