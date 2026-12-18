@@ -18,6 +18,15 @@
     "category": "kotoba"
   },
   {
+    "id": "ongaku-asobi",
+    "title": "ぽんぽん おんがく",
+    "emoji": "🎹",
+    "age": "2さい〜",
+    "description": "ドレミの ピアノ、たいこや ベル、たかい・ひくい、まねっこで おんがくを たのしもう。",
+    "path": "apps/ongaku-asobi/",
+    "category": "kotoba"
+  },
+  {
     "id": "moji-asobi",
     "title": "もじと なかよし",
     "emoji": "あ",
