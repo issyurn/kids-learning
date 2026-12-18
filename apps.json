@@ -180,6 +180,15 @@
     "category": "seikatsu"
   },
   {
+    "id": "xmas-asobi",
+    "title": "ぽんぽん クリスマス",
+    "emoji": "🎄",
+    "age": "2さい〜",
+    "description": "ツリーを かざろう、プレゼントを あけよう、サンタさんの おはなし。",
+    "path": "apps/xmas-asobi/",
+    "category": "ohanashi"
+  },
+  {
     "id": "karada-asobi",
     "title": "ぽんぽん からだ",
     "emoji": "🧒",
