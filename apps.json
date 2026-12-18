@@ -153,6 +153,15 @@
     "category": "seikatsu"
   },
   {
+    "id": "koutsu-asobi",
+    "title": "ぽんぽん こうつう",
+    "emoji": "🚦",
+    "age": "2さい〜",
+    "description": "しんごう、おうだんほどう、ひょうしき、あんぜんクイズ。とまる・みる・まつを おぼえよう。",
+    "path": "apps/koutsu-asobi/",
+    "category": "seikatsu"
+  },
+  {
     "id": "karada-asobi",
     "title": "ぽんぽん からだ",
     "emoji": "🧒",
