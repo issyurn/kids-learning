@@ -223,5 +223,14 @@
     "description": "モスクや ラマダンを しろう。アラビアごの あいさつ、ごはんの ことば、1にち5かいの おいのり。",
     "path": "apps/islam-asobi/",
     "category": "ohanashi"
+  },
+  {
+    "id": "christian-asobi",
+    "title": "ぽんぽん キリスト",
+    "emoji": "⛪",
+    "age": "2さい〜",
+    "description": "きょうかい、クリスマスの おはなし、ありがとうの おいのり、やさしい こころ。",
+    "path": "apps/christian-asobi/",
+    "category": "ohanashi"
   }
 ]
