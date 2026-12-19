@@ -189,6 +189,15 @@
     "category": "ohanashi"
   },
   {
+    "id": "shogatsu-asobi",
+    "title": "ぽんぽん おしょうがつ",
+    "emoji": "🎍",
+    "age": "2さい〜",
+    "description": "おもちつき、たこあげ、はつもうで。おしょうがつの ものを あそんで しろう。",
+    "path": "apps/shogatsu-asobi/",
+    "category": "ohanashi"
+  },
+  {
     "id": "karada-asobi",
     "title": "ぽんぽん からだ",
     "emoji": "🧒",
