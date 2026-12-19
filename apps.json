@@ -198,6 +198,69 @@
     "category": "ohanashi"
   },
   {
+    "id": "setsubun-asobi",
+    "title": "ぽんぽん せつぶん",
+    "emoji": "👹",
+    "age": "2さい〜",
+    "description": "おには そと、ふくは うち。おにを なかよしに しよう。",
+    "path": "apps/setsubun-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "hinamatsuri-asobi",
+    "title": "ぽんぽん ひなまつり",
+    "emoji": "🎎",
+    "age": "2さい〜",
+    "description": "ひなだんを かざろう。おひなさま、もも、ひしもち。",
+    "path": "apps/hinamatsuri-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "kodomonohi-asobi",
+    "title": "ぽんぽん こどものひ",
+    "emoji": "🎏",
+    "age": "2さい〜",
+    "description": "こいのぼりを およがせよう。かしわもち、しょうぶ。",
+    "path": "apps/kodomonohi-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "tanabata-asobi",
+    "title": "ぽんぽん たなばた",
+    "emoji": "🎋",
+    "age": "2さい〜",
+    "description": "ささに たんざくを かざろう。おりひめと ひこぼし。",
+    "path": "apps/tanabata-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "otsukimi-asobi",
+    "title": "ぽんぽん おつきみ",
+    "emoji": "🌕",
+    "age": "2さい〜",
+    "description": "おだんごを おそなえ。おつきさまと うさぎ。",
+    "path": "apps/otsukimi-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "halloween-asobi",
+    "title": "ぽんぽん ハロウィン",
+    "emoji": "🎃",
+    "age": "2さい〜",
+    "description": "かぼちゃが へんしん。やさしい おばけと トリック・オア・トリート。",
+    "path": "apps/halloween-asobi/",
+    "category": "ohanashi"
+  },
+  {
+    "id": "shichigosan-asobi",
+    "title": "ぽんぽん しちごさん",
+    "emoji": "👘",
+    "age": "2さい〜",
+    "description": "おめかしして じんじゃへ。ちとせあめ、しゃしん。",
+    "path": "apps/shichigosan-asobi/",
+    "category": "ohanashi"
+  },
+  {
     "id": "karada-asobi",
     "title": "ぽんぽん からだ",
     "emoji": "🧒",
