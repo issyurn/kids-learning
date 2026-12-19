@@ -180,6 +180,24 @@
     "category": "seikatsu"
   },
   {
+    "id": "bousai-asobi",
+    "title": "ぽんぽん ぼうさい",
+    "emoji": "⛑️",
+    "age": "2さい〜",
+    "description": "リュックの じゅんび、じしんの とき。やさしく まなぶ ぼうさい。",
+    "path": "apps/bousai-asobi/",
+    "category": "seikatsu"
+  },
+  {
+    "id": "byoin-asobi",
+    "title": "ぽんぽん びょういん",
+    "emoji": "🏥",
+    "age": "2さい〜",
+    "description": "おいしゃさんごっこ。びょういんの ことを しって、こわくない。",
+    "path": "apps/byoin-asobi/",
+    "category": "seikatsu"
+  },
+  {
     "id": "xmas-asobi",
     "title": "ぽんぽん クリスマス",
     "emoji": "🎄",
@@ -339,6 +357,15 @@
     "age": "2さい〜",
     "description": "はれ・あめ・ゆきの てんきずかん、なにを きる？、はる・なつ・あき・ふゆの きせつ あそび。",
     "path": "apps/tenki-asobi/",
+    "category": "sekai"
+  },
+  {
+    "id": "mushi-asobi",
+    "title": "ぽんぽん むし",
+    "emoji": "🐞",
+    "age": "2さい〜",
+    "description": "てんとうむし、ちょうちょ、かぶとむし。むしを さがそう。",
+    "path": "apps/mushi-asobi/",
     "category": "sekai"
   },
   {
