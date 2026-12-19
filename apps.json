@@ -198,6 +198,15 @@
     "category": "seikatsu"
   },
   {
+    "id": "otetsudai-asobi",
+    "title": "ぽんぽん おてつだい",
+    "emoji": "🧹",
+    "age": "2さい〜",
+    "description": "おかたづけ、おそうじ、みずやり。できた！が うれしい おてつだい。",
+    "path": "apps/otetsudai-asobi/",
+    "category": "seikatsu"
+  },
+  {
     "id": "xmas-asobi",
     "title": "ぽんぽん クリスマス",
     "emoji": "🎄",
