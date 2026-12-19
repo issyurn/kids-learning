@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ぽんぽん エレキギターの おはなし</title>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CS2T3FSV39"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CS2T3FSV39', {allow_google_signals:false, allow_ad_personalization_signals:false});
+</script>
+<meta name="claude:search" content="Toddler electric guitar app in Japanese. Swipe a finger across six strings to strum chords C, G and Em, turn on a distortion button for a rock sound, play a tiny band with drums, keyboard and mic, learn guitar gear, and a gentle live concert story. Includes an adult note about volume. Also known as toddler elekigitaa guitar game.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{height:100dvh;overflow:hidden;background:#fff6dd;color:#4a3b2e;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 84px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+  .screen.on{display:flex}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 0;pointer-events:none}
+  #bar button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:0;background:#fff;
+    box-shadow:0 4px 0 #e6d7b5;font-size:32px;display:grid;place-items:center}
+  #bar button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d7b5}
+  #homeBtn.hide{visibility:visible;opacity:.8}
+  h1{margin:0 0 10px;text-align:center;font-size:clamp(28px,8vw,44px);letter-spacing:.05em;color:#ff7a59}
+  .menu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;min-height:0}
+  .menu button{border:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-weight:800;font-size:clamp(18px,5.2vw,26px);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.14);padding:6px;text-align:center}
+  .menu button .ic{font-size:clamp(46px,14vw,80px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+  .menu button:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .qText{font-size:clamp(22px,6.4vw,32px);font-weight:900;text-align:center;color:#b5532a;line-height:1.35;min-height:2.4em;padding:2px 0 6px;display:flex;align-items:center;justify-content:center}
+  .qSub{font-size:clamp(18px,5.4vw,26px);font-weight:800;color:#3a9ad9;text-align:center;min-height:2.6em;line-height:1.35;padding:0 8px}
+  .bit{position:fixed;z-index:60;pointer-events:none;font-size:34px;line-height:1}
+  .wig{animation:wig .5s}
+  @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg) scale(1.03)}}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+  .tile{min-width:0;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;line-height:1;aspect-ratio:1}
+  .tile:active{transform:translateY(4px);box-shadow:0 2px 0 #e6d7b5}
+  .tile.used{opacity:.3;pointer-events:none}
+  .tile .e{font-size:min(14vw,56px)} .tile .w{font-size:clamp(12px,3.4vw,16px);font-weight:800;color:#8a7760}
+  .row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .field{flex:1;position:relative;min-height:0;overflow:hidden;border-radius:30px}
+
+  .field{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;transition:background .8s;background:linear-gradient(#e8efff,#fff6dd);position:relative}
+  .bigEm{font-size:min(44vw,180px);line-height:1.2}
+  .cap{font-size:clamp(18px,5.2vw,24px);font-weight:800;color:#3a5a9e;text-align:center;line-height:1.5;padding:0 12px;min-height:3.2em}
+  .field.dark .cap{color:#fff}
+  .dots{display:flex;gap:8px;justify-content:center;padding:6px 0 10px}
+  .dots i{width:12px;height:12px;border-radius:50%;background:#c9d4f5;opacity:.5}
+  .dots i.on{background:#f2a020;opacity:1}
+  .btnNext{border:0;border-radius:28px;background:#3a5a9e;color:#fff;font-weight:900;font-size:clamp(22px,6.5vw,30px);padding:18px;box-shadow:0 6px 0 #284277}
+  .btnNext:active{transform:translateY(5px);box-shadow:0 1px 0 #284277}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .tile.big{aspect-ratio:auto;min-height:min(28vw,108px)}
+  .tile.big .e{font-size:min(13vw,52px)}
+  .tile.big .w{font-size:clamp(13px,3.9vw,18px);text-align:center;line-height:1.2}
+  .tile .w{text-align:center;line-height:1.2}
+  #noteLink{margin-top:12px;border:0;border-radius:20px;background:#fff;color:#8a7760;font-weight:800;font-size:15px;padding:10px;box-shadow:0 4px 0 #e6d7b5}
+  #noteBody{overflow:auto;background:#fff;border-radius:22px;padding:16px;line-height:1.8;font-size:15px;flex:1;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text}
+  #noteBody h2{margin:0 0 8px;font-size:18px}
+  #noteBody p{margin:0 0 10px}
+  .stage{position:relative;flex:1;min-height:0;border-radius:24px;overflow:hidden;background:linear-gradient(#3a2f55,#241c38);touch-action:none;display:flex;flex-direction:column;justify-content:space-evenly;padding:4% 0;box-shadow:inset 0 0 0 4px #1a1328}
+  .stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 21%,rgba(255,255,255,.14) 21% 21.8%);pointer-events:none}
+  .str{margin:0 3%;background:linear-gradient(#f6f6f6,#aeb0bf);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none;position:relative}
+  .chords{display:flex;gap:8px;margin-top:8px}
+  .chords button{flex:1;border:0;border-radius:18px;padding:12px 0;font-weight:900;font-size:22px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+  .chords button.sel{outline:4px solid #fff;box-shadow:0 0 0 8px #f2c230}
+  .gbtn{margin-top:8px;border:0;border-radius:18px;padding:12px;font-weight:900;font-size:17px;background:#fff;color:#8a7760;box-shadow:0 4px 0 #e6d7b5}
+  .gbtn.on{background:#e8452c;color:#fff;box-shadow:0 4px 0 #a82f1c}
+  .bgrid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center}
+  .bgrid .tile.big{min-height:min(40vw,170px)}
+  .bgrid .tile.big .e{font-size:min(20vw,80px)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <button id="homeBtn" class="hide" aria-label="ホーム">🏠</button>
+  <button id="soundBtn" aria-label="おと">🔊</button>
+</div>
+
+<section id="home" class="screen on">
+  <h1>ぽんぽん エレキギター</h1>
+  <div class="menu">
+    <button data-go="play" style="background:#8e5bd6"><span class="ic">🎸</span>ひいてみよう</button>
+    <button data-go="band" style="background:#e8452c"><span class="ic">🥁</span>バンド</button>
+    <button data-go="zukan" style="background:#3a9ad9"><span class="ic">🔊</span>ずかん</button>
+    <button data-go="tale" style="background:#e0a020"><span class="ic">🎤</span>ライブの ひ</button>
+  </div>
+  <button id="noteLink" data-go="note">おとなの ひとへ</button>
+</section>
+
+<section id="zukan" class="screen"><div class="qText"></div><div class="field"><div class="bigEm"></div><div class="cap"></div></div><div class="row3"></div></section>
+<section id="tale" class="screen"><div class="qText"></div><div class="field"><div class="bigEm"></div><div class="cap"></div></div><div class="dots"></div><button class="btnNext">つぎへ ▶</button></section>
+<section id="play" class="screen"><div class="qText" id="gMsg"></div><div class="stage" id="gStage"></div><div class="chords" id="gChords"><button data-k="C" style="background:#e8452c">C</button><button data-k="G" style="background:#3a9ad9">G</button><button data-k="Em" style="background:#8e5bd6">Em</button></div><button class="gbtn" id="gDist">⚡ ギュイーン OFF</button></section>
+<section id="band" class="screen"><div class="qText" id="bMsg"></div><div class="bgrid" id="bGrid"></div><button class="btnNext" id="bGo">▶ みんなで えんそう</button></section>
+<section id="note" class="screen"><div id="noteBody"><h2>おとなの ひとへ（エレキギターについて）</h2><p>エレキギターを、触って音を鳴らす遊びにしています。画面の弦を指でなぞる（ストラム）と、音が鳴ります。コードは3種類（C・G・Em）で、どれを選んでも、きれいに響く音の並びにしています。</p><p><b>「ギュイーン」ボタン</b>は、エレキギターらしい歪んだ音になります。大きく聞こえることがあるため、端末の音量は小さめにしてください。お子さまの耳を守るため、ヘッドホン・イヤホンでの長時間の使用はおすすめしません。</p><p>バンドの「みんなで えんそう」は、ドラム・ギター・キーボードの短い自動演奏です。タイルをタッチして、自分でも鳴らせます。</p><p>音は端末のスピーカーで合成しているため、実際のギターの音とは異なります。</p></div></section>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  let soundOn = true;
+
+  /* ---------- 音・こえ ---------- */
+  let ac = null;
+  function audio(){
+    try{ if(!ac){ const C = window.AudioContext || window.webkitAudioContext; if(C) ac = new C(); }
+      if(ac && ac.state === "suspended") ac.resume(); }catch(e){}
+    return ac;
+  }
+  function tone(freq, start, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (start||0);
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sweep(f1, f2, dur, type, vol){
+    const a = audio(); if(!a || !soundOn) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    o.type = type || "sine"; o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
+  }
+  function sndTap(){ tone(660,0,.12,"sine",.16); tone(880,.07,.15,"sine",.12); }
+  function sndCheer(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,"sine",.18)); }
+  function sndRoll(){ for(let i=0;i<8;i++) tone(200+(i%2)*40, i*.1, .09, "triangle", .08); }
+  function sndThud(){ sweep(220,70,.15,"sine",.25); }
+  function sndBounce(){ sweep(500,220,.1,"sine",.2); }
+  function sndClick(){ tone(1400,0,.05,"square",.08); tone(900,.04,.07,"square",.07); }
+  let jaVoice = null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+    if(!vs.length) return;
+    jaVoice = vs.find(v => /kyoko|o-ren|nanami|haruka|google|siri/i.test(v.name)) || vs[0];
+  }
+  if("speechSynthesis" in window){ pickVoice(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function say(text, rate){
+    if(!soundOn || !("speechSynthesis" in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP"; u.rate = rate || .8; u.pitch = 1.05; u.volume = 1;
+      if(jaVoice) u.voice = jaVoice;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function burst(x, y, chars, n){
+    chars = chars || ["⭐","✨","💖","🌟"];
+    for(let i=0;i<(n||8);i++){
+      const s = document.createElement("span"); s.className = "bit"; s.textContent = chars[i % chars.length];
+      s.style.left = x+"px"; s.style.top = y+"px"; document.body.appendChild(s);
+      const ang = Math.random()*Math.PI*2, d = 70 + Math.random()*90;
+      const a = s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+        {transform:`translate(calc(-50% + ${Math.cos(ang)*d}px),calc(-50% + ${Math.sin(ang)*d}px)) scale(1.3)`,opacity:0}],
+        {duration:700+Math.random()*300,easing:"ease-out"});
+      a.onfinish = () => s.remove();
+    }
+  }
+  function centerOf(el){ const r = el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
+  function retrigger(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+  function rnd(n){ return Math.floor(Math.random()*n); }
+
+  /* ---------- 画面 ---------- */
+  let current = "home", timer = null, locked = true; const starters = {};
+  function show(name){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    clearTimeout(timer); locked = true;
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
+    $("#homeBtn").classList.toggle("hide", name === "home");
+    current = name; if(starters[name]) starters[name]();
+  }
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { audio(); sndTap(); show(b.dataset.go); }));
+  $("#homeBtn").addEventListener("click", () => { sndTap(); show("home"); });
+  $("#soundBtn").addEventListener("click", () => {
+    soundOn = !soundOn; $("#soundBtn").textContent = soundOn ? "🔊" : "🔇";
+    if(!soundOn){ try{ speechSynthesis.cancel(); }catch(e){} } else { audio(); sndTap(); }
+  });
+  function later(fn, ms){ clearTimeout(timer); timer = setTimeout(fn, ms || 2500); }
+
+
+  function celebrate(el){ sndCheer(); const [x,y] = centerOf(el); burst(x,y,["⭐","✨","🌟","💛"],8); }
+  function zukan(id, msg, items, intro, start){
+    starters[id] = () => { const S = $("#"+id); locked = false; const big = S.querySelector(".bigEm"), cap = S.querySelector(".cap"), box = S.querySelector(".row3");
+      S.querySelector(".qText").textContent = "さわってみよう"; big.textContent = start; cap.textContent = ""; box.innerHTML = "";
+      items.forEach(z => { const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", z.n);
+        b.innerHTML = '<span class="e">'+z.e+'</span><span class="w">'+z.n+'</span>';
+        b.addEventListener("click", () => { audio(); sndTap(); if(z.snd) z.snd(); big.textContent = z.e; retrigger(big,"wig"); S.querySelector(".qText").textContent = z.n; cap.textContent = z.cap; say(z.say || z.cap, .82); }); box.appendChild(b); });
+      clearTimeout(timer); timer = setTimeout(() => { if(current === id) say(intro, .8); }, 400); };
+  }
+  function story(id, title, scenes){
+    let i = 0;
+    function show1(){ const S = $("#"+id), s = scenes[i], f = S.querySelector(".field"), big = S.querySelector(".bigEm");
+      f.style.background = s.bg || ""; f.classList.toggle("dark", !!s.dark); big.textContent = s.e; retrigger(big,"wig"); S.querySelector(".cap").textContent = s.cap; S.querySelector(".qText").textContent = title;
+      S.querySelectorAll(".dots i").forEach((d,k) => d.classList.toggle("on", k === i)); S.querySelector(".btnNext").textContent = i === scenes.length - 1 ? "もういちど ↻" : "つぎへ ▶";
+      if(i === scenes.length - 1) sndCheer(); clearTimeout(timer); timer = setTimeout(() => { if(current === id) say(s.say || s.cap, .8); }, 300); }
+    starters[id] = () => { i = 0; $("#"+id+" .dots").innerHTML = scenes.map(() => "<i></i>").join(""); show1(); };
+    $("#"+id+" .btnNext").addEventListener("click", () => { audio(); sndTap(); i = (i + 1) % scenes.length; show1(); });
+  }
+  function choice(id, scenes){
+    let i = -1;
+    function next(){ locked = false; i = (i + 1) % scenes.length; const S = $("#"+id), sc = scenes[i], big = S.querySelector(".bigEm"), box = S.querySelector(".row3");
+      big.textContent = sc.e; S.querySelector(".qText").textContent = sc.cap; box.innerHTML = "";
+      sc.opts.forEach(o => { const b = document.createElement("button"); b.className = "tile big"; b.setAttribute("aria-label", o[1]);
+        b.innerHTML = '<span class="e">'+o[0]+'</span><span class="w">'+o[1]+'</span>';
+        b.addEventListener("click", () => { audio(); if(locked) return; locked = true; sndTap(); celebrate(b); big.textContent = "😊"; S.querySelector(".qText").textContent = "ありがとう！"; retrigger(big,"wig"); say(o[2], .82);
+          later(() => { if(current === id) next(); }, 3600); }); box.appendChild(b); });
+      clearTimeout(timer); timer = setTimeout(() => { if(current === id) say(sc.cap, .8); }, 300); }
+    starters[id] = () => { i = -1; next(); };
+  }
+
+  zukan("zukan","",[
+    {e:"🎸",n:"エレキギター",cap:"エレキギターは、おおきな おとが でる ギター。アンプに つなぐよ",snd:()=>strum(CH.Em,1)},
+    {e:"🔊",n:"アンプ",cap:"アンプは、ギターの おとを おおきく する はこだよ"},
+    {e:"🔺",n:"ピック",cap:"ピックで、げんを はじいて おとを だすよ"},
+    {e:"🥁",n:"ドラム",cap:"ドラムは、どんどん たたいて リズムを つくるよ",snd:()=>kick()},
+    {e:"🎤",n:"マイク",cap:"マイクで うたうと、こえが おおきく なるよ"},
+    {e:"🧑‍🎤",n:"バンド",cap:"ギター、ドラム、うた。みんなで いっしょに えんそうするよ"}
+  ],"ギターの なかまを さわってみよう","🎸");
+
+  /* ---------- ギターの おと ---------- */
+  const CH = {C:[130.81,164.81,196,261.63,329.63,392], G:[98,123.47,146.83,196,246.94,293.66], Em:[82.41,123.47,164.81,196,246.94,329.63]};
+  let chord = "C", distOn = false, kbuf = {}, ws = null, noiseBuf = null;
+  function ksBuf(f){ const a = audio(); const key = Math.round(f * 10); if(kbuf[key]) return kbuf[key];
+    const sr = a.sampleRate, N = Math.floor(sr * 2.2), p = Math.max(2, Math.round(sr / f)), d = new Float32Array(N);
+    for(let i = 0; i <= p; i++) d[i] = Math.random() * 2 - 1;
+    for(let i = p + 1; i < N; i++) d[i] = .5 * (d[i - p] + d[i - p - 1]) * .9988;
+    let mx = 0; for(let i = 0; i < N; i++) mx = Math.max(mx, Math.abs(d[i])); for(let i = 0; i < N; i++) d[i] /= (mx || 1);
+    const fade = Math.floor(sr * .15); for(let i = 0; i < fade; i++) d[N - 1 - i] *= i / fade;
+    const b = a.createBuffer(1, N, sr); b.copyToChannel(d, 0); kbuf[key] = b; return b; }
+  function getWS(){ const a = audio(); if(ws) return ws; const c = new Float32Array(1024); for(let i = 0; i < 1024; i++){ const x = i / 512 - 1; c[i] = Math.tanh(x * 7); }
+    const s = a.createWaveShaper(); s.curve = c; s.oversample = "2x"; const post = a.createGain(); post.gain.value = .28; s.connect(post); post.connect(a.destination); ws = s; return s; }
+  function pluck(f, vol){ const a = audio(); if(!a || !soundOn) return; const src = a.createBufferSource(); src.buffer = ksBuf(f); const g = a.createGain(); g.gain.value = (vol || 1) * (distOn ? 1.6 : .45);
+    src.connect(g); g.connect(distOn ? getWS() : a.destination); src.start(); }
+  function strum(notes, dir){ const arr = dir === -1 ? notes.slice().reverse() : notes; arr.forEach((f, i) => setTimeout(() => pluck(f, .8), i * 38)); }
+  function noiseHit(dur, vol, hp){ const a = audio(); if(!a || !soundOn) return; if(!noiseBuf){ noiseBuf = a.createBuffer(1, a.sampleRate, a.sampleRate); const d = noiseBuf.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const s = a.createBufferSource(); s.buffer = noiseBuf; const f = a.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hp; const g = a.createGain(), t = a.currentTime;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t + dur + .02); }
+  function kick(){ sweep(160, 45, .28, "sine", .6); }
+  function snare(){ noiseHit(.16, .45, 1200); tone(190, 0, .1, "triangle", .25); }
+  function hat(){ noiseHit(.04, .18, 6000); }
+
+  /* ---------- ひいてみよう ---------- */
+  const SH = [7, 6, 5, 4, 3, 2.5];
+  let strEls = [], lastY = null, down = false, lastHit = [];
+  function buildStrings(){ const st = $("#gStage"); st.innerHTML = ""; strEls = SH.map(h => { const d = document.createElement("div"); d.className = "str"; d.style.height = h + "px"; st.appendChild(d); return d; }); lastHit = SH.map(() => 0); }
+  function hit(i, vol){ pluck(CH[chord][i], vol || 1); strEls[i].animate([{transform:"scaleY(1)"},{transform:"translateY(-7px) scaleY(2.4)"},{transform:"translateY(6px) scaleY(1.7)"},{transform:"translateY(-3px) scaleY(1.3)"},{transform:"none"}], {duration: 650, easing: "ease-out"}); lastHit[i] = Date.now(); }
+  function centers(){ return strEls.map(e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }); }
+  function stageEvt(e, type){ const y = e.clientY, cs = centers();
+    if(type === "down"){ let bi = 0, bd = 1e9; cs.forEach((c, i) => { const d = Math.abs(c - y); if(d < bd){ bd = d; bi = i; } }); if(bd < 34) hit(bi); lastY = y; }
+    else if(lastY !== null){ cs.forEach((c, i) => { if((lastY - c) * (y - c) <= 0 && lastY !== y && Date.now() - lastHit[i] > 70) hit(i, .9); }); lastY = y; } }
+  const stage = $("#gStage");
+  stage.addEventListener("pointerdown", e => { audio(); down = true; try { stage.setPointerCapture(e.pointerId); } catch(_){} stageEvt(e, "down"); e.preventDefault(); });
+  stage.addEventListener("pointermove", e => { if(down) stageEvt(e, "move"); });
+  const up = () => { down = false; lastY = null; }; stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  function setChord(k){ chord = k; $("#gChords").querySelectorAll("button").forEach(b => b.classList.toggle("sel", b.dataset.k === k)); }
+  $("#gChords").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { audio(); setChord(b.dataset.k); strum(CH[chord]); }));
+  $("#gDist").addEventListener("click", () => { audio(); distOn = !distOn; $("#gDist").classList.toggle("on", distOn); $("#gDist").textContent = distOn ? "⚡ ギュイーン！ ON" : "⚡ ギュイーン OFF"; strum(CH[chord]); });
+  starters.play = () => { locked = false; buildStrings(); setChord(chord); $("#gMsg").textContent = "ゆびを すーっと すべらせて！";
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "play") say("ゆびを うえから したへ、すーっと すべらせて、ギターを ひこう", .8); }, 400); };
+
+  /* ---------- バンド ---------- */
+  let loopT = null, stp = 0, dn = 0, cn = 0;
+  const BT = [{e:"🎸",n:"ギター"},{e:"🥁",n:"ドラム"},{e:"🎹",n:"キーボード"},{e:"🎤",n:"マイク"}];
+  function stopLoop(){ clearInterval(loopT); loopT = null; stp = 0; $("#bGo").textContent = "▶ みんなで えんそう"; }
+  function bump(i){ const el = $("#bGrid").children[i]; if(el) retrigger(el, "wig"); }
+  starters.band = () => { locked = false; stopLoop(); $("#bMsg").textContent = "たたいて えんそう！"; const box = $("#bGrid"); box.innerHTML = "";
+    BT.forEach((t, i) => { const b = document.createElement("button"); b.className = "tile big"; b.setAttribute("aria-label", t.n); b.innerHTML = '<span class="e">'+t.e+'</span><span class="w">'+t.n+'</span>';
+      b.addEventListener("click", () => { audio(); sndTap();
+        if(i === 0){ const ks = ["C","G","Em"]; cn = (cn + 1) % 3; strum(CH[ks[cn]]); }
+        if(i === 1){ dn++; if(dn % 2) kick(); else snare(); }
+        if(i === 2){ const n = [262,294,330,392,440,523]; tone(n[rnd(n.length)], 0, .5, "triangle", .25); }
+        if(i === 3){ say(["イェーイ","ラララ","あー"][rnd(3)], 1.0); burst(innerWidth/2, innerHeight*.4, ["🎵","⭐"], 4); }
+        retrigger(b, "wig"); }); box.appendChild(b); }); };
+  $("#bGo").addEventListener("click", () => { audio(); if(loopT){ stopLoop(); return; } stp = 0; $("#bGo").textContent = "■ ストップ";
+    const seq = ["C","G","Em","C"];
+    loopT = setInterval(() => { if(current !== "band"){ stopLoop(); return; } const bar = Math.floor(stp / 8) % 4, s = stp % 8;
+      if(s === 0){ strum(CH[seq[bar]]); bump(0); } if(s % 4 === 0){ kick(); bump(1); } if(s === 2 || s === 6){ snare(); bump(1); } hat();
+      if(s === 0 || s === 4){ const n = [523,587,659,784]; tone(n[(stp / 4) % 4 | 0], 0, .3, "triangle", .12); bump(2); }
+      stp++; if(stp >= 32){ stopLoop(); celebrate($("#bGo")); } }, 280); });
+
+  story("tale","ライブの ひ",[
+    {e:"🎸",bg:"#2a2040",dark:true,cap:"きょうは ライブの ひ。ギターを もって、ステージへ"},
+    {e:"🔊",bg:"#2a2040",dark:true,cap:"アンプの スイッチを ぴっ。おとが でるよ"},
+    {e:"🥁",bg:"#2a2040",dark:true,cap:"ドラムが カウント。ワン、ツー、スリー"},
+    {e:"🎶",bg:"#fff1d6",cap:"ジャーン！ みんなで えんそう。たのしいね"},
+    {e:"👏",bg:"#ffe9f0",cap:"はくしゅ ぱちぱち。ありがとう。たのしかったね"}
+  ]);
+
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("gesturestart", e => e.preventDefault());
+})();
+
+  /* ポータルへ戻る：トップ画面で🏠を ながおし */
+  (function(){
+    var b = document.getElementById("homeBtn"), t = null, anim = null;
+    if(!b) return;
+    b.setAttribute("aria-label", "ホーム（トップでは ながおしで ポータルへ）");
+    var hint = document.createElement("div");
+    hint.setAttribute("aria-hidden", "true");
+    hint.style.cssText = "position:fixed;z-index:49;left:88px;top:calc(env(safe-area-inset-top) + 10px);height:64px;width:120px;display:none;flex-direction:column;justify-content:center;text-align:left;font:800 13px/1.35 'Hiragino Maru Gothic ProN','Yu Gothic',system-ui,sans-serif;color:#8a7760;pointer-events:none";
+    hint.innerHTML = '◀ ながおしで<br>　ポータルへ<div style="height:5px;border-radius:3px;background:#eadfc7;margin-top:3px;overflow:hidden"><i style="display:block;height:100%;width:100%;background:#43a047;transform-origin:left;transform:scaleX(0)"></i></div>';
+    document.body.appendChild(hint);
+    var bar = hint.querySelector("i");
+    function atTop(){ return b.classList.contains("hide"); }
+    function sync(){ hint.style.display = atTop() ? "flex" : "none"; }
+    new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:["class"]}); sync();
+    function clr(){ clearTimeout(t); t = null; b.style.transform = ""; if(anim){ anim.cancel(); anim = null; } bar.style.transform = "scaleX(0)"; }
+    b.addEventListener("pointerdown", function(){
+      if(!atTop()) return;
+      b.style.transform = "scale(.88)";
+      try{ anim = bar.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}], {duration:700, fill:"forwards", easing:"linear"}); }catch(e){}
+      t = setTimeout(function(){ t = null; location.href = "../../"; }, 700);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ b.addEventListener(ev, clr); });
+  })();
+
+/* プレイ回数：最初のタッチで1回と数える（3分以内の再訪は同じプレイ）。この端末の localStorage だけに保存 */
+  (function(){
+    var K = "kids-learning:plays", m = location.pathname.match(/apps\/([^\/]+)\//), id = m ? m[1] : null, done = false;
+    if(!id) return;
+    function count(){
+      if(done) return; done = true;
+      try{
+        var d = JSON.parse(localStorage.getItem(K) || "{}") || {}, r = d[id] || {n:0,last:0}, now = Date.now();
+        if(now - (r.last || 0) > 180000) r.n = (r.n || 0) + 1;
+        r.last = now; d[id] = r; localStorage.setItem(K, JSON.stringify(d));
+      }catch(e){}
+    }
+    document.addEventListener("pointerdown", count, {once:true, capture:true});
+  })();
+</script>
+</body>
+</html>
