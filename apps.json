@@ -207,6 +207,15 @@
     "category": "seikatsu"
   },
   {
+    "id": "youchien-asobi",
+    "title": "ぽんぽん ようちえん",
+    "emoji": "🎒",
+    "age": "2さい〜",
+    "description": "かばんの じゅんび、せんせい、おべんとう。ようちえんが たのしみに なる。",
+    "path": "apps/youchien-asobi/",
+    "category": "seikatsu"
+  },
+  {
     "id": "xmas-asobi",
     "title": "ぽんぽん クリスマス",
     "emoji": "🎄",
