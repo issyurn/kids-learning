@@ -108,6 +108,15 @@
     "category": "kotoba"
   },
   {
+    "id": "hiragana-nazori",
+    "title": "ぽんぽん ひらがなぞり",
+    "emoji": "✏️",
+    "age": "3さい〜",
+    "description": "ゆびで ひらがなを なぞろう。あ〜ん、ぜんぶ なぞれるよ。",
+    "path": "apps/hiragana-nazori/",
+    "category": "kotoba"
+  },
+  {
     "id": "ichinichi-asobi",
     "title": "ぽんぽん いちにち",
     "emoji": "🌞",
