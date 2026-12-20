@@ -468,6 +468,15 @@
     "category": "sekai"
   },
   {
+    "id": "hashi-asobi",
+    "title": "ぽんぽん はしを つくろう",
+    "emoji": "🌉",
+    "age": "3さい〜",
+    "description": "おれたら なおして、また ためす。じょうぶな はしを つくろう。",
+    "path": "apps/hashi-asobi/",
+    "category": "sekai"
+  },
+  {
     "id": "kuruma-asobi",
     "title": "ぶっぶー くるまあそび",
     "emoji": "🚒",
