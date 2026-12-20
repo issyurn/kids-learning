@@ -333,6 +333,15 @@
     "category": "ohanashi"
   },
   {
+    "id": "doushiyou-asobi",
+    "title": "ぽんぽん どうしよう",
+    "emoji": "🤔",
+    "age": "2さい〜",
+    "description": "おもいどおりに ならない とき、どうする？ いっしょに かんがえよう。",
+    "path": "apps/doushiyou-asobi/",
+    "category": "ohanashi"
+  },
+  {
     "id": "karada-asobi",
     "title": "ぽんぽん からだ",
     "emoji": "🧒",
