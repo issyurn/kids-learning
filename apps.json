@@ -459,6 +459,15 @@
     "category": "sekai"
   },
   {
+    "id": "kuruma-lab",
+    "title": "ぽんぽん くるまラボ",
+    "emoji": "🚗",
+    "age": "3さい〜",
+    "description": "どっちが とおくへ いく？ よそうして、ためして、ベストを さがそう。",
+    "path": "apps/kuruma-lab/",
+    "category": "sekai"
+  },
+  {
     "id": "kuruma-asobi",
     "title": "ぶっぶー くるまあそび",
     "emoji": "🚒",
