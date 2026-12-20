@@ -324,6 +324,15 @@
     "category": "ohanashi"
   },
   {
+    "id": "kyoryoku-asobi",
+    "title": "ぽんぽん みんなで",
+    "emoji": "🤝",
+    "age": "2さい〜",
+    "description": "ひとりじゃ うごかない。なかまを よんで、みんなで えいっ。",
+    "path": "apps/kyoryoku-asobi/",
+    "category": "ohanashi"
+  },
+  {
     "id": "karada-asobi",
     "title": "ぽんぽん からだ",
     "emoji": "🧒",
