@@ -450,6 +450,15 @@
     "category": "sekai"
   },
   {
+    "id": "hose-asobi",
+    "title": "ぽんぽん ホースで しょうか",
+    "emoji": "🚒",
+    "age": "3さい〜",
+    "description": "みずの つよさを ためして なおして、かじを けそう。",
+    "path": "apps/hose-asobi/",
+    "category": "sekai"
+  },
+  {
     "id": "kuruma-asobi",
     "title": "ぶっぶー くるまあそび",
     "emoji": "🚒",
