@@ -315,6 +315,15 @@
     "category": "ohanashi"
   },
   {
+    "id": "matemate-asobi",
+    "title": "ぽんぽん まてまて",
+    "emoji": "⏳",
+    "age": "2さい〜",
+    "description": "ケーキが やけるまで、めが でるまで。まつ ことを あそびで まなぼう。",
+    "path": "apps/matemate-asobi/",
+    "category": "ohanashi"
+  },
+  {
     "id": "karada-asobi",
     "title": "ぽんぽん からだ",
     "emoji": "🧒",
