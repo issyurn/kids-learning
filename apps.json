@@ -405,6 +405,15 @@
     "category": "sekai"
   },
   {
+    "id": "butsuri-jikken",
+    "title": "ぽんぽん ぶつりラボ",
+    "emoji": "🔬",
+    "age": "3さい〜",
+    "description": "かげ、せいでんき、みずの おと、シーソー。おうちで できる ぶつり。",
+    "path": "apps/butsuri-jikken/",
+    "category": "sekai"
+  },
+  {
     "id": "kuruma-asobi",
     "title": "ぶっぶー くるまあそび",
     "emoji": "🚒",
