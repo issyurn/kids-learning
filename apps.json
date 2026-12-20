@@ -369,15 +369,6 @@
     "category": "sekai"
   },
   {
-    "id": "kagaku-asobi",
-    "title": "ぽんぽん かがく",
-    "emoji": "🧊",
-    "age": "2歳〜",
-    "description": "こおり・みず・ゆげの へんしん、うく・しずむ、とける・とけない、あわあわ。みぢかな ふしぎで あそぼう。",
-    "path": "apps/kagaku-asobi/",
-    "category": "sekai"
-  },
-  {
     "id": "butsuri-asobi",
     "title": "ぽんぽん ぶつり",
     "emoji": "🧲",
@@ -402,6 +393,15 @@
     "age": "2さい〜",
     "description": "てんとうむし、ちょうちょ、かぶとむし。むしを さがそう。",
     "path": "apps/mushi-asobi/",
+    "category": "sekai"
+  },
+  {
+    "id": "kagaku-asobi",
+    "title": "ぽんぽん かがく",
+    "emoji": "🧪",
+    "age": "3さい〜",
+    "description": "いろが まざる、シュワシュワ、いろが かわる。おうちで できる かがく。",
+    "path": "apps/kagaku-asobi/",
     "category": "sekai"
   },
   {

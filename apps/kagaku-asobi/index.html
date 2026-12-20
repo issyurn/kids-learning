@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ぽんぽん かがく</title>
+<title>ぽんぽん かがくの おはなし</title>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CS2T3FSV39"></script>
 <script>
@@ -12,7 +12,7 @@
   gtag('js', new Date());
   gtag('config', 'G-CS2T3FSV39', {allow_google_signals:false, allow_ad_personalization_signals:false});
 </script>
-<meta name="claude:search" content="Gentle everyday science play app for toddlers in Japanese. Watch ice, water and steam change as you make it warm or cold, guess whether things float or sink in a tub, stir things in a cup to see what dissolves and what does not, and pop soap bubbles. Only safe familiar things from bath time and the kitchen, no chemicals. Bright rounded cartoon look with spoken voice. Also known as a toddler kagaku chemistry app.">
+<meta name="claude:search" content="Toddler home science experiments app in Japanese. Mix colored water, make fizzing bubbles with baking soda and lemon, change purple cabbage juice color, melt ice into water and steam, pop soap bubbles, plus a safety-first adult guide for real kitchen experiments. Also known as toddler kagaku jikken science.">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
@@ -21,7 +21,7 @@
     -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
     -webkit-tap-highlight-color:transparent;touch-action:manipulation}
   button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
-  .screen{position:absolute;inset:0;display:none;flex-direction:column;transition:background .6s;
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;
     padding:calc(env(safe-area-inset-top) + 84px) 14px calc(env(safe-area-inset-bottom) + 14px)}
   .screen.on{display:flex}
   #bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
@@ -37,48 +37,49 @@
   .menu button .ic{font-size:clamp(46px,14vw,80px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
   .menu button:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
   .qText{font-size:clamp(22px,6.4vw,32px);font-weight:900;text-align:center;color:#b5532a;line-height:1.35;min-height:2.4em;padding:2px 0 6px;display:flex;align-items:center;justify-content:center}
+  .qSub{font-size:clamp(18px,5.4vw,26px);font-weight:800;color:#3a9ad9;text-align:center;min-height:2.6em;line-height:1.35;padding:0 8px}
   .bit{position:fixed;z-index:60;pointer-events:none;font-size:34px;line-height:1}
   .wig{animation:wig .5s}
   @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg) scale(1.03)}}
-  @keyframes boing{0%{transform:scale(.3)}60%{transform:scale(1.15)}80%{transform:scale(.96)}100%{transform:scale(1)}}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  @keyframes swirl{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-  .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:0}
-  .btnRow{display:flex;gap:12px;justify-content:center}
-  .act{border:0;border-radius:32px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);font-weight:900;font-size:clamp(17px,5vw,26px);padding:16px 18px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.14);display:flex;align-items:center;gap:8px;min-height:68px}
-  .act:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
-  .act:disabled{opacity:.35;pointer-events:none}
-  .hid{display:none!important}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+  .tile{min-width:0;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;line-height:1;aspect-ratio:1}
+  .tile:active{transform:translateY(4px);box-shadow:0 2px 0 #e6d7b5}
+  .tile.used{opacity:.3;pointer-events:none}
+  .tile .e{font-size:min(14vw,56px)} .tile .w{font-size:clamp(12px,3.4vw,16px);font-weight:800;color:#8a7760}
+  .row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .field{flex:1;position:relative;min-height:0;overflow:hidden;border-radius:30px}
 
-  /* へんしん */
-  #wBig{font-size:min(56vw,250px);line-height:1.15;animation:bob 3s ease-in-out infinite}
-  #wName{font-size:clamp(36px,11vw,56px);font-weight:900}
-  #wFact{font-size:clamp(18px,5.4vw,26px);font-weight:800;color:#3a9ad9;text-align:center;min-height:2.6em;line-height:1.35;padding:0 8px}
-  #wSteps{display:flex;gap:10px;font-size:clamp(28px,8vw,40px);align-items:center}
-  #wSteps span{opacity:.3;transition:opacity .3s,transform .3s} #wSteps span.now{opacity:1;transform:scale(1.35)}
-
-  /* うく・しずむ */
-  #fItem{font-size:min(30vw,130px);line-height:1;min-height:min(30vw,130px)}
-  #tub{position:relative;width:min(80vw,340px);height:min(52vw,220px);border-radius:0 0 46px 46px;background:#bfe8ff;border:6px solid #8fd0f5;border-top:0;overflow:hidden;box-shadow:0 6px 0 #a8d8f0}
-  #tubWater{position:absolute;left:0;right:0;bottom:0;top:34%;background:linear-gradient(#9fd8ff,#6cbdf2)}
-  #tubItem{position:absolute;left:50%;top:-20%;font-size:min(20vw,84px);line-height:1;transform:translateX(-50%);opacity:0}
-  #fOpts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-  /* とける */
-  #cup{position:relative;width:min(50vw,200px);height:min(56vw,230px);border-radius:0 0 40px 40px;background:rgba(191,232,255,.6);border:6px solid #8fd0f5;border-top:0;overflow:hidden}
-  #cupIn{position:absolute;left:0;right:0;bottom:0;top:30%;background:#aee0ff}
-  #cupItem{position:absolute;left:50%;top:10%;font-size:min(22vw,92px);line-height:1;transform:translateX(-50%);opacity:0}
-  #cItems{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  #cItems .tile{border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 #e6d7b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;line-height:1;aspect-ratio:1}
-  #cItems .tile:active{transform:translateY(4px)}
-  #cItems .tile.used{opacity:.3;pointer-events:none}
-  #cItems .tile .e{font-size:min(14vw,56px)} #cItems .tile .w{font-size:clamp(12px,3.4vw,16px);font-weight:800;color:#8a7760}
-  #cMsg2{font-size:clamp(20px,6vw,28px);font-weight:900;color:#3a9ad9;text-align:center;min-height:2.7em;line-height:1.35;padding:0 8px}
-
-  /* あわ */
-  #bField{flex:1;position:relative;min-height:0;overflow:hidden;border-radius:30px;background:linear-gradient(#e6f6ff,#cfeeff)}
-  .bub{position:absolute;border:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(190,230,255,.55) 60%,rgba(150,210,250,.5));border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7);padding:0}
-  #bCount{position:absolute;right:10px;top:8px;font-size:clamp(22px,6.5vw,32px);font-weight:900;color:#3a9ad9;background:#fff;border-radius:99px;padding:4px 16px;box-shadow:0 3px 0 #bfe0f5}
+  .field{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;transition:background .8s;background:linear-gradient(#e8efff,#fff6dd);position:relative}
+  .bigEm{font-size:min(44vw,180px);line-height:1.2}
+  .cap{font-size:clamp(18px,5.2vw,24px);font-weight:800;color:#3a5a9e;text-align:center;line-height:1.5;padding:0 12px;min-height:3.2em}
+  .field.dark .cap{color:#fff}
+  .dots{display:flex;gap:8px;justify-content:center;padding:6px 0 10px}
+  .dots i{width:12px;height:12px;border-radius:50%;background:#c9d4f5;opacity:.5}
+  .dots i.on{background:#f2a020;opacity:1}
+  .btnNext{border:0;border-radius:28px;background:#3a5a9e;color:#fff;font-weight:900;font-size:clamp(22px,6.5vw,30px);padding:18px;box-shadow:0 6px 0 #284277}
+  .btnNext:active{transform:translateY(5px);box-shadow:0 1px 0 #284277}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .tile.big{aspect-ratio:auto;min-height:min(28vw,108px)}
+  .tile.big .e{font-size:min(13vw,52px)}
+  .tile.big .w{font-size:clamp(13px,3.9vw,18px);text-align:center;line-height:1.2}
+  .tile .w{text-align:center;line-height:1.2}
+  #noteLink{margin-top:12px;border:0;border-radius:20px;background:#fff;color:#8a7760;font-weight:800;font-size:15px;padding:10px;box-shadow:0 4px 0 #e6d7b5}
+  #noteBody{overflow:auto;background:#fff;border-radius:22px;padding:16px;line-height:1.8;font-size:15px;flex:1;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text}
+  #noteBody h2{margin:0 0 8px;font-size:18px}
+  #noteBody p{margin:0 0 10px}
+  .glass{width:46%;max-width:200px;aspect-ratio:.85;border:6px solid #cfd8e3;border-top:none;border-radius:0 0 30% 30%;position:relative;overflow:hidden;background:#fff}
+  .water{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .6s,background .6s;background:#cfe8ff}
+  .fz{position:absolute;pointer-events:none;line-height:1}
+  .bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0,rgba(255,255,255,.2) 25%,rgba(120,200,255,.25) 60%,rgba(255,150,230,.35));border:2px solid rgba(255,255,255,.8);box-shadow:inset 0 0 10px rgba(255,255,255,.7)}
+  #sBtns,#kBtns,#iCups{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .guide{flex:1;overflow:auto;background:#fff;border-radius:20px;padding:12px 14px;font-size:14px;line-height:1.7;color:#5a4a3a;-webkit-overflow-scrolling:touch}
+  .guide ul{padding-left:1.2em;margin:4px 0 10px}
+  .guide details{border-top:2px solid #f0e2c4;padding:6px 0}
+  .guide summary{font-weight:900;font-size:16px;color:#c0502c}
+  .guide p{margin:6px 0}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -92,37 +93,31 @@
 <section id="home" class="screen on">
   <h1>ぽんぽん かがく</h1>
   <div class="menu">
-    <button data-go="water" style="background:#3a9ad9"><span class="ic">🧊</span>みずの へんしん</button>
-    <button data-go="float" style="background:#43a047"><span class="ic">🦆</span>うく・しずむ</button>
-    <button data-go="melt" style="background:#f59e0b"><span class="ic">🥄</span>とける？</button>
-    <button data-go="bubble" style="background:#8e5bd6"><span class="ic">🫧</span>あわあわ</button>
+    <button data-go="iro" style="background:#e8452c"><span class="ic">🌈</span>いろみず</button>
+    <button data-go="shuwa" style="background:#43a047"><span class="ic">🫧</span>シュワシュワ</button>
+    <button data-go="mura" style="background:#8e5bd6"><span class="ic">🍇</span>むらさきの まほう</button>
+    <button data-go="mizu" style="background:#3a9ad9"><span class="ic">🧊</span>こおり・ゆげ</button>
+    <button data-go="shabon" style="background:#e0a020"><span class="ic">🧼</span>しゃぼんだま</button>
+    <button data-go="ouchi" style="background:#2e8a5a"><span class="ic">👨‍👩‍👧</span>おうちで じっさい</button>
   </div>
+  <button id="noteLink" data-go="note">おとなの ひとへ</button>
 </section>
 
-<section id="water" class="screen">
-  <div id="wSteps"><span>🧊</span><span>💧</span><span>♨️</span></div>
-  <div class="stage">
-    <div id="wBig"></div><div id="wName"></div><div id="wFact"></div>
-  </div>
-  <div class="btnRow"><button class="act" id="wCold" style="background:#3a9ad9">❄️ つめたく</button><button class="act" id="wHot" style="background:#e8452c">☀️ あたたかく</button></div>
-</section>
-
-<section id="float" class="screen">
-  <div class="qText" id="fMsg"></div>
-  <div class="stage"><div id="fItem"></div><div id="tub"><div id="tubWater"></div><div id="tubItem"></div></div></div>
-  <div id="fOpts"><button class="act" id="fUp" style="background:#43a047;justify-content:center">🛟 うく</button><button class="act" id="fDown" style="background:#3a9ad9;justify-content:center">⬇️ しずむ</button></div>
-</section>
-
-<section id="melt" class="screen">
-  <div class="qText" id="cMsg"></div>
-  <div class="stage"><div id="cup"><div id="cupIn"></div><div id="cupItem"></div></div><div id="cMsg2"></div><button class="act hid" id="stirBtn" style="background:#f59e0b">🥄 かきまぜる</button></div>
-  <div id="cItems"></div>
-</section>
-
-<section id="bubble" class="screen">
-  <div class="qText" id="bMsg"></div>
-  <div id="bField"><div id="bCount"></div></div>
-</section>
+<section id="iro" class="screen"><div class="qText" id="iMsg"></div><div class="field"><div class="glass"><div class="water" id="iWater"></div></div></div><div class="row3" id="iCups"></div><button class="btnNext" id="iClr">🗑️ もういちど</button></section>
+<section id="shuwa" class="screen"><div class="qText" id="sMsg"></div><div class="field" id="sField" style="position:relative;overflow:hidden"><div class="bigEm" id="sBig">🥣</div></div><div class="row3" id="sBtns"></div></section>
+<section id="mura" class="screen"><div class="qText" id="kMsg"></div><div class="field"><div class="glass"><div class="water" id="kWater"></div></div></div><div class="row3" id="kBtns"></div></section>
+<section id="mizu" class="screen"><div class="qText" id="wMsg"></div><div class="field"><div class="bigEm" id="wBig">💧</div><div class="cap" id="wCap"></div></div><div class="row3"><button class="tile" id="wCold" aria-label="つめたく"><span class="e">❄️</span><span class="w">つめたく</span></button><button class="tile" id="wHot" aria-label="あたたかく"><span class="e">♨️</span><span class="w">あたたかく</span></button></div></section>
+<section id="shabon" class="screen"><div class="qText">しゃぼんだまを ぱちん！</div><div class="field" id="bField" style="position:relative;overflow:hidden;touch-action:manipulation;background:linear-gradient(#d8f0ff,#f4fbff)"></div></section>
+<section id="ouchi" class="screen"><div class="qText">おうちで じっさい</div><div class="guide">
+<p><b>🚨 やくそく（かならず）</b></p>
+<ul><li>かならず おとなが そばで みまもる</li><li>くちに いれない。めに はいったら みずで よく あらう</li><li><b>せんざい・ひょうはくざい・えんそけいの もの（トイレ用など）は つかわない。「まぜるな危険」の ものを まぜない。とくに、さん（す・クエン酸）と えんそけいの ものは、ぜったいに まぜない</b></li><li>ようきを ふたで ぴったり とじない（あわで やぶれる ことが あります）</li><li>トレーを しき、よごれて よい ふくで。おわったら てを あらう</li></ul>
+<details><summary>🌈 いろみず</summary><p>【ようい】とうめいな コップ 3つ、みず、しょくようしきそ（食紅など）あか・あお・きいろ、スプーン<br>【やりかた】みずに いろを とかして、まぜあわせる。あか＋あお＝むらさき、あお＋きいろ＝みどり、あか＋きいろ＝オレンジ。<br>【ポイント】しきそは ふくに つくと おちにくい。のまない。</p></details>
+<details><summary>🫧 シュワシュワ</summary><p>【ようい】じゅうそう（食用・ベーキングソーダ）、す または レモンじる、トレー、スプーン<br>【やりかた】トレーの うえで、じゅうそうを こさじ1ほど おき、すを すこしずつ かける。<br>【ポイント】あわは にさんかたんそ。たべない。めに はいらないよう ちゅうい。</p></details>
+<details><summary>🍇 むらさきキャベツの まほう</summary><p>【ようい】むらさきキャベツ、おゆ（おとなが あつかう）、コップ、レモンじる、じゅうそうの みず<br>【やりかた】キャベツを きざみ、おゆで にだして、さましたものを コップに とる。レモンじるを たすと ピンクに、じゅうそうみずを たすと あおみどりに かわる。<br>【ポイント】あつい おゆは おとなだけ。じっけんの えきは のまない。</p></details>
+<details><summary>🧊 こおり・みず・ゆげ</summary><p>【ようい】せいひょうき、みず、れいとうこ、ぬるま湯<br>【やりかた】みずを こおらせて、でてきた こおりを さわる。とけていく ようすを みる。<br>【ポイント】ゆげは やけどに ちゅうい。おとなが おゆを あつかう。</p></details>
+<details><summary>🧼 しゃぼんだま</summary><p>【ようい】しはんの しゃぼんだまえき（あんしん）<br>【ポイント】じさくは、しょっきようせんざいを つかい、くちに いれない。のみこまない よう ちゅうい。</p></details>
+</div></section>
+<section id="note" class="screen"><div id="noteBody"><h2>おとなの ひとへ（かがく じっけんについて）</h2><p>「いろがまざる」「あわが出る」「色が変わる」「形が変わる」など、身近な不思議を、画面の中で安全に体験する入口です。</p><p>実際に試すときの材料と手順は、メニューの「おうちで じっさい」にまとめています。必ず大人が付き添ってください。洗剤・漂白剤・塩素系の製品や、酸性のもの（酢・クエン酸）との組み合わせ（「まぜるな危険」）は、絶対に行わないでください。</p><p>小さなお子さんは、実験の材料を口に入れてしまうことがあります。食用の材料でも、実験で使った液は、飲まない・食べないようにしてください。</p><p>むらさきキャベツの色の変化は、酸性（レモン汁）でピンク、塩基性（重曹水）で青〜緑になる、色素の性質によるものです。年齢が上がったら、「なぜ？」を一緒に考えるきっかけにもどうぞ。</p></div></section>
 
 <script>
 (function(){
@@ -152,21 +147,12 @@
     g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.2,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.05);
   }
-  function noise(dur, f0, f1, vol){
-    const a = audio(); if(!a || !soundOn) return;
-    const len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
-    for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
-    const src = a.createBufferSource(); src.buffer = buf; const f = a.createBiquadFilter(); f.type = "lowpass"; const t = a.currentTime;
-    f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur);
-    const g = a.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.15,t+dur*.2); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    src.connect(f); f.connect(g); g.connect(a.destination); src.start(t);
-  }
   function sndTap(){ tone(660,0,.12,"sine",.16); tone(880,.07,.15,"sine",.12); }
   function sndCheer(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,"sine",.18)); }
-  function sndSplash(){ noise(.5, 3000, 500, .16); sweep(500,200,.25,"sine",.12); }
-  function sndDrip(){ sweep(1100,500,.12,"sine",.14); }
-  function sndPop(){ sweep(900,300,.08,"square",.1); }
-  function sndIce(){ tone(1800,0,.06,"square",.06); tone(2400,.08,.05,"square",.05); }
+  function sndRoll(){ for(let i=0;i<8;i++) tone(200+(i%2)*40, i*.1, .09, "triangle", .08); }
+  function sndThud(){ sweep(220,70,.15,"sine",.25); }
+  function sndBounce(){ sweep(500,220,.1,"sine",.2); }
+  function sndClick(){ tone(1400,0,.05,"square",.08); tone(900,.04,.07,"square",.07); }
   let jaVoice = null;
   function pickVoice(){
     if(!("speechSynthesis" in window)) return;
@@ -206,8 +192,8 @@
   let current = "home", timer = null, locked = true; const starters = {};
   function show(name){
     try{ speechSynthesis.cancel(); }catch(e){}
-    clearTimeout(timer); locked = true; clearInterval(bubTimer);
-    document.querySelectorAll(".screen").forEach(s => { s.classList.toggle("on", s.id === name); s.style.background = ""; });
+    clearTimeout(timer); locked = true;
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
     $("#homeBtn").classList.toggle("hide", name === "home");
     current = name; if(starters[name]) starters[name]();
   }
@@ -219,121 +205,92 @@
   });
   function later(fn, ms){ clearTimeout(timer); timer = setTimeout(fn, ms || 2500); }
 
-  /* ---------- みずの へんしん ---------- */
-  const WS = [
-    {e:"🧊",n:"こおり",bg:"#e3f4ff",col:"#3a9ad9",f:"こおりは つめたくて、かたいよ",up:"みずが こおって、こおりに なったよ"},
-    {e:"💧",n:"みず",bg:"#d4ecff",col:"#2f8fe0",f:"みずは さらさら、ながれるよ",up:""},
-    {e:"♨️",n:"ゆげ",bg:"#f3f3f3",col:"#8a7760",f:"ゆげは ふわふわ。あつい みずが ゆげに なるよ",up:""}
-  ];
-  let ws = 1;
-  starters.water = () => { ws = 1; locked = false; renderW(true); };
-  function renderW(first, msg){
-    const s = WS[ws]; $("#water").style.background = s.bg;
-    $("#wBig").textContent = s.e; retrigger($("#wBig"),"wig"); $("#wName").textContent = s.n; $("#wName").style.color = s.col; $("#wFact").textContent = msg || s.f;
-    document.querySelectorAll("#wSteps span").forEach((x,i) => x.classList.toggle("now", i === ws));
-    $("#wCold").disabled = ws === 0; $("#wHot").disabled = ws === 2;
-    if(first){ clearTimeout(timer); timer = setTimeout(() => { if(current === "water") say("みずは、つめたくすると こおりに、あたたかくすると ゆげに なるよ。ボタンを タッチしてね", .8); }, 400); }
-  }
-  function changeW(dir){
-    audio(); const n = ws + dir; if(n < 0 || n > 2) return; ws = n; sndTap();
-    let msg, v;
-    if(dir > 0 && ws === 1){ msg = "こおりが とけて、みずに なったよ"; sndDrip(); v = msg; }
-    else if(dir > 0 && ws === 2){ msg = "みずが あつくなって、ゆげに なったよ"; noise(.7, 5000, 1500, .1); v = msg + "。ゆげは あついから きをつけてね"; }
-    else if(dir < 0 && ws === 1){ msg = "ゆげが ひえて、みずに もどったよ"; sndDrip(); v = msg; }
-    else { msg = "みずが つめたく なって、こおりに なったよ"; sndIce(); v = msg; }
-    renderW(false, msg); say(v + "。" + WS[ws].n, .8);
-  }
-  $("#wHot").addEventListener("click", () => changeW(1));
-  $("#wCold").addEventListener("click", () => changeW(-1));
 
-  /* ---------- うく・しずむ ---------- */
-  const FS = [
-    {e:"🦆",n:"あひる",f:true},{e:"🍎",n:"りんご",f:true},{e:"🪵",n:"き",f:true},{e:"🍃",n:"はっぱ",f:true},{e:"⚽",n:"ボール",f:true},{e:"🍊",n:"みかん",f:true},
-    {e:"🪨",n:"いし",f:false},{e:"🔑",n:"かぎ",f:false},{e:"🪙",n:"コイン",f:false},{e:"🔩",n:"ねじ",f:false},{e:"🥄",n:"スプーン",f:false}
-  ];
-  let fi = null, fPrompt = "";
-  starters.float = () => newFloat();
-  function newFloat(){
-    locked = false; fi = FS[rnd(FS.length)]; $("#fItem").textContent = fi.e; $("#fItem").style.opacity = 1;
-    const ti = $("#tubItem"); ti.style.opacity = 0; ti.getAnimations().forEach(a => a.cancel());
-    fPrompt = fi.n + "は、うくかな？ しずむかな？"; $("#fMsg").textContent = fPrompt; $("#fUp").disabled = false; $("#fDown").disabled = false;
-    clearTimeout(timer); timer = setTimeout(() => { if(current === "float") say(fPrompt, .8); }, 400);
+  function celebrate(el){ sndCheer(); const [x,y] = centerOf(el); burst(x,y,["⭐","✨","🌟","💛"],8); }
+  function zukan(id, msg, items, intro, start){
+    starters[id] = () => { const S = $("#"+id); locked = false; const big = S.querySelector(".bigEm"), cap = S.querySelector(".cap"), box = S.querySelector(".row3");
+      S.querySelector(".qText").textContent = "さわってみよう"; big.textContent = start; cap.textContent = ""; box.innerHTML = "";
+      items.forEach(z => { const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", z.n);
+        b.innerHTML = '<span class="e">'+z.e+'</span><span class="w">'+z.n+'</span>';
+        b.addEventListener("click", () => { audio(); sndTap(); if(z.snd) z.snd(); big.textContent = z.e; retrigger(big,"wig"); S.querySelector(".qText").textContent = z.n; cap.textContent = z.cap; say(z.say || z.cap, .82); }); box.appendChild(b); });
+      clearTimeout(timer); timer = setTimeout(() => { if(current === id) say(intro, .8); }, 400); };
   }
-  function guess(up){
-    audio(); if(locked) return; locked = true; sndTap(); $("#fUp").disabled = true; $("#fDown").disabled = true;
-    const ti = $("#tubItem"), tub = $("#tub"), h = tub.clientHeight; ti.textContent = fi.e; $("#fItem").style.opacity = 0;
-    ti.style.opacity = 1; ti.getAnimations().forEach(a => a.cancel());
-    const surface = h*.34 - 40, bottom = h - 100;
-    const drop = ti.animate([{top:"-25%"},{top:surface+"px"}],{duration:450,easing:"ease-in",fill:"forwards"});
-    drop.onfinish = () => {
-      sndSplash();
-      if(fi.f){ ti.animate([{top:surface+"px"},{top:(surface+14)+"px"},{top:(surface-4)+"px"},{top:surface+"px"}],{duration:1400,iterations:3,easing:"ease-in-out"}); }
-      else { ti.animate([{top:surface+"px"},{top:bottom+"px"}],{duration:900,easing:"ease-in",fill:"forwards"}); }
-      setTimeout(() => { if(current !== "float") return;
-        const ok = up === fi.f, res = fi.f ? fi.n + "は、うくよ。ぷかぷか" : fi.n + "は、しずむよ。ぶくぶく";
-        if(ok){ sndCheer(); const [x,y] = centerOf(tub); burst(x,y,["⭐","✨","💖"],8); $("#fMsg").textContent = "せいかい！"; say("せいかい！ " + res, .82); }
-        else { $("#fMsg").textContent = fi.f ? "ほんとうは うくよ" : "ほんとうは しずむよ"; say("そうなんだ。ほんとうは、" + res + "。おもしろいね", .82); }
-        later(newFloat, 4200); }, 1300);
-    };
+  function story(id, title, scenes){
+    let i = 0;
+    function show1(){ const S = $("#"+id), s = scenes[i], f = S.querySelector(".field"), big = S.querySelector(".bigEm");
+      f.style.background = s.bg || ""; f.classList.toggle("dark", !!s.dark); big.textContent = s.e; retrigger(big,"wig"); S.querySelector(".cap").textContent = s.cap; S.querySelector(".qText").textContent = title;
+      S.querySelectorAll(".dots i").forEach((d,k) => d.classList.toggle("on", k === i)); S.querySelector(".btnNext").textContent = i === scenes.length - 1 ? "もういちど ↻" : "つぎへ ▶";
+      if(i === scenes.length - 1) sndCheer(); clearTimeout(timer); timer = setTimeout(() => { if(current === id) say(s.say || s.cap, .8); }, 300); }
+    starters[id] = () => { i = 0; $("#"+id+" .dots").innerHTML = scenes.map(() => "<i></i>").join(""); show1(); };
+    $("#"+id+" .btnNext").addEventListener("click", () => { audio(); sndTap(); i = (i + 1) % scenes.length; show1(); });
   }
-  $("#fUp").addEventListener("click", () => guess(true));
-  $("#fDown").addEventListener("click", () => guess(false));
+  function choice(id, scenes){
+    let i = -1;
+    function next(){ locked = false; i = (i + 1) % scenes.length; const S = $("#"+id), sc = scenes[i], big = S.querySelector(".bigEm"), box = S.querySelector(".row3");
+      big.textContent = sc.e; S.querySelector(".qText").textContent = sc.cap; box.innerHTML = "";
+      sc.opts.forEach(o => { const b = document.createElement("button"); b.className = "tile big"; b.setAttribute("aria-label", o[1]);
+        b.innerHTML = '<span class="e">'+o[0]+'</span><span class="w">'+o[1]+'</span>';
+        b.addEventListener("click", () => { audio(); if(locked) return; locked = true; sndTap(); celebrate(b); big.textContent = "😊"; S.querySelector(".qText").textContent = "ありがとう！"; retrigger(big,"wig"); say(o[2], .82);
+          later(() => { if(current === id) next(); }, 3600); }); box.appendChild(b); });
+      clearTimeout(timer); timer = setTimeout(() => { if(current === id) say(sc.cap, .8); }, 300); }
+    starters[id] = () => { i = -1; next(); };
+  }
 
-  /* ---------- とける？ ---------- */
-  const MS = [
-    {e:"🧂",n:"しお",m:"melt",say:"しおは みずに とけて、みえなく なったよ。ちょっと しょっぱいよ"},
-    {e:"🟫",n:"すな",m:"stay",say:"すなは とけないよ。そこに たまったね"},
-    {e:"🪨",n:"いし",m:"stay",say:"いしは とけないよ。そこに しずんだね"},
-    {e:"🧊",n:"こおり",m:"ice",say:"こおりは とけて、みずに なったよ"}
-  ];
-  let mp = null, stirs = 0;
-  starters.melt = () => { mp = null; stirs = 0; locked = false; resetCup(); $("#cMsg").textContent = "なにを みずに いれる？"; $("#cMsg2").textContent = "";
-    $("#stirBtn").classList.add("hid"); const box = $("#cItems"); box.innerHTML = "";
-    MS.forEach(m => { const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", m.n);
-      b.innerHTML = '<span class="e">'+m.e+'</span><span class="w">'+m.n+'</span>'; b.addEventListener("click", () => putIn(m, b)); box.appendChild(b); });
-    clearTimeout(timer); timer = setTimeout(() => { if(current === "melt") say("なにを みずに いれる？ かきまぜると どうなるかな", .8); }, 400); };
-  function resetCup(){ const ci = $("#cupItem"); ci.getAnimations().forEach(a => a.cancel()); ci.style.opacity = 0; ci.style.top = "10%"; $("#cupIn").style.background = "#aee0ff"; $("#cup").style.animation = ""; }
-  function putIn(m, b){
-    audio(); if(locked || mp) return; mp = m; stirs = 0; b.classList.add("used"); sndTap();
-    const ci = $("#cupItem"); ci.textContent = m.e; ci.style.opacity = 1; ci.style.top = "-30%";
-    const a = ci.animate([{top:"-30%"},{top:"22%"}],{duration:450,easing:"ease-in",fill:"forwards"}); a.onfinish = () => { sndSplash(); $("#cMsg2").textContent = "スプーンで かきまぜてみよう"; $("#stirBtn").classList.remove("hid"); say(m.n + "を いれたよ。かきまぜてみよう", .8); };
-    $("#cMsg").textContent = m.n + "を いれたよ";
-  }
-  $("#stirBtn").addEventListener("click", () => {
-    audio(); if(!mp || locked) return; stirs++; sndDrip(); retrigger($("#cup"),"wig");
-    const ci = $("#cupItem");
-    if(stirs < 3){ $("#cMsg2").textContent = "ぐるぐる…" + "🌀".repeat(stirs); say("ぐるぐる", 1); return; }
-    locked = true; $("#stirBtn").classList.add("hid"); const m = mp; sndCheer();
-    if(m.m === "melt"){ ci.animate([{opacity:1},{opacity:0}],{duration:1200,fill:"forwards"}); $("#cMsg2").textContent = "とけたよ！ みえなく なった"; }
-    else if(m.m === "ice"){ ci.animate([{opacity:1,transform:"translateX(-50%) scale(1)"},{opacity:0,transform:"translateX(-50%) scale(.2)"}],{duration:1400,fill:"forwards"}); $("#cMsg2").textContent = "こおりは とけて みずに なったよ"; }
-    else { ci.animate([{top:"22%"},{top:"62%"}],{duration:900,easing:"ease-in",fill:"forwards"}); $("#cMsg2").textContent = "とけないよ。そこに たまったね"; }
-    const [x,y] = centerOf($("#cup")); burst(x,y,["✨","💧"],6); say(m.say, .82);
-    later(() => { if(current === "melt") starters.melt(); }, 4800);
-  });
+  /* ---------- いろみず ---------- */
+  const DYE = {r:["#e8452c","あか"], b:["#3a7bd9","あお"], y:["#f2c230","きいろ"]};
+  const MIX = {r:["#e8452c","あかい みず"],b:["#3a7bd9","あおい みず"],y:["#f2c230","きいろい みず"],rb:["#8e5bd6","むらさき"],by:["#2fa05a","みどり"],ry:["#f08a24","オレンジ"],rby:["#7a5a3a","ちゃいろ"]};
+  let got = [], lvl = 0;
+  function iroReset(){ got = []; lvl = 0; const w = $("#iWater"); w.style.height = "0%"; $("#iMsg").textContent = "いろを タッチして、コップに いれよう"; }
+  starters.iro = () => { locked = false; iroReset(); const box = $("#iCups"); box.innerHTML = "";
+    Object.keys(DYE).forEach(k => { const b = document.createElement("button"); b.className = "tile"; b.style.background = DYE[k][0]; b.setAttribute("aria-label", DYE[k][1]); b.innerHTML = '<span class="e">💧</span><span class="w" style="color:#fff">' + DYE[k][1] + '</span>';
+      b.addEventListener("click", () => { audio(); sndTap(); if(lvl >= .85 && got.includes(k)) return; if(!got.includes(k)) got.push(k); lvl = Math.min(.85, lvl + .28);
+        const key = "rby".split("").filter(c => got.includes(c)).join(""); const m = MIX[key]; const w = $("#iWater"); w.style.height = (lvl * 100) + "%"; w.style.background = m[0];
+        tone(500 + got.length * 120, 0, .25, "sine", .15); tone(700 + got.length * 120, .1, .2, "sine", .1);
+        if(got.length > 1){ $("#iMsg").textContent = m[1] + " に なった！"; say(m[1] + " に なったよ", .9); burst(innerWidth / 2, innerHeight * .4, ["✨","💧"], 5); }
+        else { $("#iMsg").textContent = m[1]; say(m[1], .9); } }); box.appendChild(b); });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "iro") say("いろを えらんで、コップに いれてみよう。まざると、あたらしい いろに なるよ", .8); }, 400); };
+  $("#iClr").addEventListener("click", () => { audio(); sndTap(); iroReset(); });
 
-  /* ---------- あわあわ ---------- */
-  let bubTimer = null, popped = 0; const BGOAL = 10;
-  starters.bubble = () => {
-    popped = 0; locked = false; $("#bMsg").textContent = "あわを タッチして ぱちん！"; updB();
-    document.querySelectorAll("#bField .bub").forEach(x => x.remove());
-    for(let i=0;i<4;i++) spawnB(true);
-    clearInterval(bubTimer); bubTimer = setInterval(() => { if(current === "bubble" && !locked && document.querySelectorAll("#bField .bub").length < 6) spawnB(false); }, 900);
-    later(() => { if(current === "bubble") say("あわあわ。せっけんと みずと くうきで できるよ。タッチして ぱちん", .8); }, 400);
-  };
-  function updB(){ $("#bCount").textContent = "🫧 " + popped + " / " + BGOAL; }
-  function spawnB(init){
-    const f = $("#bField"); if(!f) return; const w = f.clientWidth, h = f.clientHeight, size = 64 + Math.random()*54;
-    const b = document.createElement("button"); b.className = "bub"; b.setAttribute("aria-label", "あわ");
-    b.style.width = b.style.height = size + "px"; b.style.left = (Math.random()*(w - size)) + "px";
-    const dur = 7000 + Math.random()*4000, startY = init ? Math.random()*(h - size) : h;
-    b.style.top = startY + "px";
-    const anim = b.animate([{transform:"translate(0,0)"},{transform:`translate(${(Math.random()-.5)*60}px,${-(startY + size)}px)`}],{duration: dur*(startY+size)/(h+size), easing:"linear", fill:"forwards"});
-    anim.onfinish = () => b.remove();
-    b.addEventListener("click", () => { audio(); if(locked) return; locked = false; anim.cancel(); const [x,y] = centerOf(b); b.remove(); sndPop(); burst(x,y,["💧","✨","🫧"],5); popped++; updB(); say("ぱちん", 1.1);
-      if(popped >= BGOAL){ locked = true; sndCheer(); $("#bMsg").textContent = "いっぱい われたね！"; say("いっぱい われたね！ あわあわ、たのしいね", .85); burst(innerWidth/2, innerHeight*.4, ["🫧","✨","⭐"],12);
-        later(() => { if(current === "bubble") starters.bubble(); }, 4200); } });
-    f.appendChild(b);
-  }
+  /* ---------- シュワシュワ ---------- */
+  let sg = [false, false], fizzBusy = false;
+  function sReset(){ sg = [false, false]; fizzBusy = false; $("#sBig").textContent = "🥣"; $("#sMsg").textContent = "なにを いれる？"; }
+  function fizz(){ fizzBusy = true; const f = $("#sField"), r = f.getBoundingClientRect();
+    for(let i = 0; i < 26; i++){ setTimeout(() => { if(current !== "shuwa") return; const s = document.createElement("span"); s.className = "fz"; s.textContent = "🫧"; s.style.left = (10 + Math.random() * 80) + "%"; s.style.bottom = "20%"; s.style.fontSize = (18 + rnd(26)) + "px"; f.appendChild(s);
+      const a = s.animate([{transform:"translateY(0)",opacity:1},{transform:"translateY(" + (-(r.height * .6) - rnd(60)) + "px)",opacity:0}], {duration: 1400 + rnd(1200), easing:"ease-out"}); a.onfinish = () => s.remove(); }, i * 90); }
+    for(let i = 0; i < 16; i++) setTimeout(() => tone(1500 + rnd(3500), 0, .05, "sine", .04), i * 130);
+    retrigger($("#sBig"), "wig"); $("#sMsg").textContent = "シュワシュワ〜！"; say("シュワシュワ。あわが でたよ", .9);
+    later(() => { if(current === "shuwa") sReset(); }, 5200); }
+  starters.shuwa = () => { locked = false; sReset(); $("#sField").querySelectorAll(".fz").forEach(x => x.remove()); const box = $("#sBtns"); box.innerHTML = "";
+    [["🧂","じゅうそう",0],["🍋","レモン",1],["🔄","もういちど",2]].forEach(([e, n, k]) => { const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", n); b.innerHTML = '<span class="e">' + e + '</span><span class="w">' + n + '</span>';
+      b.addEventListener("click", () => { audio(); sndTap(); if(k === 2){ sReset(); return; } if(fizzBusy || sg[k]) return; sg[k] = true; $("#sBig").textContent = sg[0] && sg[1] ? "🥣" : (k === 0 ? "🥣🧂" : "🥣🍋"); $("#sMsg").textContent = n + " を いれたよ"; say(n + " を いれたよ", .9);
+        if(sg[0] && sg[1]) later(fizz, 700); }); box.appendChild(b); });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "shuwa") say("じゅうそうと、レモンを いれてみよう。どうなるかな", .8); }, 400); };
+
+  /* ---------- むらさきの まほう ---------- */
+  function setMura(c, msg, sayT){ $("#kWater").style.background = c; $("#kMsg").textContent = msg; if(sayT) say(sayT, .9); }
+  starters.mura = () => { locked = false; $("#kWater").style.height = "72%"; setMura("#7b3fa0", "むらさきの ジュース。なにを いれる？"); const box = $("#kBtns"); box.innerHTML = "";
+    [["🍋","レモン","#e86a9a","ぴんくに なった！","ぴんくに なったよ"],["🧂","じゅうそう","#2fa0a0","あおみどりに なった！","あおみどりに なったよ"],["💧","もとに もどす","#7b3fa0","むらさきに もどったよ","むらさきに もどったよ"]].forEach(([e, n, c, m, s]) => { const b = document.createElement("button"); b.className = "tile"; b.setAttribute("aria-label", n); b.innerHTML = '<span class="e">' + e + '</span><span class="w">' + n + '</span>';
+      b.addEventListener("click", () => { audio(); sndTap(); setMura(c, m, s); sweep(400, 900, .3, "sine", .12); burst(innerWidth / 2, innerHeight * .4, ["✨"], 4); }); box.appendChild(b); });
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "mura") say("むらさきの ジュースに、レモンや じゅうそうを いれてみよう。いろが かわるよ", .8); }, 400); };
+
+  /* ---------- こおり・ゆげ ---------- */
+  const ST = [["🧊","こおり","つめたくて、かたいよ"],["💧","みず","さらさら ながれるよ"],["💨","ゆげ","ふわふわ のぼるよ"]]; let sti = 1;
+  function drawSt(){ const s = ST[sti]; $("#wBig").textContent = s[0]; $("#wMsg").textContent = s[1]; $("#wCap").textContent = s[2]; }
+  starters.mizu = () => { locked = false; sti = 1; drawSt(); $("#wMsg").textContent = "みず"; clearTimeout(timer); timer = setTimeout(() => { if(current === "mizu") say("つめたく すると こおりに、あたたかく すると ゆげに なるよ", .8); }, 400); };
+  [["#wCold",-1],["#wHot",1]].forEach(([id, d]) => $(id).addEventListener("click", () => { audio(); const n = Math.max(0, Math.min(2, sti + d)); if(n === sti){ say(ST[sti][1] + " だよ", .9); return; } sti = n; drawSt(); retrigger($("#wBig"), "wig"); if(d < 0) sweep(900, 400, .3, "triangle", .12); else sweep(300, 800, .3, "sine", .12);
+    say(ST[sti][1] + " に なったよ", .9); burst(innerWidth / 2, innerHeight * .4, [d < 0 ? "❄️" : "♨️"], 4); }));
+
+  /* ---------- しゃぼんだま ---------- */
+  let bInt = null;
+  function popB(el){ if(!el.isConnected) return; const r = el.getBoundingClientRect(); tone(900 + rnd(600), 0, .08, "sine", .18); burst(r.left + r.width / 2, r.top + r.height / 2, ["✨","💦"], 3); el.remove(); }
+  function bub(x){ const f = $("#bField"), r = f.getBoundingClientRect(); const s = 44 + rnd(60); const el = document.createElement("div"); el.className = "bub";
+    el.style.cssText = "width:" + s + "px;height:" + s + "px;left:" + (x == null ? rnd(Math.max(1, Math.floor(r.width - s))) : Math.max(0, Math.min(r.width - s, x - s / 2))) + "px;top:" + (r.height - s * .2) + "px"; f.appendChild(el);
+    const dx = (Math.random() - .5) * 80; const a = el.animate([{transform:"translate(0,0)"},{transform:"translate(" + dx + "px," + (-(r.height + s)) + "px)"}], {duration: 5500 + rnd(4000), easing:"linear"}); a.onfinish = () => el.remove();
+    el.addEventListener("pointerdown", ev => { ev.stopPropagation(); audio(); popB(el); }); }
+  starters.shabon = () => { locked = false; clearInterval(bInt); $("#bField").innerHTML = ""; for(let i = 0; i < 4; i++) setTimeout(() => bub(), i * 250);
+    bInt = setInterval(() => { if(current !== "shabon"){ clearInterval(bInt); return; } if($("#bField").children.length < 9) bub(); }, 900);
+    clearTimeout(timer); timer = setTimeout(() => { if(current === "shabon") say("しゃぼんだまを タッチして、ぱちん", .8); }, 400); };
+  $("#bField").addEventListener("pointerdown", e => { audio(); if(current !== "shabon") return; const r = $("#bField").getBoundingClientRect(); bub(e.clientX - r.left); tone(500, 0, .1, "sine", .1); });
 
   document.addEventListener("contextmenu", e => e.preventDefault());
   document.addEventListener("gesturestart", e => e.preventDefault());
