@@ -342,6 +342,15 @@
     "category": "ohanashi"
   },
   {
+    "id": "machi-asobi",
+    "title": "ぽんぽん みんなの まち",
+    "emoji": "🏙️",
+    "age": "3さい〜",
+    "description": "ごみ、じゅうたい、きゅうきゅうしゃ。みんなで まちを よく しよう。",
+    "path": "apps/machi-asobi/",
+    "category": "ohanashi"
+  },
+  {
     "id": "karada-asobi",
     "title": "ぽんぽん からだ",
     "emoji": "🧒",
